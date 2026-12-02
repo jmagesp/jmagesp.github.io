@@ -1,0 +1,160 @@
+// Juegos de jmagesp · animaciones y detalles de la página
+(() => {
+  document.documentElement.classList.add("js");
+  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Cabecera con fondo al bajar ----
+  const cabecera = document.getElementById("cabecera");
+  const alBajar = () => cabecera.classList.toggle("con-fondo", scrollY > 30);
+  addEventListener("scroll", alBajar, { passive: true });
+  alBajar();
+
+  // ---- Estrellas del cielo de la portada ----
+  const estrellas = document.getElementById("estrellas");
+  if (estrellas) {
+    const trozo = document.createDocumentFragment();
+    for (let i = 0; i < 90; i++) {
+      const e = document.createElement("i");
+      const tam = Math.random() < 0.15 ? 3 : Math.random() < 0.5 ? 2 : 1;
+      e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${tam}px;height:${tam}px;--d:${2 + Math.random() * 4}s;--r:${-Math.random() * 6}s`;
+      trozo.appendChild(e);
+    }
+    estrellas.appendChild(trozo);
+  }
+
+  // ---- Aparición al hacer scroll (con un pequeño escalonado por grupo) ----
+  const revelables = document.querySelectorAll(".revelar");
+  const grupos = new Map();
+  revelables.forEach((el) => {
+    const padre = el.parentElement;
+    const n = grupos.get(padre) || 0;
+    grupos.set(padre, n + 1);
+    el.style.setProperty("--retraso", `${Math.min(n, 6) * 0.08}s`);
+  });
+  if ("IntersectionObserver" in window && !menosMovimiento) {
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revelables.forEach((el) => obs.observe(el));
+  } else {
+    revelables.forEach((el) => el.classList.add("visible"));
+  }
+
+  // ---- Contadores que suben ----
+  const contadores = document.querySelectorAll("[data-contar]");
+  const contar = (el) => {
+    const fin = +el.dataset.contar;
+    if (menosMovimiento) { el.textContent = fin; return; }
+    const t0 = performance.now(), dur = 1400;
+    const paso = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+  if ("IntersectionObserver" in window) {
+    const obsC = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => { if (en.isIntersecting) { contar(en.target); obsC.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    contadores.forEach((el) => obsC.observe(el));
+  }
+
+  // ---- Cartas de la portada que siguen al ratón ----
+  const cartas = document.getElementById("cartas");
+  if (cartas && !menosMovimiento && matchMedia("(pointer: fine)").matches) {
+    const hero = cartas.closest(".hero");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      cartas.style.setProperty("--mx", `${x * 26}px`);
+      cartas.style.setProperty("--my", `${y * 20}px`);
+    });
+  }
+
+  // ---- Pestañas de las secciones de Modo Avión ----
+  const pestanas = [...document.querySelectorAll('.pestanas [role="tab"]')];
+  const elegir = (tab, foco) => {
+    pestanas.forEach((t) => {
+      const activa = t === tab;
+      t.setAttribute("aria-selected", activa);
+      t.tabIndex = activa ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !activa;
+    });
+    if (foco) tab.focus();
+  };
+  pestanas.forEach((t, i) => {
+    t.addEventListener("click", () => elegir(t));
+    t.addEventListener("keydown", (e) => {
+      const mover = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (mover) { e.preventDefault(); elegir(pestanas[(i + mover + pestanas.length) % pestanas.length], true); }
+      if (e.key === "Home") { e.preventDefault(); elegir(pestanas[0], true); }
+      if (e.key === "End") { e.preventDefault(); elegir(pestanas[pestanas.length - 1], true); }
+    });
+  });
+
+  // ---- Vídeo de Eaglebolt ----
+  const video = document.getElementById("video-eb");
+  const play = document.getElementById("play-eb");
+  if (video && play) {
+    const marco = video.parentElement;
+    play.addEventListener("click", () => {
+      video.controls = true;
+      video.play();
+    });
+    video.addEventListener("play", () => marco.classList.add("reproduciendo"));
+    video.addEventListener("pause", () => { if (!video.seeking) marco.classList.remove("reproduciendo"); });
+  }
+
+  // ---- Visor de capturas ----
+  const capturas = [
+    ["accion", "Desierto: oleadas de aviones y tanques"],
+    ["cabina", "La intro de cine, desde la cabina del caza"],
+    ["dragon", "El dragón mecánico, en el valle de cerezos"],
+    ["galeon", "El galeón pirata dispara andanadas desde el mar"],
+    ["laser", "La nave nodriza y su láser, en el volcán"],
+    ["islas", "El hidroavión artillado, entre islas flotantes"],
+    ["enfurecido", "¡Se enfurece! El dron colmena en el cañón rojo"],
+    ["hangar", "El hangar: 13 aviones con tres mejoras cada uno"],
+    ["vinilos", "25 vinilos animados, sin sorteos"],
+    ["dos_jugadores", "Dos jugadores a la vez"],
+  ];
+  const visor = document.getElementById("visor");
+  const vImg = document.getElementById("visor-img");
+  const vPie = document.getElementById("visor-pie");
+  let actual = 0;
+  const mostrar = (i) => {
+    actual = (i + capturas.length) % capturas.length;
+    const [nombre, texto] = capturas[actual];
+    vImg.src = `img/eb-${nombre}-1600.webp`;
+    vImg.alt = texto;
+    vPie.textContent = `${actual + 1} / ${capturas.length} · ${texto}`;
+  };
+  document.querySelectorAll('[data-galeria="eb"]').forEach((b) => {
+    b.addEventListener("click", () => {
+      mostrar(+b.dataset.indice || 0);
+      if (typeof visor.showModal === "function") visor.showModal();
+      else visor.setAttribute("open", "");
+    });
+  });
+  document.getElementById("visor-ant").addEventListener("click", () => mostrar(actual - 1));
+  document.getElementById("visor-sig").addEventListener("click", () => mostrar(actual + 1));
+  document.getElementById("visor-cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") mostrar(actual + 1);
+    if (e.key === "ArrowLeft") mostrar(actual - 1);
+  });
+  // Deslizar con el dedo en el móvil
+  let x0 = null;
+  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
