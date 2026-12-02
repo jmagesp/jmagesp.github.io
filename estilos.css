@@ -140,6 +140,30 @@ p { margin: 0; }
 .menu a:hover { color: #fff; }
 .menu a:hover::after { transform: scaleX(1); }
 
+/* Selector de idioma ES / EN */
+.idioma { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); flex: none; }
+.idioma svg { width: 17px; height: 17px; margin: 0 3px 0 6px; fill: none; stroke: var(--suave); stroke-width: 1.8; }
+.idioma a { text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: .06em; line-height: 1; color: var(--suave); padding: 7px 10px; border-radius: 999px; transition: background .2s, color .2s; }
+.idioma a:hover { color: #fff; background: rgba(255,255,255,.1); }
+.idioma a[aria-current="page"] { background: var(--degradado-fuego); color: #1a0b10; }
+
+/* Aviso: «esta página también está en…» */
+.aviso-idioma {
+  position: fixed; left: 50%; bottom: 22px; z-index: 60;
+  display: flex; align-items: center; gap: 14px;
+  width: max-content; max-width: calc(100% - 28px);
+  padding: 10px 10px 10px 22px; border-radius: 999px;
+  background: rgba(14,18,51,.92); color: #fff; font-size: 15px; font-weight: 500;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -12px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.16);
+  opacity: 0; transform: translate(-50%, 24px);
+  transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.aviso-idioma.visible { opacity: 1; transform: translate(-50%, 0); }
+.aviso-idioma[hidden] { display: none; }
+#aviso-cerrar { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 14px; cursor: pointer; transition: background .2s; }
+#aviso-cerrar:hover { background: rgba(255,255,255,.22); }
+
 /* ==========================================================================
    PORTADA
    ========================================================================== */
@@ -550,7 +574,8 @@ p { margin: 0; }
 
 @media (max-width: 900px) {
   .menu { display: none; }
-  .cabecera .boton-peq { margin-left: auto; }
+  .idioma { margin-left: auto; }
+  .cabecera { gap: 16px; }
   .hero { padding-top: 110px; }
   .hero-contenido { grid-template-columns: 1fr; gap: 40px; }
   .hero-cartas { height: 440px; max-width: 600px; width: 100%; margin: 0 auto; }
@@ -593,6 +618,22 @@ p { margin: 0; }
   .tienda span { font-size: 17px; }
   .visor-cerrar { top: 8px; right: 8px; }
   .visor-flecha { width: 42px; height: 42px; font-size: 26px; margin-top: -40px; }
+  .cabecera { gap: 8px; padding-left: 14px; padding-right: 14px; }
+  .cabecera .logo { gap: 7px; }
+  .cabecera .logo-avion { width: 28px; height: 28px; }
+  .idioma { padding: 3px; }
+  .idioma svg { display: none; }
+  .idioma a { padding: 7px 7px; font-size: 12px; }
+  .cabecera .boton-peq { padding: 9px 12px; font-size: 13px; white-space: nowrap; }
+  .aviso-idioma { left: 12px; right: 12px; bottom: 14px; width: auto; max-width: none; flex-wrap: wrap; gap: 10px; padding: 14px 14px 14px 18px; border-radius: 22px; transform: translateY(24px); }
+  .aviso-idioma.visible { transform: none; }
+  .aviso-idioma span { flex: 1 1 100%; }
+  .aviso-idioma .boton { flex: 1; justify-content: center; }
+}
+
+/* Móviles muy estrechos: el logo se queda solo con el avión */
+@media (max-width: 359px) {
+  .cabecera .logo-texto { display: none; }
 }
 
 /* Para quien prefiere menos movimiento */

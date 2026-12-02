@@ -9,6 +9,9 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/eb-icon.png">
+  <link rel="alternate" hreflang="es" href="https://jmagesp.github.io/">
+  <link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dos juegos. Un mismo cielo.">
@@ -16,6 +19,7 @@
   <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
   <meta property="og:url" content="https://jmagesp.github.io/">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +44,11 @@
     <a href="#modo-avion">Modo Avión</a>
     <a href="#comun">Por qué jugarlos</a>
   </nav>
+  <div class="idioma" role="group" aria-label="Idioma · Language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+    <a href="./" lang="es" hreflang="es" aria-current="page" data-idioma="es" title="Español">ES</a>
+    <a href="en/" lang="en" hreflang="en" data-idioma="en" title="English">EN</a>
+  </div>
   <a class="boton boton-oro boton-peq" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Descargar gratis</a>
 </header>
 
@@ -364,6 +373,11 @@
         <a href="https://jmagesp.github.io/modoavion/privacidad/">Privacidad</a>
       </div>
       <div>
+        <h5>Idioma</h5>
+        <a href="./" lang="es" hreflang="es" data-idioma="es">Español</a>
+        <a href="en/" lang="en" hreflang="en" data-idioma="en">English</a>
+      </div>
+      <div>
         <h5>Más</h5>
         <a href="https://github.com/jmagesp" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -372,8 +386,16 @@
   <p class="contenedor pie-legal">© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation.</p>
 </footer>
 
+<!-- ===================== AVISO DE IDIOMA ===================== -->
+<div class="aviso-idioma" id="aviso-idioma" lang="en" hidden>
+  <span>This page is also available in English.</span>
+  <a class="boton boton-oro boton-peq" href="en/" data-idioma="en">View in English</a>
+  <button type="button" id="aviso-cerrar" aria-label="Close">✕</button>
+</div>
+
 <!-- ===================== VISOR DE CAPTURAS ===================== -->
-<dialog class="visor" id="visor" aria-label="Capturas de Eaglebolt">
+
+<dialog class="visor" id="visor" aria-label="Capturas de Eaglebolt" data-base="img/">
   <img id="visor-img" alt="">
   <p id="visor-pie"></p>
   <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">✕</button>

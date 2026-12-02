@@ -109,8 +109,50 @@
     video.addEventListener("pause", () => { if (!video.seeking) marco.classList.remove("reproduciendo"); });
   }
 
+  // ---- Idioma: recordar la elección y sugerir la otra versión ----
+  const idioma = document.documentElement.lang.startsWith("en") ? "en" : "es";
+  const guardar = (valor) => { try { localStorage.setItem("idioma", valor); } catch (e) { /* sin almacenamiento */ } };
+  let elegido = null;
+  try { elegido = localStorage.getItem("idioma"); } catch (e) { /* sin almacenamiento */ }
+  document.querySelectorAll("[data-idioma]").forEach((a) => {
+    a.addEventListener("click", () => guardar(a.dataset.idioma));
+  });
+  const aviso = document.getElementById("aviso-idioma");
+  if (aviso) {
+    const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+      .map((l) => String(l).toLowerCase().slice(0, 2));
+    const primero = langs.find((l) => l === "es" || l === "en");
+    const hispano = ["ca", "gl", "eu"].includes(langs[0]);
+    const sugerir = elegido
+      ? elegido !== idioma
+      : idioma === "es" ? (primero === "en" || (!primero && !hispano)) : primero === "es";
+    if (sugerir) {
+      setTimeout(() => {
+        aviso.hidden = false;
+        void aviso.offsetWidth; // fuerza el cálculo para que se vea la transición
+        aviso.classList.add("visible");
+      }, 1200);
+      document.getElementById("aviso-cerrar").addEventListener("click", () => {
+        guardar(idioma);
+        aviso.classList.remove("visible");
+        setTimeout(() => { aviso.hidden = true; }, 400);
+      });
+    }
+  }
+
   // ---- Visor de capturas ----
-  const capturas = [
+  const capturas = idioma === "en" ? [
+    ["accion", "Desert: waves of planes and tanks"],
+    ["cabina", "The cinematic intro, from the fighter's cockpit"],
+    ["dragon", "The mecha dragon, in the cherry blossom valley"],
+    ["galeon", "The pirate galleon fires broadsides from the sea"],
+    ["laser", "The mothership and its laser, over the volcano"],
+    ["islas", "The gunship seaplane, among floating islands"],
+    ["enfurecido", "It's enraged! The hive drone in the red canyon"],
+    ["hangar", "The hangar: 13 planes with three upgrades each"],
+    ["vinilos", "25 animated liveries, no random draws"],
+    ["dos_jugadores", "Two players at once"],
+  ] : [
     ["accion", "Desierto: oleadas de aviones y tanques"],
     ["cabina", "La intro de cine, desde la cabina del caza"],
     ["dragon", "El dragón mecánico, en el valle de cerezos"],
@@ -125,11 +167,12 @@
   const visor = document.getElementById("visor");
   const vImg = document.getElementById("visor-img");
   const vPie = document.getElementById("visor-pie");
+  const base = visor.dataset.base || "img/";
   let actual = 0;
   const mostrar = (i) => {
     actual = (i + capturas.length) % capturas.length;
     const [nombre, texto] = capturas[actual];
-    vImg.src = `img/eb-${nombre}-1600.webp`;
+    vImg.src = `${base}eb-${nombre}-1600.webp`;
     vImg.alt = texto;
     vPie.textContent = `${actual + 1} / ${capturas.length} · ${texto}`;
   };
