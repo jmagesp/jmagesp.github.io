@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clasificación mundial · Modo Avión y Viajes</title>
+  <meta name="description" content="Los mejores de Modo Avión y Viajes en todo el mundo: VECTOR RUNNER, el reto del día y los recreativos.">
+  <meta name="theme-color" content="#070a1f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/ma-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clasificación mundial · Modo Avión y Viajes">
+  <meta property="og:description" content="VECTOR RUNNER, el reto del día y los recreativos: los mejores de todo el mundo.">
+  <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
+  <meta property="og:url" content="https://jmagesp.github.io/clasificacion/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="clasificacion.css">
+  <script src="clasificacion.js" defer></script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor cabecera-dentro">
+    <a class="logo" href="../" aria-label="jmagesp">
+      <svg class="logo-avion" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><path fill="url(#gLogo)" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></svg>
+      <span class="logo-texto">jmagesp<small>juegos</small></span>
+    </a>
+    <label class="idioma">
+      <span class="oculto" data-t="idioma">Idioma</span>
+      <select id="idioma"></select>
+    </label>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="portada">
+    <img class="icono-app" src="../img/ma-icon.png" alt="" width="72" height="72">
+    <div>
+      <p class="antetitulo">Modo Avión y Viajes</p>
+      <h1 data-t="titulo">Clasificación mundial</h1>
+    </div>
+  </section>
+
+  <nav class="pestanas" role="tablist" id="pestanas">
+    <button role="tab" data-pestana="vr" id="p-vr">VECTOR RUNNER</button>
+    <button role="tab" data-pestana="retos" id="p-retos"></button>
+    <button role="tab" data-pestana="recreativos" id="p-recreativos"></button>
+  </nav>
+
+  <section class="panel" role="tabpanel" aria-labelledby="p-vr">
+    <!-- Qué tabla: el día y el reto, o el recreativo y su modo -->
+    <div class="eleccion" id="eleccion"></div>
+
+    <div class="filtros">
+      <label class="filtro">
+        <span data-t="pais">País</span>
+        <select id="pais"></select>
+      </label>
+      <div class="filtro" id="filtro-periodo">
+        <span data-t="periodo">Periodo</span>
+        <div class="segmentos" id="periodo">
+          <button data-periodo="semana" data-t="semana">Esta semana</button>
+          <button data-periodo="mes" data-t="mes">Este mes</button>
+          <button data-periodo="todo" data-t="siempre">Siempre</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta-tabla">
+      <p class="resumen" id="resumen" aria-live="polite"></p>
+      <table class="tabla" id="tabla">
+        <thead>
+          <tr>
+            <th class="c-puesto" scope="col">#</th>
+            <th class="c-jugador" scope="col" data-t="jugador">Jugador</th>
+            <th class="c-marca" scope="col" data-t="marca">Marca</th>
+            <th class="c-fecha" scope="col" data-t="fecha">Fecha</th>
+            <th class="c-avisar" scope="col"><span class="oculto" data-t="avisar">Avisar de este nombre</span></th>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <div class="aviso" id="aviso" hidden></div>
+    </div>
+  </section>
+
+  <section class="explica">
+    <div class="caja">
+      <h2 data-t="comoTitulo">¿Cómo salgo aquí?</h2>
+      <p data-t="comoTexto"></p>
+    </div>
+    <div class="caja">
+      <h2 data-t="privTitulo">Lo que se publica</h2>
+      <p data-t="privTexto"></p>
+      <p><a href="https://jmagesp.github.io/modoavion/privacidad/" data-t="privEnlace">Política de privacidad</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <a class="boton" href="../#modo-avion" data-t="descubre">Descubre Modo Avión y Viajes</a>
+  </div>
+</footer>
+
+<div class="nota" id="nota" role="status" hidden></div>
+
+</body>
+</html>
