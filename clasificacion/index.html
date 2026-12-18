@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clasificación mundial · Modo Avión y Viajes</title>
-  <meta name="description" content="Los mejores de Modo Avión y Viajes en todo el mundo: VECTOR RUNNER, el reto del día y los recreativos.">
+  <title>Clasificación mundial · Juegos de jmagesp</title>
+  <meta name="description" content="Los mejores del mundo en Modo Avión y Viajes (VECTOR RUNNER, el reto del día y los recreativos) y, muy pronto, en Eaglebolt.">
   <meta name="theme-color" content="#070a1f">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/ma-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Clasificación mundial · Modo Avión y Viajes">
-  <meta property="og:description" content="VECTOR RUNNER, el reto del día y los recreativos: los mejores de todo el mundo.">
+  <meta property="og:title" content="Clasificación mundial · Juegos de jmagesp">
+  <meta property="og:description" content="VECTOR RUNNER, el reto del día y los recreativos: los mejores de todo el mundo. Y muy pronto, Eaglebolt.">
   <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
   <meta property="og:url" content="https://jmagesp.github.io/clasificacion/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="clasificacion.css">
   <script src="clasificacion.js" defer></script>
 </head>
 <body>
+
+<canvas class="cielo" id="cielo" aria-hidden="true"></canvas>
 
 <header class="cabecera">
   <div class="contenedor cabecera-dentro">
@@ -27,85 +30,188 @@
       <svg class="logo-avion" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><path fill="url(#gLogo)" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></svg>
       <span class="logo-texto">jmagesp<small>juegos</small></span>
     </a>
-    <label class="idioma">
-      <span class="oculto" data-t="idioma">Idioma</span>
-      <select id="idioma"></select>
-    </label>
+    <div class="cabecera-der">
+      <a class="volver" id="volver" href="../" data-t="web">Los juegos</a>
+      <label class="idioma">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+        <span class="oculto" data-t="idioma">Idioma</span>
+        <select id="idioma"></select>
+      </label>
+    </div>
   </div>
 </header>
 
-<main class="contenedor">
-  <section class="portada">
-    <img class="icono-app" src="../img/ma-icon.png" alt="" width="72" height="72">
-    <div>
-      <p class="antetitulo">Modo Avión y Viajes</p>
-      <h1 data-t="titulo">Clasificación mundial</h1>
-    </div>
+<main>
+  <!-- ===================== PORTADA ===================== -->
+  <section class="portada contenedor">
+    <p class="en-vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></p>
+    <h1>
+      <svg class="copa" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="gCopa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc43d"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs>
+        <path fill="url(#gCopa)" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/>
+        <path fill="#fff" opacity=".55" d="M24 10h4v14a10 10 0 0 0 2 6l-2.4 2A14 14 0 0 1 24 24Z"/>
+      </svg>
+      <span class="titulo-brillo" data-t="titulo">Clasificación mundial</span>
+    </h1>
+    <p class="sub" data-t="sub"></p>
+    <ul class="cifras" aria-live="polite">
+      <li><b id="c-records">–</b><span data-t="statRecords">Récords</span></li>
+      <li><b id="c-tablas">–</b><span data-t="statTablas">Tablas</span></li>
+      <li><b id="c-retos">–</b><span data-t="statRetos">Retos hoy</span></li>
+    </ul>
   </section>
 
-  <nav class="pestanas" role="tablist" id="pestanas">
-    <button role="tab" data-pestana="vr" id="p-vr">VECTOR RUNNER</button>
-    <button role="tab" data-pestana="retos" id="p-retos"></button>
-    <button role="tab" data-pestana="recreativos" id="p-recreativos"></button>
+  <!-- ===================== LOS DOS JUEGOS ===================== -->
+  <nav class="juegos contenedor" id="juegos">
+    <button type="button" class="juego-carta" data-juego="ma" aria-pressed="true">
+      <img class="juego-fondo" src="../img/ma-key-960.webp" alt="" width="960" height="540">
+      <span class="juego-pie">
+        <img class="juego-icono" src="../img/ma-icon.png" alt="" width="56" height="56">
+        <span class="juego-nombre"><strong>Modo Avión y Viajes</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
+      </span>
+    </button>
+    <button type="button" class="juego-carta" data-juego="eb" aria-pressed="false">
+      <img class="juego-fondo" src="../img/eb-key-960.webp" alt="" width="960" height="365">
+      <span class="juego-pie">
+        <img class="juego-icono" src="../img/eb-icon.png" alt="" width="56" height="56">
+        <span class="juego-nombre"><strong>Eaglebolt</strong><small class="estado pronto" data-t="pronto">Muy pronto</small></span>
+      </span>
+    </button>
   </nav>
 
-  <section class="panel" role="tabpanel" aria-labelledby="p-vr">
-    <!-- Qué tabla: el día y el reto, o el recreativo y su modo -->
-    <div class="eleccion" id="eleccion"></div>
+  <!-- ===================== MODO AVIÓN Y VIAJES ===================== -->
+  <div class="vista contenedor" id="vista-ma">
+    <nav class="pestanas" role="tablist" id="pestanas">
+      <button role="tab" data-pestana="vr" id="p-vr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+        <span>VECTOR RUNNER</span>
+      </button>
+      <button role="tab" data-pestana="retos" id="p-retos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span id="p-retos-texto"></span>
+      </button>
+      <button role="tab" data-pestana="recreativos" id="p-recreativos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="6"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>
+        <span id="p-recreativos-texto"></span>
+      </button>
+    </nav>
 
-    <div class="filtros">
-      <label class="filtro">
-        <span data-t="pais">País</span>
-        <select id="pais"></select>
-      </label>
-      <div class="filtro" id="filtro-periodo">
-        <span data-t="periodo">Periodo</span>
-        <div class="segmentos" id="periodo">
-          <button data-periodo="semana" data-t="semana">Esta semana</button>
-          <button data-periodo="mes" data-t="mes">Este mes</button>
-          <button data-periodo="todo" data-t="siempre">Siempre</button>
+    <section class="panel" role="tabpanel" id="panel" aria-labelledby="p-vr">
+      <div class="eleccion" id="eleccion"></div>
+
+      <div class="filtros">
+        <label class="filtro">
+          <span data-t="pais">País</span>
+          <select id="pais"></select>
+        </label>
+        <div class="filtro" id="filtro-periodo">
+          <span data-t="periodo">Periodo</span>
+          <div class="segmentos" id="periodo">
+            <button type="button" data-periodo="semana" data-t="semana">Esta semana</button>
+            <button type="button" data-periodo="mes" data-t="mes">Este mes</button>
+            <button type="button" data-periodo="todo" data-t="siempre">Siempre</button>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="button" class="redondo" id="actualizar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+            <span class="oculto" data-t="actualizar">Actualizar</span>
+          </button>
+          <button type="button" class="redondo" id="compartir">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+            <span class="oculto" data-t="compartir">Copiar enlace</span>
+          </button>
         </div>
       </div>
-    </div>
 
-    <div class="tarjeta-tabla">
       <p class="resumen" id="resumen" aria-live="polite"></p>
-      <table class="tabla" id="tabla">
-        <thead>
-          <tr>
-            <th class="c-puesto" scope="col">#</th>
-            <th class="c-jugador" scope="col" data-t="jugador">Jugador</th>
-            <th class="c-marca" scope="col" data-t="marca">Marca</th>
-            <th class="c-fecha" scope="col" data-t="fecha">Fecha</th>
-            <th class="c-avisar" scope="col"><span class="oculto" data-t="avisar">Avisar de este nombre</span></th>
-          </tr>
-        </thead>
-        <tbody id="filas"></tbody>
-      </table>
-      <div class="aviso" id="aviso" hidden></div>
-    </div>
-  </section>
 
-  <section class="explica">
-    <div class="caja">
-      <h2 data-t="comoTitulo">¿Cómo salgo aquí?</h2>
-      <p data-t="comoTexto"></p>
-    </div>
-    <div class="caja">
-      <h2 data-t="privTitulo">Lo que se publica</h2>
-      <p data-t="privTexto"></p>
-      <p><a href="https://jmagesp.github.io/modoavion/privacidad/" data-t="privEnlace">Política de privacidad</a></p>
-    </div>
-  </section>
+      <!-- (El podio repite a los tres primeros de la lista: solo se ve.) -->
+      <div class="podio" id="podio" aria-hidden="true"></div>
+
+      <div class="rejilla">
+        <div class="tarjeta-lista">
+          <label class="buscar" id="buscar-caja">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="oculto" data-t="buscar">Busca un nombre</span>
+            <input type="search" id="buscar" autocomplete="off" spellcheck="false">
+          </label>
+          <ol class="lista" id="filas"></ol>
+          <p class="sin-nadie" id="sin-nadie" data-t="sinNadie" hidden></p>
+          <div class="aviso" id="aviso" hidden></div>
+        </div>
+        <aside class="paises-caja" id="paises-caja" hidden>
+          <h2 data-t="paisesTitulo">Países en esta tabla</h2>
+          <p class="ayuda" data-t="paisesAyuda"></p>
+          <ol class="paises" id="paises"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="explica">
+      <div class="caja">
+        <h2 data-t="comoTitulo">¿Cómo salgo aquí?</h2>
+        <p data-t="comoTexto"></p>
+      </div>
+      <div class="caja">
+        <h2 data-t="privTitulo">Lo que se publica</h2>
+        <p data-t="privTexto"></p>
+        <p><a href="https://jmagesp.github.io/modoavion/privacidad/" data-t="privEnlace">Política de privacidad</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== EAGLEBOLT (muy pronto) ===================== -->
+  <div class="vista contenedor" id="vista-eb" hidden>
+    <section class="eb-pronto">
+      <picture class="eb-arte">
+        <source media="(max-width: 700px)" srcset="../img/eb-key-960.webp">
+        <img src="../img/eb-key.webp" alt="" width="1920" height="730">
+      </picture>
+      <div class="eb-avion" aria-hidden="true">
+        <span class="eb-estela"></span>
+        <svg viewBox="0 0 120 40"><path d="M118 20 96 14.5 72 13.5 53 1h-8l8 12.5H25L15 5H9l3.5 11.5L2 18.3v3.4l10.5 1.8L9 35h6l10-8.5h28L45 39h8l19-12.5 24-1Z"/></svg>
+      </div>
+      <div class="eb-dentro">
+        <img class="eb-icono" src="../img/eb-icon.png" alt="" width="84" height="84">
+        <p class="estado pronto grande" data-t="pronto">Muy pronto</p>
+        <h2 data-t="ebTitulo"></h2>
+        <p class="eb-texto" data-t="ebTexto"></p>
+        <div class="podio fantasma" aria-hidden="true">
+          <div class="escalon e2"><span class="avatar">?</span><span class="bloque"><b>2</b></span></div>
+          <div class="escalon e1"><span class="corona"></span><span class="avatar">?</span><span class="bloque"><b>1</b></span></div>
+          <div class="escalon e3"><span class="avatar">?</span><span class="bloque"><b>3</b></span></div>
+        </div>
+        <p class="eb-mientras" data-t="ebMientras"></p>
+        <div class="tiendas">
+          <a class="tienda" id="eb-play" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.6-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z"/></svg>
+            Google Play
+          </a>
+          <a class="tienda" id="eb-ms" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+            Microsoft Store
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer class="pie">
-  <div class="contenedor">
-    <a class="boton" href="../#modo-avion" data-t="descubre">Descubre Modo Avión y Viajes</a>
+  <div class="contenedor pie-dentro">
+    <a class="boton" id="descubre-ma" href="../#modo-avion" data-t="descubre">Descubre Modo Avión y Viajes</a>
+    <a class="boton" id="descubre-eb" href="../#eaglebolt" data-t="descubreEb">Descubre Eaglebolt</a>
   </div>
 </footer>
 
+<div class="yo-barra" id="yo-barra" hidden>
+  <span class="yo-estrella" aria-hidden="true">★</span>
+  <span id="yo-texto"></span>
+  <button type="button" id="yo-ver" data-t="verme">Ver</button>
+</div>
 <div class="nota" id="nota" role="status" hidden></div>
+<canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
 
 </body>
 </html>

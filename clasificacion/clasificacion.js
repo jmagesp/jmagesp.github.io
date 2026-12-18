@@ -1,9 +1,11 @@
 // =============================================================================
-//  clasificacion.js — la página de la clasificación mundial de Modo Avión
+//  clasificacion.js — la clasificación mundial de los juegos de jmagesp
 // -----------------------------------------------------------------------------
-//  Pide las tablas al servidor (servidor/clasificacion: un Worker de
-//  Cloudflare) y las enseña. Las banderas (banderas.webp) y los nombres de los
-//  países y de los juegos en los diez idiomas (datos.json) salen del juego.
+//  Modo Avión y Viajes: pide las tablas al servidor (servidor/clasificacion: un
+//  Worker de Cloudflare) y las enseña con un podio, la lista, los países...
+//  Eaglebolt: su clasificación llega en unos días (de momento, «muy pronto»).
+//  Las banderas (banderas.webp) y los nombres de los países y de los juegos en
+//  los diez idiomas (datos.json) salen del juego.
 //  Todo lo que viene del servidor se pone como texto (nunca como HTML).
 // =============================================================================
 'use strict';
@@ -205,15 +207,165 @@ const T = {
     },
 };
 
+// Los textos de la página nueva (el podio, los dos juegos, Eaglebolt...).
+const T2 = {
+    es: {
+        web: 'Los juegos', enDirecto: 'En directo',
+        sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
+        statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy', pronto: 'Muy pronto',
+        actualizar: 'Actualizar', compartir: 'Copiar el enlace de esta tabla', copiado: 'Enlace copiado. ¡Reta a tus amigos!',
+        buscar: 'Busca un nombre…', sinNadie: 'Nadie con ese nombre en esta tabla.',
+        paisesTitulo: 'Países en esta tabla', paisesAyuda: 'Pulsa un país para ver solo a sus jugadores.',
+        tu: '¿Tú?', soyYo: 'Soy yo: resáltame', noSoyYo: 'No soy yo',
+        yoMarcado: 'Hecho. Saldrás resaltado en todas las tablas (solo en este aparato).',
+        tuPuesto: 'Tu puesto: %d', verme: 'Ver',
+        ebTitulo: 'La clasificación de Eaglebolt despega en unos días',
+        ebTexto: 'Pilotos de todo el mundo, cada uno con su bandera, luchando por el primer puesto. Como en Modo Avión y Viajes: siempre voluntario y solo con el nombre que tú elijas.',
+        ebMientras: 'Mientras tanto, ve calentando motores:', descubreEb: 'Descubre Eaglebolt',
+    },
+    en: {
+        web: 'The games', enDirecto: 'Live',
+        sub: 'The best players in the world at Modo Avión y Viajes: VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
+        statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges', pronto: 'Coming soon',
+        actualizar: 'Refresh', compartir: 'Copy the link to this board', copiado: 'Link copied. Challenge your friends!',
+        buscar: 'Search a name…', sinNadie: 'Nobody with that name on this board.',
+        paisesTitulo: 'Countries on this board', paisesAyuda: 'Tap a country to see only its players.',
+        tu: 'You?', soyYo: 'That’s me: highlight me', noSoyYo: 'That’s not me',
+        yoMarcado: 'Done. You’ll be highlighted on every board (on this device only).',
+        tuPuesto: 'Your position: %d', verme: 'Show',
+        ebTitulo: 'The Eaglebolt leaderboard takes off in a few days',
+        ebTexto: 'Pilots from all over the world, each with their flag, fighting for first place. Just like in Modo Avión y Viajes: always optional, and only with the name you choose.',
+        ebMientras: 'Meanwhile, start warming up your engines:', descubreEb: 'Discover Eaglebolt',
+    },
+    zh: {
+        web: '游戏', enDirecto: '实时',
+        sub: 'Modo Avión y Viajes 的全球高手：VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
+        statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战', pronto: '即将推出',
+        actualizar: '刷新', compartir: '复制这个榜单的链接', copiado: '链接已复制。去挑战你的朋友吧！',
+        buscar: '搜索名字…', sinNadie: '这个榜单上没有叫这个名字的玩家。',
+        paisesTitulo: '这个榜单上的国家', paisesAyuda: '点一个国家，只看该国的玩家。',
+        tu: '你？', soyYo: '这是我：高亮显示', noSoyYo: '这不是我',
+        yoMarcado: '好了。你会在所有榜单上高亮显示（仅限本设备）。',
+        tuPuesto: '你的名次：%d', verme: '查看',
+        ebTitulo: 'Eaglebolt 排行榜几天后起飞',
+        ebTexto: '来自世界各地的飞行员，各自带着国旗，争夺第一名。和 Modo Avión y Viajes 一样：完全自愿，只使用你自己选的名字。',
+        ebMientras: '在此之前，先热热引擎吧：', descubreEb: '了解 Eaglebolt',
+    },
+    hi: {
+        web: 'खेल', enDirecto: 'लाइव',
+        sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
+        statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ', pronto: 'बहुत जल्द',
+        actualizar: 'ताज़ा करें', compartir: 'इस तालिका का लिंक कॉपी करें', copiado: 'लिंक कॉपी हो गया। अपने दोस्तों को चुनौती दें!',
+        buscar: 'कोई नाम खोजें…', sinNadie: 'इस तालिका में इस नाम का कोई नहीं है।',
+        paisesTitulo: 'इस तालिका के देश', paisesAyuda: 'सिर्फ़ उसी देश के खिलाड़ी देखने के लिए किसी देश पर टैप करें।',
+        tu: 'आप?', soyYo: 'यह मैं हूँ: मुझे हाइलाइट करें', noSoyYo: 'यह मैं नहीं हूँ',
+        yoMarcado: 'हो गया। आप हर तालिका में हाइलाइट दिखेंगे (सिर्फ़ इस डिवाइस पर)।',
+        tuPuesto: 'आपका स्थान: %d', verme: 'देखें',
+        ebTitulo: 'Eaglebolt का लीडरबोर्ड कुछ ही दिनों में उड़ान भरेगा',
+        ebTexto: 'दुनिया भर के पायलट, हर कोई अपने झंडे के साथ, पहले स्थान के लिए मुक़ाबला करते हुए। Modo Avión y Viajes की तरह: हमेशा अपनी मर्ज़ी से, और सिर्फ़ आपके चुने हुए नाम के साथ।',
+        ebMientras: 'तब तक, इंजन गरम कर लीजिए:', descubreEb: 'Eaglebolt देखें',
+    },
+    ar: {
+        web: 'الألعاب', enDirecto: 'مباشر',
+        sub: 'الأفضل في العالم في Modo Avión y Viajes: VECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
+        statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم', pronto: 'قريبًا جدًا',
+        actualizar: 'تحديث', compartir: 'انسخ رابط هذا الجدول', copiado: 'تم نسخ الرابط. تحدَّ أصدقاءك!',
+        buscar: 'ابحث عن اسم…', sinNadie: 'لا أحد بهذا الاسم في هذا الجدول.',
+        paisesTitulo: 'البلدان في هذا الجدول', paisesAyuda: 'اضغط على بلد لترى لاعبيه فقط.',
+        tu: 'أنت؟', soyYo: 'هذا أنا: ميّزني', noSoyYo: 'هذا ليس أنا',
+        yoMarcado: 'تم. ستظهر مميزًا في كل الجداول (على هذا الجهاز فقط).',
+        tuPuesto: 'مركزك: %d', verme: 'اعرض',
+        ebTitulo: 'ترتيب Eaglebolt ينطلق خلال أيام',
+        ebTexto: 'طيارون من كل أنحاء العالم، كلٌّ بعلمه، يتنافسون على المركز الأول. كما في Modo Avión y Viajes: المشاركة اختيارية دائمًا، وبالاسم الذي تختاره أنت فقط.',
+        ebMientras: 'وفي الأثناء، ابدأ بتسخين المحركات:', descubreEb: 'اكتشف Eaglebolt',
+    },
+    fr: {
+        web: 'Les jeux', enDirecto: 'En direct',
+        sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
+        statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour', pronto: 'Très bientôt',
+        actualizar: 'Actualiser', compartir: 'Copier le lien de ce classement', copiado: 'Lien copié. Défiez vos amis\u00a0!',
+        buscar: 'Chercher un nom…', sinNadie: 'Personne ne s’appelle ainsi dans ce classement.',
+        paisesTitulo: 'Pays de ce classement', paisesAyuda: 'Touchez un pays pour ne voir que ses joueurs.',
+        tu: 'Vous\u00a0?', soyYo: 'C’est moi\u00a0: me mettre en valeur', noSoyYo: 'Ce n’est pas moi',
+        yoMarcado: 'C’est fait. Vous serez mis en valeur dans tous les classements (sur cet appareil seulement).',
+        tuPuesto: 'Votre place\u00a0: %d', verme: 'Voir',
+        ebTitulo: 'Le classement d’Eaglebolt décolle dans quelques jours',
+        ebTexto: 'Des pilotes du monde entier, chacun avec son drapeau, à la conquête de la première place. Comme dans Modo Avión y Viajes\u00a0: toujours facultatif, et seulement avec le nom que vous choisissez.',
+        ebMientras: 'En attendant, faites chauffer les moteurs\u00a0:', descubreEb: 'Découvrir Eaglebolt',
+    },
+    bn: {
+        web: 'গেমগুলো', enDirecto: 'লাইভ',
+        sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
+        statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ', pronto: 'খুব শিগগিরই',
+        actualizar: 'রিফ্রেশ করুন', compartir: 'এই তালিকার লিংক কপি করুন', copiado: 'লিংক কপি হয়েছে। বন্ধুদের চ্যালেঞ্জ করুন!',
+        buscar: 'একটি নাম খুঁজুন…', sinNadie: 'এই তালিকায় এই নামে কেউ নেই।',
+        paisesTitulo: 'এই তালিকার দেশগুলো', paisesAyuda: 'শুধু সেই দেশের খেলোয়াড় দেখতে একটি দেশে চাপ দিন।',
+        tu: 'আপনি?', soyYo: 'এটা আমি: আমাকে হাইলাইট করুন', noSoyYo: 'এটা আমি নই',
+        yoMarcado: 'হয়ে গেছে। সব তালিকায় আপনাকে হাইলাইট করে দেখানো হবে (শুধু এই ডিভাইসে)।',
+        tuPuesto: 'আপনার স্থান: %d', verme: 'দেখুন',
+        ebTitulo: 'Eaglebolt-এর লিডারবোর্ড কয়েক দিনের মধ্যেই উড়বে',
+        ebTexto: 'সারা বিশ্বের পাইলট, প্রত্যেকে নিজের পতাকা নিয়ে, প্রথম স্থানের জন্য লড়ছে। Modo Avión y Viajes-এর মতোই: সব সময় ঐচ্ছিক, আর শুধু আপনার বাছাই করা নামে।',
+        ebMientras: 'ততক্ষণ ইঞ্জিন গরম করে নিন:', descubreEb: 'Eaglebolt দেখুন',
+    },
+    pt: {
+        web: 'Os jogos', enDirecto: 'Ao vivo',
+        sub: 'Os melhores do mundo em Modo Avión y Viajes: VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
+        statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje', pronto: 'Em breve',
+        actualizar: 'Atualizar', compartir: 'Copiar o link desta tabela', copiado: 'Link copiado. Desafie seus amigos!',
+        buscar: 'Procure um nome…', sinNadie: 'Ninguém com esse nome nesta tabela.',
+        paisesTitulo: 'Países nesta tabela', paisesAyuda: 'Toque num país para ver só os jogadores dele.',
+        tu: 'Você?', soyYo: 'Sou eu: me destaque', noSoyYo: 'Não sou eu',
+        yoMarcado: 'Pronto. Você vai aparecer em destaque em todas as tabelas (só neste aparelho).',
+        tuPuesto: 'Sua posição: %d', verme: 'Ver',
+        ebTitulo: 'A classificação de Eaglebolt decola em poucos dias',
+        ebTexto: 'Pilotos do mundo todo, cada um com sua bandeira, disputando o primeiro lugar. Como em Modo Avión y Viajes: sempre opcional, e só com o nome que você escolher.',
+        ebMientras: 'Enquanto isso, vá aquecendo os motores:', descubreEb: 'Conheça Eaglebolt',
+    },
+    ru: {
+        web: 'Игры', enDirecto: 'Онлайн',
+        sub: 'Лучшие игроки мира в Modo Avión y Viajes: VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
+        statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня', pronto: 'Совсем скоро',
+        actualizar: 'Обновить', compartir: 'Скопировать ссылку на эту таблицу', copiado: 'Ссылка скопирована. Бросьте вызов друзьям!',
+        buscar: 'Найти имя…', sinNadie: 'В этой таблице нет никого с таким именем.',
+        paisesTitulo: 'Страны в этой таблице', paisesAyuda: 'Нажмите на страну, чтобы видеть только её игроков.',
+        tu: 'Вы?', soyYo: 'Это я: выделить меня', noSoyYo: 'Это не я',
+        yoMarcado: 'Готово. Вы будете выделены во всех таблицах (только на этом устройстве).',
+        tuPuesto: 'Ваше место: %d', verme: 'Показать',
+        ebTitulo: 'Рейтинг Eaglebolt взлетит через несколько дней',
+        ebTexto: 'Пилоты со всего мира, каждый под своим флагом, сражаются за первое место. Как и в Modo Avión y Viajes: всегда по желанию и только под выбранным вами именем.',
+        ebMientras: 'А пока прогревайте двигатели:', descubreEb: 'Узнать об Eaglebolt',
+    },
+    id: {
+        web: 'Game', enDirecto: 'Langsung',
+        sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
+        statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini', pronto: 'Segera hadir',
+        actualizar: 'Muat ulang', compartir: 'Salin tautan papan ini', copiado: 'Tautan disalin. Tantang teman-temanmu!',
+        buscar: 'Cari nama…', sinNadie: 'Tidak ada yang bernama itu di papan ini.',
+        paisesTitulo: 'Negara di papan ini', paisesAyuda: 'Ketuk negara untuk melihat pemainnya saja.',
+        tu: 'Kamu?', soyYo: 'Ini aku: sorot aku', noSoyYo: 'Ini bukan aku',
+        yoMarcado: 'Beres. Kamu akan disorot di semua papan (hanya di perangkat ini).',
+        tuPuesto: 'Peringkatmu: %d', verme: 'Lihat',
+        ebTitulo: 'Papan peringkat Eaglebolt lepas landas dalam beberapa hari',
+        ebTexto: 'Pilot dari seluruh dunia, masing-masing dengan benderanya, berebut tempat pertama. Sama seperti di Modo Avión y Viajes: selalu sukarela, dan hanya dengan nama yang kamu pilih.',
+        ebMientras: 'Sementara itu, panaskan mesinmu:', descubreEb: 'Kenali Eaglebolt',
+    },
+};
+for (const l of IDIOMAS) Object.assign(T[l], T2[l]);
+
 // ---------------------------------------------------------------------------
 const $ = id => document.getElementById(id);
 const estado = {
-    idioma: 'es', pestana: 'vr', pais: '', periodo: 'todo',
+    idioma: 'es', vista: 'ma', pestana: 'vr', pais: '', periodo: 'todo',
     dia: '', reto: '', juego: '', variante: 0,
 };
 let DATOS = null;           // datos.json
 let TABLAS = [];            // [{ tabla, jugadores }] de /v1/tablas
+let HOY = '';               // 'AAAA-MM-DD' (el día del servidor)
 let pidiendo = 0;           // Para no pintar una respuesta vieja
+let ultimaTabla = '';       // Para el confeti: solo al llegar a otra tabla
+let YO = null;              // { ref, nick }: quien dijo «soy yo» en este aparato
+const QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
+const CLAVE_YO = 'clasificacion-yo';
 
 function t(clave, ...args) {
     let s = (T[estado.idioma] || T.en)[clave] ?? T.en[clave] ?? clave;
@@ -247,9 +399,10 @@ function bandera(iso) {
     const p = iso && DATOS.paises[iso];
     if (!p) return crear('span', 'sin-bandera');
     const e = crear('span', 'bandera');
-    const { cols } = DATOS.sprite;
-    // (El dibujo va a la cuarta parte: celdas de 32×22, la bandera a 1 px.)
-    e.style.backgroundPosition = `-${(p.i % cols) * 32 + 1}px -${Math.floor(p.i / cols) * 22 + 1}px`;
+    const { cols, celda, margen } = DATOS.sprite;
+    // (El dibujo entero, a la escala --k del CSS: así sirve para cualquier tamaño.)
+    const x = (p.i % cols) * celda[0] + margen, y = Math.floor(p.i / cols) * celda[1] + margen;
+    e.style.backgroundPosition = `calc(-${x}px * var(--k)) calc(-${y}px * var(--k))`;
     e.title = nombrePais(iso);
     e.setAttribute('role', 'img');
     e.setAttribute('aria-label', nombrePais(iso));
@@ -282,6 +435,41 @@ function nombreDia(aaaammdd) {
     const f = new Date(+aaaammdd.slice(0, 4), +aaaammdd.slice(4, 6) - 1, +aaaammdd.slice(6, 8));
     return new Intl.DateTimeFormat(LOCALE[estado.idioma], { weekday: 'short', day: 'numeric' }).format(f);
 }
+// Un color para cada jugador (siempre el mismo) y la primera letra de su nombre.
+function tono(texto) {
+    let h = 0;
+    for (const c of texto) h = (h * 31 + c.codePointAt(0)) >>> 0;
+    return String(h % 360);
+}
+function inicial(nick) { return (Array.from(nick.trim())[0] || '?').toLocaleUpperCase(LOCALE[estado.idioma]); }
+// Para buscar sin que importen mayúsculas ni acentos.
+function normal(s) { return s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(); }
+// (Empatados, el mismo puesto.)
+function puestos(filas) {
+    let p = 0, anterior = null;
+    return filas.map((f, i) => { if (f.valor !== anterior) p = i + 1; anterior = f.valor; return p; });
+}
+
+// Un número que sube de 0 hasta el final (y, si el navegador no anima, se pone
+// el final igualmente).
+function contar(el, aTexto, fin, retraso, animar) {
+    el.textContent = aTexto(fin);
+    if (!animar || QUIETO.matches || !fin) return;
+    el.textContent = aTexto(0);
+    const dura = 1100;
+    setTimeout(() => {
+        let t0 = null;
+        const paso = ts => {
+            if (!el.isConnected) return;
+            t0 ??= ts;
+            const k = Math.min(1, (ts - t0) / dura);
+            el.textContent = aTexto(Math.round(fin * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+    }, retraso);
+    setTimeout(() => { if (el.isConnected) el.textContent = aTexto(fin); }, retraso + dura + 400);
+}
 
 // --- Las tablas que hay ------------------------------------------------------
 function retos() {
@@ -308,6 +496,16 @@ function tablaElegida() {
     if (estado.pestana === 'vr') return 'vectorrunner';
     if (estado.pestana === 'retos') return estado.reto;
     return estado.juego ? `${estado.juego}-${estado.variante}` : '';
+}
+
+// --- Las cifras de arriba ------------------------------------------------------
+function pintarCifras(animar) {
+    const hoy = HOY ? HOY.replace(/-/g, '') : diaLocal(0);
+    const records = TABLAS.reduce((a, x) => a + x.jugadores, 0);
+    const retosHoy = TABLAS.filter(x => x.tabla.startsWith(`reto-${hoy}-`)).length;
+    contar($('c-records'), numero, records, 200, animar);
+    contar($('c-tablas'), numero, TABLAS.length, 350, animar);
+    contar($('c-retos'), numero, retosHoy, 500, animar);
 }
 
 // --- Pintar --------------------------------------------------------------------
@@ -364,63 +562,315 @@ function pintarEleccion() {
     }
 }
 
-function pintarAviso(titulo, texto, boton) {
+// El podio: los tres primeros (y un «¿Tú?» en cada sitio libre).
+function pintarPodio(r, animar) {
+    const podio = $('podio');
+    podio.classList.toggle('sin-animar', !animar);
+    const filas = r ? r.filas : [];
+    const pos = puestos(filas);
+    podio.replaceChildren(...[0, 1, 2].map(i => {
+        const f = filas[i];
+        const e = crear('div', `escalon e${i + 1}` + (f ? '' : ' libre'));
+        const quien = crear('div', 'quien');
+        if (i === 0) quien.append(crear('span', 'corona'));
+        const avatar = crear('span', 'avatar', f ? inicial(f.nick) : '?');
+        quien.append(avatar, crear('span', 'nick', f ? f.nick : t('tu')));
+        if (f) {
+            e.dataset.ref = f.ref;
+            avatar.style.setProperty('--h', tono(f.ref || f.nick));
+            avatar.append(bandera(f.pais));
+            const valor = crear('span', 'valor');
+            contar(valor, v => marca(r.unidad, v), f.valor, [900, 750, 600][i], animar);
+            quien.append(valor, crear('span', 'pais-nombre', DATOS.paises[f.pais] ? nombrePais(f.pais) : ''));
+        }
+        const bloque = crear('span', 'bloque');
+        bloque.append(crear('b', '', numero(f ? pos[i] : i + 1)));
+        e.append(quien, bloque);
+        return e;
+    }));
+}
+
+const ICONO_AVISAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2a1 1 0 0 1 1 1v.4C7.3 2.8 8.7 2.5 10.2 2.9c1.6.4 2.6 1.3 4.3 1.6 1.4.2 2.7 0 4.1-.6a1 1 0 0 1 1.4.9v9a1 1 0 0 1-.6.9c-1.9.9-3.7 1.1-5.4.8-1.8-.3-2.9-1.2-4.4-1.6-1.2-.3-2.3-.1-3.6.6V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Z"/></svg>';
+const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg>';
+
+let relojAnimar = 0;
+function pintarLista(r, animar) {
+    const lista = $('filas');
+    clearTimeout(relojAnimar);
+    lista.classList.toggle('animar', animar);
+    // (Acabada la entrada, se quita: así el destello de «Ver» no la repite.)
+    if (animar) relojAnimar = setTimeout(() => lista.classList.remove('animar'), 2600);
+    const pos = puestos(r.filas);
+    const mejor = r.filas[0].valor;
+    lista.replaceChildren(...r.filas.map((f, i) => {
+        const li = crear('li', 'fila');
+        li.dataset.ref = f.ref;
+        li.dataset.nick = normal(f.nick);
+        li.dataset.puesto = pos[i];
+        li.style.setProperty('--i', i);
+
+        const p = crear('span', 'puesto' + (pos[i] <= 3 ? ' m' + pos[i] : ''), numero(pos[i]));
+        p.setAttribute('aria-label', t('puesto', pos[i]));
+        const ini = crear('span', 'inicial', inicial(f.nick));
+        ini.style.setProperty('--h', tono(f.ref || f.nick));
+        ini.setAttribute('aria-hidden', 'true');
+
+        const quien = crear('div', 'jugador');
+        const linea = crear('span', 'nick-linea');
+        linea.append(crear('span', 'nick', f.nick));
+        if (HOY && f.fecha === HOY) linea.append(crear('span', 'nuevo', t('hoy')));
+        const meta = crear('div', 'meta');
+        meta.append(bandera(f.pais), crear('span', '', (DATOS.paises[f.pais] ? nombrePais(f.pais) + ' · ' : '') + fecha(f.fecha, true)));
+        quien.append(linea, meta);
+
+        // La barra: lo cerca que está del primero (al revés si gana el menor, como el tiempo).
+        const k = r.orden === 'asc' ? (f.valor > 0 ? mejor / f.valor : 1) : (mejor > 0 ? f.valor / mejor : 0);
+        const m = crear('div', 'marca');
+        const barra = crear('span', 'barra');
+        const relleno = crear('i');
+        relleno.style.setProperty('--p', String(Math.max(0, Math.min(1, k))));
+        barra.append(relleno);
+        m.append(crear('b', '', marca(r.unidad, f.valor)), barra);
+
+        const botones = crear('div', 'botones-fila');
+        const yo = crear('button', 'icono-boton estrella');
+        yo.type = 'button';
+        yo.innerHTML = ICONO_ESTRELLA;
+        yo.addEventListener('click', () => soyYo(f, li));
+        const av = crear('button', 'icono-boton avisar');
+        av.type = 'button';
+        av.title = t('avisar');
+        av.setAttribute('aria-label', t('avisar') + ': ' + f.nick);
+        av.innerHTML = ICONO_AVISAR;
+        av.addEventListener('click', () => avisar(f, av));
+        botones.append(yo, av);
+
+        li.append(p, ini, quien, m, botones);
+        return li;
+    }));
+}
+
+// Cuántos de cada país (entre los que se ven).
+function pintarPaises(r, animar) {
+    const cuenta = {};
+    for (const f of r.filas) if (DATOS.paises[f.pais]) cuenta[f.pais] = (cuenta[f.pais] || 0) + 1;
+    const col = new Intl.Collator(LOCALE[estado.idioma]);
+    const lista = Object.entries(cuenta)
+        .sort((a, b) => b[1] - a[1] || col.compare(nombrePais(a[0]), nombrePais(b[0]))).slice(0, 10);
+    $('paises-caja').hidden = !lista.length;
+    if (!lista.length) return;
+    const max = lista[0][1];
+    const ol = $('paises');
+    ol.classList.toggle('animar', animar);
+    ol.replaceChildren(...lista.map(([iso, n], i) => {
+        const li = crear('li');
+        const b = crear('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', estado.pais === iso ? 'true' : 'false');
+        b.style.setProperty('--i', i);
+        const barra = crear('span', 'barra');
+        const relleno = crear('i');
+        relleno.style.setProperty('--p', String(n / max));
+        barra.append(relleno);
+        b.append(bandera(iso), crear('span', 'pn', nombrePais(iso)), crear('span', 'pc', numero(n)), barra);
+        b.addEventListener('click', () => {
+            estado.pais = estado.pais === iso ? '' : iso;
+            $('pais').value = estado.pais;
+            cambiar();
+        });
+        li.append(b);
+        return li;
+    }));
+}
+
+function filtrarBusqueda() {
+    const q = normal($('buscar').value.trim());
+    let vistos = 0;
+    for (const li of $('filas').children) {
+        const sale = !q || li.dataset.nick.includes(q);
+        li.hidden = !sale;
+        if (sale) vistos++;
+    }
+    $('sin-nadie').hidden = !q || vistos > 0 || !$('filas').children.length;
+}
+
+// --- «Soy yo»: resaltarse en todas las tablas (se guarda solo en este aparato) ---
+function leerYo() {
+    try {
+        const y = JSON.parse(localStorage.getItem(CLAVE_YO));
+        return y && typeof y.ref === 'string' ? y : null;
+    } catch { return null; }
+}
+function soyYo(f, li) {
+    YO = YO && YO.ref === f.ref ? null : { ref: f.ref, nick: f.nick };
+    try {
+        if (YO) localStorage.setItem(CLAVE_YO, JSON.stringify(YO));
+        else localStorage.removeItem(CLAVE_YO);
+    } catch { /* (Sin almacenamiento: dura hasta cerrar la página) */ }
+    marcarYo();
+    if (YO) {
+        nota(t('yoMarcado'));
+        li.classList.remove('destello');
+        void li.offsetWidth;
+        li.classList.add('destello');
+    }
+}
+function marcarYo() {
+    for (const li of $('filas').children) {
+        const es = !!YO && li.dataset.ref === YO.ref;
+        li.classList.toggle('yo', es);
+        const b = li.querySelector('.estrella');
+        b.setAttribute('aria-pressed', es ? 'true' : 'false');
+        b.title = t(es ? 'noSoyYo' : 'soyYo');
+        b.setAttribute('aria-label', b.title + ': ' + li.querySelector('.nick').textContent);
+    }
+    for (const e of $('podio').children) e.classList.toggle('yo', !!YO && e.dataset.ref === YO.ref);
+    pintarBarraYo();
+}
+function filaYo() {
+    return YO ? [...$('filas').children].find(li => li.dataset.ref === YO.ref) : null;
+}
+function pintarBarraYo() {
+    const li = estado.vista === 'ma' ? filaYo() : null;
+    $('yo-barra').hidden = !li;
+    if (li) $('yo-texto').textContent = `${li.querySelector('.nick').textContent} · ${t('tuPuesto', numero(+li.dataset.puesto))}`;
+}
+
+// --- Confeti para el primero -----------------------------------------------------
+function confeti() {
+    if (QUIETO.matches) return;
+    const oro = document.querySelector('#podio .e1:not(.libre) .avatar');
+    if (!oro) return;
+    const caja = oro.getBoundingClientRect();
+    if (caja.bottom < 0 || caja.top > innerHeight) return;
+    const x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
+    const c = $('confeti'), ctx = c.getContext('2d');
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colores = ['#ffc43d', '#ff7a3d', '#ff3d77', '#2aa7ff', '#3ee08f', '#ffffff', '#ffd56b'];
+    const trozos = Array.from({ length: 150 }, () => {
+        const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * .95, v = 5 + Math.random() * 10;
+        return {
+            x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .22 + Math.random() * .12,
+            r: Math.random() * 6.3, vr: (Math.random() - .5) * .45,
+            w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, c: colores[Math.random() * colores.length | 0],
+        };
+    });
+    const dura = 3400;
+    let t0 = null;
+    const paso = ts => {
+        t0 ??= ts;
+        const pasado = ts - t0;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        ctx.globalAlpha = Math.max(0, 1 - Math.max(0, pasado - dura * .6) / (dura * .4));
+        for (const p of trozos) {
+            p.vx *= .985; p.vy = p.vy * .985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.r);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 1.7)) + 1);
+            ctx.restore();
+        }
+        if (pasado < dura) requestAnimationFrame(paso);
+        else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    requestAnimationFrame(paso);
+}
+
+// --- El cielo de estrellas (con alguna fugaz) -------------------------------------
+function cielo() {
+    const c = $('cielo'), ctx = c.getContext('2d');
+    let w = 0, h = 0, estrellas = [], fugaz = null;
+    const medir = () => {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        w = innerWidth; h = innerHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        estrellas = Array.from({ length: Math.min(260, Math.round(w * h / 8000)) }, () => ({
+            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .25,
+            f: Math.random() * 6.3, v: .4 + Math.random() * 1.6, oro: Math.random() < .12,
+        }));
+    };
+    const dibujar = ts => {
+        ctx.clearRect(0, 0, w, h);
+        for (const e of estrellas) {
+            ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(e.f + ts / 1000 * e.v));
+            ctx.fillStyle = e.oro ? '#ffd56b' : '#ffffff';
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, e.r, 0, 6.2832);
+            ctx.fill();
+        }
+        if (!fugaz && Math.random() < .005) {
+            fugaz = { x: Math.random() * w * .7, y: Math.random() * h * .45, vx: 10 + Math.random() * 6, vy: 3 + Math.random() * 3, vida: 0 };
+        }
+        if (fugaz) {
+            const { x, y, vx, vy } = fugaz;
+            const g = ctx.createLinearGradient(x, y, x - vx * 14, y - vy * 14);
+            g.addColorStop(0, 'rgba(255,230,170,.95)');
+            g.addColorStop(1, 'rgba(255,230,170,0)');
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - vx * 14, y - vy * 14);
+            ctx.stroke();
+            fugaz.x += vx; fugaz.y += vy;
+            if (++fugaz.vida > 80) fugaz = null;
+        }
+        ctx.globalAlpha = 1;
+    };
+    medir();
+    dibujar(0);
+    // (En el móvil la barra del navegador cambia el alto al bajar: solo se rehace si cambia de verdad.)
+    addEventListener('resize', () => {
+        if (innerWidth !== w || Math.abs(innerHeight - h) > 150) { medir(); dibujar(0); }
+    });
+    if (QUIETO.matches) return;
+    let antes = 0;
+    const bucle = ts => {
+        if (ts - antes > 33) { dibujar(ts); antes = ts; }
+        requestAnimationFrame(bucle);
+    };
+    requestAnimationFrame(bucle);
+}
+
+// --- Avisos, la tabla y el servidor --------------------------------------------------
+function pintarAviso(titulo, texto, boton, podioLibre) {
     $('filas').replaceChildren();
-    $('tabla').hidden = true;
+    $('sin-nadie').hidden = true;
+    $('buscar-caja').hidden = true;
+    $('paises-caja').hidden = true;
+    if (podioLibre) pintarPodio(null, true);
+    else $('podio').replaceChildren();
     const a = $('aviso');
     a.replaceChildren(crear('strong', '', titulo));
     if (texto) a.append(crear('span', '', texto));
     if (boton) a.append(boton);
     a.hidden = false;
+    pintarBarraYo();
+}
+function botonReintentar() {
+    const b = crear('button', 'boton boton-cristal', t('reintentar'));
+    b.type = 'button';
+    b.addEventListener('click', () => empezar());
+    return b;
 }
 
-function pintarFilas(r) {
-    const cuerpo = $('filas');
-    cuerpo.replaceChildren();
-    $('aviso').hidden = true;
-    $('tabla').hidden = false;
-    let puesto = 0, anterior = null;
-    r.filas.forEach((f, i) => {
-        // (Empatados, el mismo puesto.)
-        if (f.valor !== anterior) puesto = i + 1;
-        anterior = f.valor;
-        const tr = document.createElement('tr');
-        const p = crear('span', 'puesto' + (puesto <= 3 ? ' m' + puesto : ''), numero(puesto));
-        p.setAttribute('aria-label', t('puesto', puesto));
-        const td1 = crear('td', 'c-puesto');
-        td1.append(p);
-        const quien = crear('div', 'jugador');
-        const nombre = crear('div');
-        nombre.append(crear('div', 'nick', f.nick), crear('div', 'fecha-movil', fecha(f.fecha, true)));
-        quien.append(bandera(f.pais), nombre);
-        const td2 = crear('td', 'c-jugador');
-        td2.append(quien);
-        const td3 = crear('td', 'c-marca', marca(r.unidad, f.valor));
-        const td4 = crear('td', 'c-fecha', fecha(f.fecha));
-        const td5 = crear('td', 'c-avisar');
-        const b = crear('button', 'avisar');
-        b.type = 'button';
-        b.title = t('avisar');
-        b.setAttribute('aria-label', t('avisar') + ': ' + f.nick);
-        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2a1 1 0 0 1 1 1v.4C7.3 2.8 8.7 2.5 10.2 2.9c1.6.4 2.6 1.3 4.3 1.6 1.4.2 2.7 0 4.1-.6a1 1 0 0 1 1.4.9v9a1 1 0 0 1-.6.9c-1.9.9-3.7 1.1-5.4.8-1.8-.3-2.9-1.2-4.4-1.6-1.2-.3-2.3-.1-3.6.6V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Z"/></svg>';
-        b.addEventListener('click', () => avisar(f, b));
-        td5.append(b);
-        tr.append(td1, td2, td3, td4, td5);
-        cuerpo.append(tr);
-    });
-}
-
-async function pintarTabla() {
+async function pintarTabla(silencioso) {
     const tabla = tablaElegida();
     $('filtro-periodo').hidden = estado.pestana === 'retos';       // (Un reto es de un día)
     if (!tabla) {
+        ++pidiendo;
         $('resumen').textContent = '';
-        pintarAviso(t(estado.pestana === 'retos' ? 'sinRetos' : 'sinRecreativos'), t('vacioComo'));
+        pintarAviso(t(estado.pestana === 'retos' ? 'sinRetos' : 'sinRecreativos'), t('vacioComo'), null, true);
         return;
     }
     const yo = ++pidiendo;
     document.body.classList.add('cargando');
-    $('resumen').textContent = t('cargando');
+    if (!silencioso) $('resumen').textContent = t('cargando');
     const q = new URLSearchParams({ t: tabla, n: '100' });
     if (estado.pais) q.set('pais', estado.pais);
     if (estado.pestana !== 'retos' && estado.periodo !== 'todo') q.set('periodo', estado.periodo);
@@ -429,20 +879,27 @@ async function pintarTabla() {
         if (!res.ok) throw new Error(String(res.status));
         const r = await res.json();
         if (yo !== pidiendo) return;
+        const nueva = tabla !== ultimaTabla;
+        ultimaTabla = tabla;
         $('resumen').textContent = t('jugadores', numero(r.total));
         if (!r.filas.length) {
             const filtrado = estado.pais || (estado.pestana !== 'retos' && estado.periodo !== 'todo');
-            pintarAviso(t(filtrado ? 'vacioFiltro' : 'vacio'), filtrado ? '' : t('vacioComo'));
-        } else {
-            pintarFilas(r);
+            pintarAviso(t(filtrado ? 'vacioFiltro' : 'vacio'), filtrado ? '' : t('vacioComo'), null, true);
+            return;
         }
+        const animar = !silencioso;
+        $('aviso').hidden = true;
+        $('buscar-caja').hidden = false;
+        pintarPodio(r, animar);
+        pintarLista(r, animar);
+        pintarPaises(r, animar);
+        filtrarBusqueda();
+        marcarYo();
+        if (animar && nueva) setTimeout(confeti, 1150);
     } catch {
-        if (yo !== pidiendo) return;
+        if (yo !== pidiendo || silencioso) return;     // (Si falla al refrescar solo, se queda lo de antes)
         $('resumen').textContent = '';
-        const b = crear('button', 'boton boton-cristal', t('reintentar'));
-        b.type = 'button';
-        b.addEventListener('click', () => empezar());
-        pintarAviso(t('error'), '', b);
+        pintarAviso(t('error'), '', botonReintentar());
     } finally {
         if (yo === pidiendo) document.body.classList.remove('cargando');
     }
@@ -465,7 +922,17 @@ function nota(texto) {
     n.textContent = texto;
     n.hidden = false;
     clearTimeout(relojNota);
-    relojNota = setTimeout(() => { n.hidden = true; }, 3000);
+    relojNota = setTimeout(() => { n.hidden = true; }, 3200);
+}
+
+async function compartir() {
+    guardarEnDireccion();
+    try {
+        await navigator.clipboard.writeText(location.href);
+        nota(t('copiado'));
+    } catch {
+        nota(location.href);
+    }
 }
 
 // --- Los textos fijos, el idioma y los filtros ----------------------------------
@@ -473,10 +940,18 @@ function pintarTextos() {
     const l = estado.idioma;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    document.title = `${t('titulo')} · Modo Avión y Viajes`;
+    document.title = `${t('titulo')} · Modo Avión y Viajes · Eaglebolt`;
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
-    $('p-retos').textContent = DATOS.textos.reto[iIdioma()];
-    $('p-recreativos').textContent = DATOS.textos.recreativos[iIdioma()];
+    $('p-retos-texto').textContent = DATOS.textos.reto[iIdioma()];
+    $('p-recreativos-texto').textContent = DATOS.textos.recreativos[iIdioma()];
+    $('buscar').placeholder = t('buscar');
+    for (const id of ['actualizar', 'compartir']) $(id).title = t(id);
+    // La web de los juegos está en español y en inglés.
+    const web = l === 'es' ? '../' : '../en/';
+    document.querySelector('.logo').href = web;
+    $('volver').href = web;
+    $('descubre-ma').href = web + '#modo-avion';
+    $('descubre-eb').href = web + '#eaglebolt';
     // Los países, por su nombre en este idioma.
     const sel = $('pais');
     const col = new Intl.Collator(LOCALE[l]);
@@ -489,15 +964,26 @@ function pintarControles() {
     for (const b of document.querySelectorAll('#pestanas button')) {
         b.setAttribute('aria-selected', b.dataset.pestana === estado.pestana ? 'true' : 'false');
     }
+    $('panel').setAttribute('aria-labelledby', 'p-' + estado.pestana);
     for (const b of document.querySelectorAll('#periodo button')) {
         b.setAttribute('aria-pressed', b.dataset.periodo === estado.periodo ? 'true' : 'false');
     }
+}
+
+function pintarVista() {
+    for (const b of document.querySelectorAll('#juegos .juego-carta')) {
+        b.setAttribute('aria-pressed', b.dataset.juego === estado.vista ? 'true' : 'false');
+    }
+    $('vista-ma').hidden = estado.vista !== 'ma';
+    $('vista-eb').hidden = estado.vista !== 'eb';
+    pintarBarraYo();
 }
 
 // El estado, en la dirección (#...): se puede compartir el enlace de una tabla.
 function guardarEnDireccion() {
     const q = new URLSearchParams();
     q.set('l', estado.idioma);
+    if (estado.vista === 'eb') q.set('j', 'eb');
     q.set('v', estado.pestana);
     if (estado.pestana === 'retos' && estado.reto) q.set('t', estado.reto);
     if (estado.pestana === 'recreativos' && estado.juego) q.set('t', `${estado.juego}-${estado.variante}`);
@@ -508,41 +994,47 @@ function guardarEnDireccion() {
 function leerDireccion() {
     const q = new URLSearchParams(location.hash.slice(1));
     if (IDIOMAS.includes(q.get('l'))) estado.idioma = q.get('l');
+    estado.vista = q.get('j') === 'eb' ? 'eb' : 'ma';
     if (['vr', 'retos', 'recreativos'].includes(q.get('v'))) estado.pestana = q.get('v');
     const tabla = q.get('t') || '';
     let m = /^reto-(\d{8})-[a-z0-9]+-\d+$/.exec(tabla);
     if (m) { estado.reto = tabla; estado.dia = m[1]; }
     m = /^([a-z0-9]+)-(\d+)$/.exec(tabla);
     if (m) { estado.juego = m[1]; estado.variante = +m[2]; }
-    if (/^[A-Z]{2}$/.test(q.get('pais') || '')) estado.pais = q.get('pais');
-    if (['semana', 'mes', 'todo'].includes(q.get('periodo'))) estado.periodo = q.get('periodo');
+    estado.pais = /^[A-Z]{2}$/.test(q.get('pais') || '') ? q.get('pais') : '';
+    estado.periodo = ['semana', 'mes', 'todo'].includes(q.get('periodo')) ? q.get('periodo') : 'todo';
 }
 
-function cambiar() {
+function cambiar(silencioso, sinEleccion) {
     document.body.classList.toggle('en-retos', estado.pestana === 'retos');
     pintarControles();
-    pintarEleccion();
+    if (!sinEleccion) pintarEleccion();
     guardarEnDireccion();
-    pintarTabla();
+    pintarTabla(silencioso);
 }
 
-async function empezar() {
+// Pide las tablas que hay y pinta la elegida. ('silencioso': el refresco solo,
+// cada minuto: sin animaciones y sin avisos si falla.)
+async function empezar(silencioso) {
+    const antes = JSON.stringify(TABLAS);
     try {
         const r = await fetch(`${servidor()}/v1/tablas`);
         if (!r.ok) throw new Error(String(r.status));
-        TABLAS = (await r.json()).tablas || [];
+        const j = await r.json();
+        TABLAS = j.tablas || [];
+        HOY = typeof j.hoy === 'string' ? j.hoy : '';
     } catch {
+        if (silencioso) return;
         TABLAS = [];
-        const b = crear('button', 'boton boton-cristal', t('reintentar'));
-        b.type = 'button';
-        b.addEventListener('click', () => empezar());
         pintarControles();
         $('eleccion').replaceChildren();
         $('resumen').textContent = '';
-        pintarAviso(t('error'), '', b);
+        pintarAviso(t('error'), '', botonReintentar());
         return;
     }
-    cambiar();
+    pintarCifras(!silencioso);
+    // (Al refrescar solo, los botones de arriba se rehacen únicamente si ha cambiado algo.)
+    cambiar(silencioso, silencioso && antes === JSON.stringify(TABLAS));
 }
 
 async function iniciar() {
@@ -550,29 +1042,56 @@ async function iniciar() {
     const delNavegador = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2).toLowerCase());
     estado.idioma = delNavegador.find(x => IDIOMAS.includes(x)) || 'en';
     leerDireccion();
+    YO = leerYo();
+    cielo();
     DATOS = await (await fetch('datos.json')).json();
 
     const sel = $('idioma');
     sel.replaceChildren(...IDIOMAS.map(l => new Option(NOMBRE_IDIOMA[l], l)));
     sel.value = estado.idioma;
-    sel.addEventListener('change', () => { estado.idioma = sel.value; pintarTextos(); cambiar(); });
+    sel.addEventListener('change', () => { estado.idioma = sel.value; pintarTextos(); pintarCifras(false); cambiar(); });
     $('pais').addEventListener('change', e => { estado.pais = e.target.value; cambiar(); });
     for (const b of document.querySelectorAll('#pestanas button')) {
         b.addEventListener('click', () => { estado.pestana = b.dataset.pestana; cambiar(); });
     }
     for (const b of document.querySelectorAll('#periodo button')) {
-        b.type = 'button';
         b.addEventListener('click', () => { estado.periodo = b.dataset.periodo; cambiar(); });
     }
+    for (const b of document.querySelectorAll('#juegos .juego-carta')) {
+        b.addEventListener('click', () => {
+            if (estado.vista === b.dataset.juego) return;
+            estado.vista = b.dataset.juego;
+            pintarVista();
+            guardarEnDireccion();
+        });
+    }
+    $('buscar').addEventListener('input', filtrarBusqueda);
+    $('actualizar').addEventListener('click', () => empezar());
+    $('compartir').addEventListener('click', compartir);
+    $('yo-ver').addEventListener('click', () => {
+        const li = filaYo();
+        if (!li) return;
+        if ($('buscar').value) { $('buscar').value = ''; filtrarBusqueda(); }
+        li.scrollIntoView({ behavior: QUIETO.matches ? 'auto' : 'smooth', block: 'center' });
+        li.classList.remove('destello');
+        void li.offsetWidth;
+        li.classList.add('destello');
+    });
     // (Un enlace a otra tabla con la página ya abierta.)
     window.addEventListener('hashchange', () => {
         leerDireccion();
         sel.value = estado.idioma;
         pintarTextos();
+        pintarVista();
         cambiar();
     });
+    // En directo: cada minuto, si se está mirando, se pide otra vez sin hacer ruido.
+    setInterval(() => {
+        if (document.visibilityState === 'visible' && estado.vista === 'ma' && !document.body.classList.contains('cargando')) empezar(true);
+    }, 60000);
     pintarTextos();
     pintarControles();
+    pintarVista();
     empezar();
 }
 
