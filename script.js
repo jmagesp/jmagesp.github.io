@@ -200,4 +200,37 @@
     if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
     x0 = null;
   });
+
+  // ---- El minipodio de la clasificación mundial: los tres primeros de VECTOR RUNNER, en directo ----
+  // (Lo del servidor se pone siempre como texto. Si no contesta, se quedan los «¿Tú?».)
+  const miniPodio = document.getElementById("mini-podio");
+  if (miniPodio && window.fetch) {
+    const lengua = document.documentElement.lang === "en" ? "en" : "es";
+    const cifra = new Intl.NumberFormat(lengua === "en" ? "en-GB" : "es-ES");
+    let paises = null;
+    try { paises = new Intl.DisplayNames([lengua], { type: "region" }); } catch (e) { /* (Navegador antiguo: sin país) */ }
+    const marca = (unidad, v) => {
+      if (unidad === "s") return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`;
+      return cifra.format(v) + (unidad === "m" ? "\u00a0m" : "");
+    };
+    const tono = (texto) => { let h = 0; for (const c of texto) h = (h * 31 + c.codePointAt(0)) >>> 0; return h % 360; };
+    fetch("https://modoavion-clasificacion.testerjuegos1.workers.dev/v1/tabla?t=vectorrunner&n=3")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((r) => {
+        miniPodio.querySelectorAll(".cp").forEach((cp) => {
+          const f = (r.filas || [])[+cp.dataset.i];
+          if (!f) return;
+          cp.classList.remove("libre");
+          const avatar = cp.querySelector(".cp-avatar");
+          avatar.textContent = (Array.from(String(f.nick).trim())[0] || "?").toLocaleUpperCase(lengua);
+          avatar.style.setProperty("--h", tono(String(f.ref || f.nick)));
+          cp.querySelector(".cp-nick").textContent = f.nick;
+          cp.querySelector(".cp-valor").textContent = marca(r.unidad, f.valor);
+          let pais = "";
+          try { pais = f.pais && paises ? paises.of(f.pais) : ""; } catch (e) { /* (Código raro: sin país) */ }
+          cp.querySelector(".cp-pais").textContent = pais;
+        });
+      })
+      .catch(() => {});
+  }
 })();
