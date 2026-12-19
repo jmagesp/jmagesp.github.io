@@ -17,8 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="clasificacion.css">
-  <script src="clasificacion.js" defer></script>
+  <!-- (?v=: al cambiar la página, el navegador pide los archivos nuevos y no mezcla los de antes) -->
+  <link rel="stylesheet" href="clasificacion.css?v=20261219b">
+  <script src="clasificacion.js?v=20261219b" defer></script>
 </head>
 <body>
 
@@ -107,6 +108,8 @@
       </div>
 
       <p class="resumen" id="eb-resumen" aria-live="polite"></p>
+      <!-- (Si el servidor no contesta: que se ve la copia, y de cuándo es.) -->
+      <p class="copia" id="copia" role="status" hidden></p>
 
       <div class="podio" id="eb-podio" aria-hidden="true"></div>
 

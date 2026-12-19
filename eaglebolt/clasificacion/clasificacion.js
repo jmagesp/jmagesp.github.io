@@ -4,7 +4,9 @@
 //  Pide las tablas al servidor de Eaglebolt (servidor/clasificacion en el
 //  repositorio del juego: un Worker de Cloudflare) y las enseña con un podio,
 //  la lista y los países: tres tablas, una por dificultad (puntos-0, -1 y -2),
-//  con la mejor partida de cada piloto, la fase a la que llegó y su avión.
+//  con la mejor partida de cada piloto, la fase a la que llegó y su avión. Si
+//  el servidor no contesta (en España, durante el fútbol), las saca de su copia
+//  en GitHub, de hace unos minutos, y lo avisa.
 //  Es una página aparte de la de Modo Avión y Viajes (/clasificacion/, que es
 //  de ese juego), con su mismo aspecto. Las banderas (banderas.webp) y los
 //  nombres de los países (datos.json) son una copia de los de esa página.
@@ -26,6 +28,8 @@ const LOCALE = {
 // Los textos de la página.
 const T = {
     es: {
+        copia: 'El servidor en directo no responde desde tu conexión: son los datos de hace %s min.',
+        copiaCorta: 'Hace %s min',
         actualizar: 'Actualizar',
         avisar: 'Avisar de este nombre',
         buscar: 'Busca un nombre…',
@@ -79,6 +83,8 @@ const T = {
         yoMarcado: 'Hecho. Saldrás resaltado en todas las tablas (solo en este aparato).',
     },
     en: {
+        copia: 'The live server isn’t answering from your connection: this is the data from %s min ago.',
+        copiaCorta: '%s min ago',
         actualizar: 'Refresh',
         avisar: 'Report this name',
         buscar: 'Search a name…',
@@ -132,6 +138,8 @@ const T = {
         yoMarcado: 'Done. You’ll be highlighted on every board (on this device only).',
     },
     zh: {
+        copia: '实时服务器在你的网络下没有响应：以下是 %s 分钟前的数据。',
+        copiaCorta: '%s 分钟前',
         actualizar: '刷新',
         avisar: '举报这个名字',
         buscar: '搜索名字…',
@@ -185,6 +193,8 @@ const T = {
         yoMarcado: '好了。你会在所有榜单上高亮显示（仅限本设备）。',
     },
     hi: {
+        copia: 'आपके कनेक्शन से लाइव सर्वर जवाब नहीं दे रहा: ये %s मिनट पहले के आँकड़े हैं।',
+        copiaCorta: '%s मिनट पहले',
         actualizar: 'ताज़ा करें',
         avisar: 'इस नाम की शिकायत करें',
         buscar: 'कोई नाम खोजें…',
@@ -238,6 +248,8 @@ const T = {
         yoMarcado: 'हो गया। आप हर तालिका में हाइलाइट दिखेंगे (सिर्फ़ इस डिवाइस पर)।',
     },
     ar: {
+        copia: 'الخادم المباشر لا يستجيب من اتصالك: هذه بيانات قبل %s دقيقة.',
+        copiaCorta: 'قبل %s دقيقة',
         actualizar: 'تحديث',
         avisar: 'الإبلاغ عن هذا الاسم',
         buscar: 'ابحث عن اسم…',
@@ -291,6 +303,8 @@ const T = {
         yoMarcado: 'تم. ستظهر مميزًا في كل الجداول (على هذا الجهاز فقط).',
     },
     fr: {
+        copia: 'Le serveur en direct ne répond pas depuis votre connexion\u00a0: voici les données d’il y a %s\u00a0min.',
+        copiaCorta: 'Il y a %s\u00a0min',
         actualizar: 'Actualiser',
         avisar: 'Signaler ce nom',
         buscar: 'Chercher un nom…',
@@ -344,6 +358,8 @@ const T = {
         yoMarcado: 'C’est fait. Vous serez mis en valeur dans tous les classements (sur cet appareil seulement).',
     },
     bn: {
+        copia: 'আপনার সংযোগ থেকে লাইভ সার্ভার সাড়া দিচ্ছে না: এগুলো %s মিনিট আগের তথ্য।',
+        copiaCorta: '%s মিনিট আগে',
         actualizar: 'রিফ্রেশ করুন',
         avisar: 'এই নামটি রিপোর্ট করুন',
         buscar: 'একটি নাম খুঁজুন…',
@@ -397,6 +413,8 @@ const T = {
         yoMarcado: 'হয়ে গেছে। সব তালিকায় আপনাকে হাইলাইট করে দেখানো হবে (শুধু এই ডিভাইসে)।',
     },
     pt: {
+        copia: 'O servidor ao vivo não está respondendo na sua conexão: estes são os dados de %s min atrás.',
+        copiaCorta: 'Há %s min',
         actualizar: 'Atualizar',
         avisar: 'Denunciar este nome',
         buscar: 'Procure um nome…',
@@ -450,6 +468,8 @@ const T = {
         yoMarcado: 'Pronto. Você vai aparecer em destaque em todas as tabelas (só neste aparelho).',
     },
     ru: {
+        copia: 'Сервер не отвечает с вашего подключения: это данные %s мин назад.',
+        copiaCorta: '%s мин назад',
         actualizar: 'Обновить',
         avisar: 'Пожаловаться на это имя',
         buscar: 'Найти имя…',
@@ -503,6 +523,8 @@ const T = {
         yoMarcado: 'Готово. Вы будете выделены во всех таблицах (только на этом устройстве).',
     },
     id: {
+        copia: 'Server langsung tidak merespons dari koneksimu: ini data %s menit yang lalu.',
+        copiaCorta: '%s menit lalu',
         actualizar: 'Muat ulang',
         avisar: 'Laporkan nama ini',
         buscar: 'Cari nama…',
@@ -783,6 +805,94 @@ function servidorEb() {
     const local = h => /^(127\.0\.0\.1|localhost)$/.test(h);
     if (otro && local(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(otro)) return otro;
     return SERVIDOR_EB;
+}
+
+// La copia de las tablas, para cuando el servidor no contesta: durante el fútbol,
+// los operadores de España cortan direcciones de Cloudflare, también las de
+// workers.dev. La hace cada 15 minutos .github/workflows/clasificacion-eb.yml (en
+// el repositorio de esta web, fuera de España; su fuente, en el del juego:
+// servidor/clasificacion/copia) y la deja en la rama «datos-eb», que se lee desde
+// raw.githubusercontent.com. (Es otra que la de Modo Avión, la rama «datos».)
+// Para probarla en este ordenador: ?copia=http://127.0.0.1:<puerto>/<archivo>.json
+// (solo si la página es local).
+const COPIA_WEB = 'https://raw.githubusercontent.com/jmagesp/jmagesp.github.io/datos-eb/instantanea.json';
+function direccionCopia() {
+    const otra = new URLSearchParams(location.search).get('copia');
+    const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    if (otra && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+\/[\w./-]+$/.test(otra)) return otra;
+    return COPIA_WEB;
+}
+const ESPERA_DIRECTO = 6000;    // (Cortado, no contesta nunca: no se le espera más)
+const VIDA_COPIA = 120000;      // (La copia se vuelve a pedir pasados dos minutos)
+let COPIA = null;               // { generado, tablas, datos: { 'puntos-N|<periodo>': respuesta } }
+let copiaPedida = 0;
+let directoCaido = 0;           // Cuándo dejó de contestar el servidor (0: contesta)
+let deCopia = false;            // Lo que se ve ahora sale de la copia
+
+async function pedirDirecto(ruta) {
+    const corte = new AbortController();
+    const reloj = setTimeout(() => corte.abort(), ESPERA_DIRECTO);
+    try {
+        // (Siempre lo de ahora: sin lo que el navegador tenga guardado de antes.)
+        const r = await fetch(servidorEb() + ruta, { cache: 'no-cache', signal: corte.signal });
+        if (!r.ok) throw new Error(String(r.status));
+        return await r.json();
+    } finally {
+        clearTimeout(reloj);
+    }
+}
+
+// La misma respuesta que daría el servidor, sacada de la copia. (El país se
+// filtra aquí, entre las 100 primeras de la tabla, que es lo que guarda.)
+async function pedirCopia(ruta) {
+    if (!COPIA || Date.now() - copiaPedida > VIDA_COPIA) {
+        const r = await fetch(direccionCopia(), { cache: 'no-cache' });
+        if (!r.ok) throw new Error(String(r.status));
+        const c = await r.json();
+        if (!c || !c.tablas || !c.datos) throw new Error('copia');
+        COPIA = c;
+        copiaPedida = Date.now();
+    }
+    const u = new URL(ruta, location.href);
+    if (u.pathname.endsWith('/v1/tablas')) return COPIA.tablas;
+    const q = u.searchParams;
+    const tabla = q.get('t') || '';
+    const r = COPIA.datos[`${tabla}|${q.get('periodo') || 'todo'}`];
+    if (!r) return { tabla, orden: 'desc', unidad: '', total: 0, filas: [] };
+    const pais = q.get('pais');
+    if (!pais) return r;
+    const filas = r.filas.filter(f => f.pais === pais);
+    return { ...r, total: filas.length, filas };
+}
+
+// Del servidor, o de la copia si no contesta. (Si acaba de fallar, no se le
+// vuelve a esperar hasta pasado un minuto: el refresco solo lo prueba.)
+async function pedir(ruta) {
+    if (!directoCaido || Date.now() - directoCaido > 60000) {
+        try {
+            const r = await pedirDirecto(ruta);
+            directoCaido = 0;
+            ponerCopia(false);
+            return r;
+        } catch {
+            directoCaido = Date.now();
+        }
+    }
+    const r = await pedirCopia(ruta);
+    ponerCopia(true);
+    return r;
+}
+
+// Avisa de que se ve la copia (y de cuándo es), arriba y bajo los botones.
+function ponerCopia(si) {
+    deCopia = si;
+    document.body.classList.toggle('en-copia', si);
+    const min = si ? Math.round((Date.now() - Date.parse(COPIA.generado)) / 60000) : 0;
+    const hace = numero(Number.isFinite(min) ? Math.max(1, min) : 1);
+    for (const e of document.querySelectorAll('[data-t="enDirecto"]')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
+    const p = $('copia');
+    p.hidden = !si;
+    p.textContent = si ? t('copia', hace) : '';
 }
 
 // Los países que se pueden elegir en el juego. (Los que no tienen bandera en
@@ -1107,9 +1217,7 @@ async function pintarTablaEb(silencioso) {
     if (eb.pais) q.set('pais', eb.pais);
     if (eb.periodo !== 'todo') q.set('periodo', eb.periodo);
     try {
-        const res = await fetch(`${servidorEb()}/v1/tabla?${q}`);
-        if (!res.ok) throw new Error(String(res.status));
-        const r = await res.json();
+        const r = await pedir(`/v1/tabla?${q}`);
         if (yo !== eb.pidiendo) return;
         if (!Array.isArray(r.filas)) throw new Error('filas');
         const nueva = eb.tabla !== eb.ultima;
@@ -1137,9 +1245,7 @@ function cambiarEb(silencioso) {
 async function empezarEb(silencioso) {
     eb.empezado = true;
     try {
-        const r = await fetch(`${servidorEb()}/v1/tablas`);
-        if (!r.ok) throw new Error(String(r.status));
-        const j = await r.json();
+        const j = await pedir('/v1/tablas');
         const n = v => Number.isSafeInteger(v) && v > 0 ? v : 0;
         const tablas = Array.isArray(j.tablas) ? j.tablas : [];
         eb.tablas = [0, 1, 2].map(i => n((tablas.find(x => x && x.tabla === 'puntos-' + i) || {}).jugadores));
@@ -1217,6 +1323,8 @@ function pintarTextos() {
     $('clasif-ma').href = `../../clasificacion/#l=${l}`;
     $('clasif-ma').textContent = `${t('titulo')} · Modo Avión y Viajes`;
     pintarTextosEb();
+    // (Si se ve la copia, su aviso también en el idioma nuevo.)
+    if (deCopia) ponerCopia(true);
 }
 
 // Lo elegido, en la dirección (#l=es&d=1&pais=ES&periodo=mes): se puede

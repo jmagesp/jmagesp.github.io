@@ -173,6 +173,12 @@ body.cargando #actualizar svg { animation: gira .9s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 .resumen { margin: 16px 0 0; font-size: 14px; font-weight: 600; color: var(--suave); text-align: center; min-height: 1.5em; }
 
+/* Sin servidor (en España, durante el fútbol): la copia de hace unos minutos.
+   El «En directo» pasa a ámbar y quieto, con cuándo es la copia. */
+.copia { max-width: 640px; margin: 10px auto 0; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; text-align: center; color: #ffe3a3; background: rgba(255,196,61,.10); box-shadow: inset 0 0 0 1px rgba(255,196,61,.32); }
+.en-copia .en-vivo { background: rgba(255,196,61,.12); color: #ffe3a3; box-shadow: inset 0 0 0 1px rgba(255,196,61,.38); }
+.en-copia .latido { background: #ffc43d; animation: none; box-shadow: none; }
+
 /* ---------- Podio ---------- */
 .podio {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px;

@@ -1,0 +1,57 @@
+# =============================================================================
+#  La copia de la clasificación mundial de Eaglebolt
+# -----------------------------------------------------------------------------
+#  Va en jmagesp.github.io, en .github/workflows/clasificacion-eb.yml (con
+#  instantanea.mjs en .github/clasificacion-eb/). La fuente está en el
+#  repositorio del juego: servidor/clasificacion/copia.
+#
+#  Para cuando el servidor de la clasificación (un Worker de Cloudflare) no
+#  contesta: en España, durante el fútbol, los operadores cortan direcciones de
+#  Cloudflare. Cada 15 minutos, desde GitHub (fuera de España), pide las tres
+#  tablas y las deja en la rama «datos-eb» (instantanea.json): un solo commit
+#  que se reemplaza cada vez, así que no llena la historia ni toca la web. La
+#  página eaglebolt/clasificacion/ la lee desde raw.githubusercontent.com si el
+#  servidor no le contesta. También se lanza a mano (Actions › Copia de la
+#  clasificación de Eaglebolt).
+#
+#  Es aparte de la copia de Modo Avión y Viajes (clasificacion.yml, rama
+#  «datos»): otro proceso, otra rama y otros minutos.
+# =============================================================================
+name: Copia de la clasificación de Eaglebolt
+
+on:
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copia-clasificacion-eb
+  cancel-in-progress: false
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Pide las tablas
+        run: |
+          mkdir copia
+          node .github/clasificacion-eb/instantanea.mjs copia/instantanea.json
+
+      - name: La deja en la rama «datos-eb»
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd copia
+          git init -q -b datos-eb
+          git add instantanea.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Copia de la clasificación de Eaglebolt"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datos-eb
