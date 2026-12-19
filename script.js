@@ -49,7 +49,7 @@
     if (menosMovimiento) { el.textContent = fin; return; }
     const t0 = performance.now(), dur = 1400;
     const paso = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(paso);
     };
@@ -139,67 +139,6 @@
       });
     }
   }
-
-  // ---- Visor de capturas ----
-  const capturas = idioma === "en" ? [
-    ["accion", "Desert: waves of planes and tanks"],
-    ["cabina", "The cinematic intro, from the fighter's cockpit"],
-    ["dragon", "The mecha dragon, in the cherry blossom valley"],
-    ["galeon", "The pirate galleon fires broadsides from the sea"],
-    ["laser", "The mothership and its laser, over the volcano"],
-    ["islas", "The gunship seaplane, among floating islands"],
-    ["enfurecido", "It's enraged! The hive drone in the red canyon"],
-    ["hangar", "The hangar: 13 planes with three upgrades each"],
-    ["vinilos", "25 animated liveries, no random draws"],
-    ["dos_jugadores", "Two players at once"],
-  ] : [
-    ["accion", "Desierto: oleadas de aviones y tanques"],
-    ["cabina", "La intro de cine, desde la cabina del caza"],
-    ["dragon", "El dragón mecánico, en el valle de cerezos"],
-    ["galeon", "El galeón pirata dispara andanadas desde el mar"],
-    ["laser", "La nave nodriza y su láser, en el volcán"],
-    ["islas", "El hidroavión artillado, entre islas flotantes"],
-    ["enfurecido", "¡Se enfurece! El dron colmena en el cañón rojo"],
-    ["hangar", "El hangar: 13 aviones con tres mejoras cada uno"],
-    ["vinilos", "25 vinilos animados, sin sorteos"],
-    ["dos_jugadores", "Dos jugadores a la vez"],
-  ];
-  const visor = document.getElementById("visor");
-  const vImg = document.getElementById("visor-img");
-  const vPie = document.getElementById("visor-pie");
-  const base = visor.dataset.base || "img/";
-  let actual = 0;
-  const mostrar = (i) => {
-    actual = (i + capturas.length) % capturas.length;
-    const [nombre, texto] = capturas[actual];
-    vImg.src = `${base}eb-${nombre}-1600.webp`;
-    vImg.alt = texto;
-    vPie.textContent = `${actual + 1} / ${capturas.length} · ${texto}`;
-  };
-  document.querySelectorAll('[data-galeria="eb"]').forEach((b) => {
-    b.addEventListener("click", () => {
-      mostrar(+b.dataset.indice || 0);
-      if (typeof visor.showModal === "function") visor.showModal();
-      else visor.setAttribute("open", "");
-    });
-  });
-  document.getElementById("visor-ant").addEventListener("click", () => mostrar(actual - 1));
-  document.getElementById("visor-sig").addEventListener("click", () => mostrar(actual + 1));
-  document.getElementById("visor-cerrar").addEventListener("click", () => visor.close());
-  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
-  visor.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") mostrar(actual + 1);
-    if (e.key === "ArrowLeft") mostrar(actual - 1);
-  });
-  // Deslizar con el dedo en el móvil
-  let x0 = null;
-  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  visor.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
-    x0 = null;
-  });
 
   // ---- El minipodio de la clasificación mundial: los tres primeros de VECTOR RUNNER, en directo ----
   // (Lo del servidor se pone siempre como texto. Si no contesta, se quedan los «¿Tú?».)

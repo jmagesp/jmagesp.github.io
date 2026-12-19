@@ -1,0 +1,494 @@
+<!doctype html>
+<!--
+  El manual de Eaglebolt para la web, en español y en inglés, al día con la 3.1.
+  (El Word/PDF del repositorio EagleBolt es el de la 2.1.1.)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eaglebolt — Manual del jugador · Player's manual</title>
+<meta name="description" content="Cómo se juega a Eaglebolt: controles, la partida, los 15 mundos y sus jefes, los 16 aviones, la campaña y dos jugadores.">
+<meta name="theme-color" content="#0b1428">
+<link rel="icon" href="../../img/eb-icon.png">
+<style>
+  :root { --cielo: #0b1428; --panel: #13213d; --linea: #253657; --papel: #eef2fb; --ceniza: #a5b1cc; --oro: #ffc83d; --naranja: #ff7a3d; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cielo); color: var(--papel); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+  a { color: var(--oro); }
+  .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 10px 18px;
+           background: rgba(11,20,40,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  .barra img { width: 34px; height: 34px; border-radius: 9px; }
+  .barra b { flex: 1; font-size: 15px; letter-spacing: .02em; }
+  .barra a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linea); }
+  .barra a:hover { box-shadow: inset 0 0 0 1px var(--oro); }
+  main { max-width: 820px; margin: 0 auto; padding: 0 18px 80px; }
+  section.idioma { padding-top: 36px; }
+  .cabeza { position: relative; overflow: hidden; border-radius: 22px; padding: 120px 26px 26px; margin-bottom: 22px;
+            background: linear-gradient(180deg, rgba(11,20,40,0) 20%, rgba(11,20,40,.92) 85%), url("../../img/eb-key-960.webp") center 30% / cover; }
+  .cabeza h1 { margin: 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
+  .cabeza h1 span { color: var(--oro); }
+  .fecha { color: var(--ceniza); margin: 6px 0 0; font-size: 15px; }
+  h2 { font-size: 1.3em; margin: 44px 0 10px; padding-top: 6px; scroll-margin-top: 70px; }
+  h2::before { content: ""; display: inline-block; width: 10px; height: 18px; margin-right: 10px; vertical-align: -2px;
+               background: linear-gradient(180deg, var(--oro), var(--naranja)); clip-path: polygon(60% 0, 0 58%, 42% 58%, 30% 100%, 100% 38%, 56% 38%); }
+  h3 { font-size: 1.04em; margin: 22px 0 4px; }
+  p, li { margin: 7px 0; }
+  ul, ol { padding-left: 22px; }
+  .indice { columns: 2; column-gap: 26px; background: var(--panel); border-radius: 16px; padding: 14px 18px 14px 38px; margin: 0; }
+  .indice li { break-inside: avoid; margin: 3px 0; }
+  .nota { background: var(--panel); border-left: 3px solid var(--oro); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+  .accesos { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .accesos a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px;
+               background: var(--panel); box-shadow: inset 0 0 0 1px var(--linea); color: var(--papel); }
+  .accesos a.oro { background: linear-gradient(100deg, #ffd56b, var(--oro) 40%, var(--naranja)); color: #1b0e00; box-shadow: none; }
+  .accesos a:hover { box-shadow: inset 0 0 0 1px var(--oro); }
+  .tabla { overflow-x: auto; margin: 10px 0; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linea); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { background: var(--panel); color: var(--oro); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  kbd { font: 600 13px/1 ui-monospace, Consolas, monospace; padding: 3px 6px; border-radius: 6px; background: #0a1122; box-shadow: inset 0 0 0 1px var(--linea), 0 2px 0 #050a16; white-space: nowrap; }
+  .separa { height: 1px; background: var(--linea); margin: 60px 0 0; border: 0; }
+  footer { text-align: center; color: var(--ceniza); font-size: 14px; padding: 30px 18px 50px; border-top: 1px solid var(--linea); }
+  @media (max-width: 640px) { .indice { columns: 1; } .cabeza { padding-top: 90px; } th, td { padding: 8px 9px; } }
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <img src="../../img/eb-icon.png" alt="" width="34" height="34">
+  <b>Eaglebolt</b>
+  <a href="#es" lang="es">ES</a>
+  <a href="#en" lang="en">EN</a>
+</div>
+
+<main>
+
+<!-- ============================== ESPAÑOL ============================== -->
+<section class="idioma" id="es" lang="es">
+  <div class="cabeza">
+    <h1>Eaglebolt: <span>manual del jugador</span></h1>
+    <p class="fecha">Versión 3.1 · diciembre de 2026</p>
+  </div>
+  <p><b>Eaglebolt</b> es un juego de aviones de combate en 3D con gráficos realistas. Pilotas un avión que avanza de izquierda a derecha por quince mundos: esquiva las balas, derriba oleadas de enemigos de aire, tierra y mar y, al final de cada fase, vence a un jefe enorme.</p>
+  <div class="accesos">
+    <a class="oro" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Google Play</a>
+    <a class="oro" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">Microsoft Store</a>
+    <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Privacidad</a>
+    <a href="https://jmagesp.github.io/clasificacion/#l=es&amp;j=eb">Clasificación mundial (muy pronto)</a>
+    <a href="https://jmagesp.github.io/">Web de los juegos</a>
+  </div>
+
+  <h2 id="es-indice">Índice</h2>
+  <ol class="indice">
+    <li><a href="#es-hay">Lo que vas a encontrar</a></li>
+    <li><a href="#es-empezar">Primeros pasos</a></li>
+    <li><a href="#es-controles">Cómo se controla</a></li>
+    <li><a href="#es-partida">La partida</a></li>
+    <li><a href="#es-potenciadores">Potenciadores y monedas</a></li>
+    <li><a href="#es-mundos">Los mundos y sus jefes</a></li>
+    <li><a href="#es-cartas">Las cartas de mejora</a></li>
+    <li><a href="#es-hangar">El hangar: los 16 aviones</a></li>
+    <li><a href="#es-vinilos">Los vinilos</a></li>
+    <li><a href="#es-campana">Campaña, logros y reto del día</a></li>
+    <li><a href="#es-dos">Dos jugadores</a></li>
+    <li><a href="#es-ajustes">Dificultad y ajustes</a></li>
+    <li><a href="#es-trucos">Trucos</a></li>
+    <li><a href="#es-preguntas">Preguntas frecuentes</a></li>
+  </ol>
+
+  <h2 id="es-hay">Lo que vas a encontrar</h2>
+  <ul>
+    <li><b>15 mundos</b>, cada uno a una hora del día y con su propio jefe al final.</li>
+    <li><b>16 aviones</b>, cada uno con su arma, que se compran con las monedas que ganas jugando y se mejoran tres veces.</li>
+    <li><b>45 tipos de enemigos</b> de aire, tierra y mar, y una IA que aprende cómo juegas.</li>
+    <li><b>Cartas de mejora</b> tras cada jefe: en cada partida tu avión crece de una forma distinta.</li>
+    <li><b>Campaña</b> de 15 misiones con 3 medallas cada una, <b>34 logros</b> y un <b>reto nuevo cada día</b>.</li>
+    <li><b>25 vinilos</b> animados para tus aviones, sin sorteos ni cajas.</li>
+    <li><b>2 jugadores</b> en la misma pantalla o cada uno en su aparato por la wifi, sin internet.</li>
+    <li>Tres dificultades, <b>14 idiomas</b>, se juega <b>sin conexión</b> y <b>sin anuncios</b>.</li>
+  </ul>
+  <p class="nota">El juego es gratis y se puede jugar entero sin pagar: todo se consigue con las monedas que se ganan jugando. Si quieres ir más rápido, puedes comprar paquetes de monedas dentro del juego.</p>
+
+  <h2 id="es-empezar">Primeros pasos</h2>
+  <ul>
+    <li><b>Android</b>: búscalo en Google Play como «Eaglebolt» y pulsa «Instalar».</li>
+    <li><b>Windows</b>: búscalo en la Microsoft Store como «Eaglebolt» y pulsa «Obtener».</li>
+  </ul>
+  <p>La partida se guarda sola en el propio aparato. La primera vez, el juego mide en unos segundos lo que puede tu aparato y elige la calidad gráfica que va fluida.</p>
+  <p>Al abrirlo te pones en la cabina de un caza que pica sobre una escuadrilla enemiga y le suelta sus misiles. Puedes saltar la entrada con cualquier tecla, clic o toque. En la portada están <b>Despegar</b> (una partida sin fin con tu avión), <b>Misiones</b>, <b>Hangar</b>, <b>Vinilos</b> y <b>2 jugadores</b>, y arriba el idioma, tus monedas, la leyenda (<b>?</b>), los ajustes y el sonido.</p>
+
+  <h2 id="es-controles">Cómo se controla</h2>
+  <h3>En el ordenador</h3>
+  <div class="tabla"><table>
+    <tr><th>Acción</th><th>Teclado</th><th>Ratón</th><th>Mando</th></tr>
+    <tr><td>Mover el avión</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas</td><td>Arrastrar</td><td>Stick izquierdo o cruceta</td></tr>
+    <tr><td>Disparar</td><td><kbd>Espacio</kbd> (mantener)</td><td>Botón derecho</td><td>A o gatillo derecho</td></tr>
+    <tr><td>Bomba especial</td><td><kbd>B</kbd></td><td>—</td><td>B o RB</td></tr>
+    <tr><td>Despegar / reintentar</td><td><kbd>Espacio</kbd> o <kbd>Intro</kbd></td><td>Clic</td><td>A</td></tr>
+    <tr><td>Pausa</td><td><kbd>Esc</kbd>, <kbd>P</kbd> o <kbd>Retroceso</kbd></td><td>Botón ❚❚</td><td>Start</td></tr>
+    <tr><td>Pantalla completa</td><td><kbd>F11</kbd> o <kbd>Alt</kbd>+<kbd>Intro</kbd></td><td>—</td><td>—</td></tr>
+  </table></div>
+  <p>Todas las teclas se cambian en <b>Ajustes → Controles</b>.</p>
+  <h3>En el móvil y la tableta</h3>
+  <p>No hay mandos dibujados que tapen la acción. La pantalla se divide en dos mitades:</p>
+  <ul>
+    <li>En la <b>mitad de pilotar</b> (la izquierda, si no la cambias) apoya un dedo y arrástralo: el avión lo sigue.</li>
+    <li>En la <b>otra mitad</b>, mantén un dedo apoyado para disparar. El <b>botón de la bomba</b> está en su esquina.</li>
+    <li>¿Eres zurdo? En <b>Ajustes → Controles → Lado para pilotar</b> cambias las mitades.</li>
+  </ul>
+  <h3>Disparar y bombardear</h3>
+  <ul>
+    <li>El disparo no es automático: hay que mantener el gatillo. Si lo prefieres automático, cámbialo en <b>Ajustes → General → Disparo</b>.</li>
+    <li>Mientras disparas, tu avión suelta también <b>bombas de caída</b> que estallan contra lo primero que tocan: ponte encima de los enemigos de tierra.</li>
+    <li>La <b>bomba especial</b> borra las balas enemigas de la pantalla, daña a todos los enemigos y te hace invulnerable un instante.</li>
+  </ul>
+
+  <h2 id="es-partida">La partida</h2>
+  <p>Cada fase tiene <b>10 oleadas</b> de enemigos; la última es siempre una gran oleada de aire y tierra. Después llega el <b>jefe</b> del mundo: derribarlo da muchos puntos, una lluvia de monedas y te deja <b>elegir una carta de mejora</b>. Luego pasas al siguiente mundo. Los mundos salen en un <b>orden distinto en cada partida</b>, y el juego sigue mientras aguantes: el objetivo es llegar lo más lejos posible y batir tu récord.</p>
+  <h3>El objetivo de cada fase</h3>
+  <p>Además de llegar al jefe, cada fase pide algo más (se anuncia al empezar y se sigue en el marcador): derribar aviones, destruir blancos de tierra, recoger monedas, alcanzar una racha, terminar sin recibir daños o sin usar bombas. Cumplirlo da monedas y puntos extra.</p>
+  <h3>Blindaje, arma y combos</h3>
+  <ul>
+    <li><b>Blindaje</b>: cada impacto quita una casilla, baja un nivel el arma y corta el combo. Sin casillas, caes.</li>
+    <li><b>Nivel de arma</b> (1 a 4), con los potenciadores naranjas: más disparos en abanico, más cadencia y, al máximo, misiles teledirigidos.</li>
+    <li><b>Combo</b>: cada 4 derribos seguidos sube el multiplicador de puntos, hasta x5. Con x3 tu avión deja estela dorada; con x5, roja.</li>
+    <li><b>Chocar con un jefe</b> es mortal si no llevas escudo.</li>
+  </ul>
+  <p>En la pausa puedes ir a los ajustes o volver al menú: lo ganado (monedas, derribos y récord) se guarda igual.</p>
+
+  <h2 id="es-potenciadores">Potenciadores y monedas</h2>
+  <p>Algunos enemigos, al caer, sueltan una burbuja. Pasa por encima para cogerla:</p>
+  <div class="tabla"><table>
+    <tr><th>Burbuja</th><th>Qué hace</th></tr>
+    <tr><td>Naranja con galones</td><td>Sube el arma un nivel</td></tr>
+    <tr><td>Verde con cruz</td><td>Repara blindaje</td></tr>
+    <tr><td>Rosa o dorada con insignia</td><td>Escudo: unos segundos, o hasta que aguante un impacto</td></tr>
+    <tr><td>Roja con bomba</td><td>Una bomba especial más</td></tr>
+    <tr><td>Violeta con imán</td><td>Atrae todas las monedas durante un rato</td></tr>
+  </table></div>
+  <p>También hay un <b>dron compañero</b> que vuela y dispara contigo, <b>misiles teledirigidos</b> y una <b>cámara lenta</b> en la que todo va despacio menos tú. La leyenda (<b>?</b> en la portada) los explica todos.</p>
+  <p><b>Monedas</b>: las sueltan los enemigos (los globos del tesoro van cargados), los jefes, el objetivo de cada fase, las medallas nuevas de la campaña y el reto del día. Las que recoges se guardan aunque caigas, y se gastan en aviones, mejoras y vinilos.</p>
+
+  <h2 id="es-mundos">Los mundos y sus jefes</h2>
+  <p>Cada mundo se juega a una hora del día (amanecer, mediodía, atardecer o noche), con su tiempo: lluvia, viento, niebla o tormenta.</p>
+  <div class="tabla"><table>
+    <tr><th>Mundo</th><th>Jefe</th></tr>
+    <tr><td>Desierto</td><td>Zepelín de guerra</td></tr>
+    <tr><td>Ártico</td><td>Fortaleza volante</td></tr>
+    <tr><td>Selva</td><td>Cañonero</td></tr>
+    <tr><td>Volcán</td><td>Nave nodriza</td></tr>
+    <tr><td>Ciudad en ruinas</td><td>Ala volante</td></tr>
+    <tr><td>Cañón rojo</td><td>Dron colmena</td></tr>
+    <tr><td>Costa</td><td>Galeón pirata</td></tr>
+    <tr><td>Islas flotantes</td><td>Hidroavión artillado</td></tr>
+    <tr><td>Borde del espacio</td><td>Satélite de combate</td></tr>
+    <tr><td>Valle de cerezos</td><td>Dragón mecánico</td></tr>
+    <tr><td>Ciudad de neón</td><td>Crucero de neón</td></tr>
+    <tr><td>Sabana</td><td>Helicóptero titán</td></tr>
+    <tr><td>Fiordo nórdico</td><td>Acorazado</td></tr>
+    <tr><td>Pantano</td><td>Libélula mecánica</td></tr>
+    <tr><td>Campiña</td><td>Cosechadora de guerra</td></tr>
+  </table></div>
+  <p>Cuando un jefe pierde la mitad de su vida <b>se enfurece</b>: ruge, pierde la armadura pieza a pieza y desde ese momento vuela más rápido y ataca mucho más seguido. Guarda una bomba para entonces.</p>
+
+  <h2 id="es-cartas">Las cartas de mejora</h2>
+  <p>Al derribar a un jefe aparecen tres cartas: elige una y te durará el resto de la partida. Se acumulan, así que en la sexta fase tu avión ya no se parece al que despegó. Hay de todo: más cadencia, más daño, más blindaje, bombas, imán, alas extra, más velocidad, disparos que atraviesan… y algunas raras o de riesgo, como el <b>Cañón de cristal</b> (daño doble, menos blindaje) o <b>Todo o nada</b> (monedas dobles, pero el enemigo dispara más).</p>
+
+  <h2 id="es-hangar">El hangar: los 16 aviones</h2>
+  <p>Se compran en orden, de más barato a más caro, y cada uno se mejora tres veces con el botón <b>Mejorar</b>: cada nivel le da más daño y una casilla más de blindaje, para siempre.</p>
+  <div class="tabla"><table>
+    <tr><th>Avión</th><th>Arma</th></tr>
+    <tr><td>Ala delta</td><td>Disparo simple</td></tr>
+    <tr><td>Avioneta</td><td>Ametralladora doble</td></tr>
+    <tr><td>Caza de hélice</td><td>Cuatro ametralladoras</td></tr>
+    <tr><td>Caza</td><td>Cañones y misiles</td></tr>
+    <tr><td>Autogiro</td><td>Escopeta</td></tr>
+    <tr><td>Furtivo</td><td>Agujas perforantes</td></tr>
+    <tr><td>Bombardero</td><td>Disparo en abanico</td></tr>
+    <tr><td>Convertiplano</td><td>Salvas de cohetes</td></tr>
+    <tr><td>Helicóptero</td><td>Lanzacohetes</td></tr>
+    <tr><td>Ala volante</td><td>Discos bumerán</td></tr>
+    <tr><td>Biplano</td><td>Ráfaga rápida</td></tr>
+    <tr><td>Avión de ataque</td><td>Cañón rotativo</td></tr>
+    <tr><td>Espía</td><td>Misiles teledirigidos</td></tr>
+    <tr><td>Platillo</td><td>Cañón de plasma</td></tr>
+    <tr><td>Prototipo</td><td>Rayo láser</td></tr>
+    <tr><td>Nave estelar</td><td>Rayo en cadena</td></tr>
+  </table></div>
+  <p class="nota">Consejo: mejorar a tope un avión barato suele rendir más que comprar uno caro sin mejorar. Eso sí: cuanto mejor es tu avión, más enemigos salen y más disparan.</p>
+
+  <h2 id="es-vinilos">Los vinilos</h2>
+  <p>Veinticinco diseños para pintar tus aviones (lava que fluye, galaxia, aurora, oro, holográfico…). Son solo estéticos. En <b>Vinilos</b> señalas uno y ves tu avión con él puesto antes de comprarlo; se compran uno a uno con monedas del juego, sabiendo cuál es: sin sorteos ni cajas. Cada avión recuerda su vinilo.</p>
+
+  <h2 id="es-campana">Campaña, logros y reto del día</h2>
+  <ul>
+    <li><b>Misiones</b>: 15, una por mundo, con su jefe al final. Cada una da tres medallas: superarla, terminarla sin que te den y cumplir su objetivo. Se abren en orden y cada medalla nueva paga monedas.</li>
+    <li><b>34 logros</b> que se ven y se cuentan dentro del juego.</li>
+    <li><b>Reto del día</b>: uno distinto cada día (derribar, destruir objetivos de tierra, vencer jefes, hacer un combo…), que paga más cuantos más días seguidos lo cumplas.</li>
+  </ul>
+
+  <h2 id="es-dos">Dos jugadores</h2>
+  <p>Cooperativo con marcador: los dos contra las mismas oleadas y, al caer, gana quien tenga más puntos. Es un modo aparte: no cuenta para tu perfil. Cada uno elige su avión y su vinilo, y puede ponerse su nombre.</p>
+  <ul>
+    <li><b>En el mismo aparato</b>: con teclado o con dos mandos en el ordenador, o cada uno en una mitad de la pantalla del móvil.</li>
+    <li><b>Por la wifi</b>: cada uno en su ordenador o su móvil. Uno crea la partida y el otro la ve en la lista y se une. Vale la wifi de casa o la zona wifi de un móvil, sin internet ni servidores.</li>
+  </ul>
+  <div class="tabla"><table>
+    <tr><th></th><th>Jugador 1</th><th>Jugador 2</th></tr>
+    <tr><td>Teclado</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Espacio</kbd> (disparo), <kbd>B</kbd> (bomba)</td><td>Flechas, <kbd>Intro</kbd> (disparo), <kbd>Ctrl</kbd> dcho. (bomba)</td></tr>
+    <tr><td>Mando</td><td>Mando 1</td><td>Mando 2</td></tr>
+  </table></div>
+
+  <h2 id="es-ajustes">Dificultad y ajustes</h2>
+  <p>La <b>dificultad</b> (fácil, normal o difícil) se elige en <b>Ajustes → General</b> y solo cambia a los enemigos; en difícil sueltan más monedas. En los ajustes también están el volumen de efectos y música, la sensibilidad, el temblor de pantalla, el disparo automático, la calidad gráfica (mejor en AUTO), las teclas y, en el móvil, el lado para pilotar y el tamaño del botón de la bomba.</p>
+  <p>Las <b>monedas</b> también se pueden comprar con el «+» que hay junto a tu saldo (en las versiones de Google Play y la Microsoft Store). El pago lo gestiona la tienda: el juego nunca ve tus datos de pago. Es opcional: todo se puede conseguir jugando.</p>
+
+  <h2 id="es-trucos">Trucos</h2>
+  <ul>
+    <li>No dejes de disparar: así también caen las bombas sobre los enemigos de tierra.</li>
+    <li>Quédate en el tercio izquierdo: verás venir las balas con más tiempo… pero algunos enemigos entran por detrás.</li>
+    <li>Cuida el nivel del arma: cada impacto lo baja, y un arma al nivel 4 cambia la partida.</li>
+    <li>Guarda una bomba para cuando el jefe se enfurece.</li>
+    <li>Un quiebro brusco en vertical hace pasar de largo a los misiles que te persiguen.</li>
+    <li>Dragón mecánico: solo le hace daño disparar a la cabeza, y su cuerpo quema.</li>
+    <li>Caza los globos del tesoro: no atacan y van llenos de monedas.</li>
+    <li>Juega la campaña y el reto del día: son la forma más rápida de ganar monedas.</li>
+  </ul>
+
+  <h2 id="es-preguntas">Preguntas frecuentes</h2>
+  <h3>¿Necesito internet?</h3>
+  <p>No. Solo para comprar monedas o valorar el juego. Para dos jugadores por la wifi basta la wifi, aunque no tenga internet.</p>
+  <h3>¿Tiene anuncios?</h3>
+  <p>No, ninguno.</p>
+  <h3>¿Pierdo algo al caer?</h3>
+  <p>Las monedas recogidas, los derribos y el récord se guardan. Lo que se pierde son las cartas de mejora de esa partida.</p>
+  <h3>¿Dónde se guarda mi partida?</h3>
+  <p>En el propio aparato. Si desinstalas el juego, se pierde, y cada aparato tiene la suya.</p>
+  <h3>El juego va a tirones.</h3>
+  <p>Deja la calidad gráfica en AUTO: baja un escalón sola si no va fluido. También puedes elegir media o baja.</p>
+  <h3>¿Se juega con mando?</h3>
+  <p>Sí, en el ordenador, con cualquier mando compatible (uno por jugador).</p>
+  <h3>¿Antes se llamaba de otra forma?</h3>
+  <p>Sí: hasta la versión 2.1 se llamó <i>Steel Eagle 2</i>. Es el mismo juego y tu partida sigue intacta.</p>
+  <p><b>¡Buen vuelo, piloto!</b></p>
+</section>
+
+<hr class="separa">
+
+<!-- ============================== ENGLISH ============================== -->
+<section class="idioma" id="en" lang="en">
+  <div class="cabeza">
+    <h1>Eaglebolt: <span>player’s manual</span></h1>
+    <p class="fecha">Version 3.1 · December 2026</p>
+  </div>
+  <p><b>Eaglebolt</b> is a 3D air combat game with realistic graphics. You fly a plane from left to right across fifteen worlds: dodge the bullets, shoot down waves of enemies in the air, on land and at sea and, at the end of each stage, beat a huge boss.</p>
+  <div class="accesos">
+    <a class="oro" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2&amp;hl=en" target="_blank" rel="noopener">Google Play</a>
+    <a class="oro" href="https://apps.microsoft.com/detail/9pc4sm699s08?hl=en-US&amp;gl=US" target="_blank" rel="noopener">Microsoft Store</a>
+    <a href="https://jmagesp.github.io/privacidad/eaglebolt.html#en">Privacy</a>
+    <a href="https://jmagesp.github.io/clasificacion/#l=en&amp;j=eb">World leaderboard (coming soon)</a>
+    <a href="https://jmagesp.github.io/en/">Games website</a>
+  </div>
+
+  <h2 id="en-contents">Contents</h2>
+  <ol class="indice">
+    <li><a href="#en-whats">What you’ll find</a></li>
+    <li><a href="#en-start">Getting started</a></li>
+    <li><a href="#en-controls">Controls</a></li>
+    <li><a href="#en-run">The game</a></li>
+    <li><a href="#en-powerups">Power-ups and coins</a></li>
+    <li><a href="#en-worlds">Worlds and bosses</a></li>
+    <li><a href="#en-cards">Upgrade cards</a></li>
+    <li><a href="#en-hangar">The hangar: 16 planes</a></li>
+    <li><a href="#en-liveries">Liveries</a></li>
+    <li><a href="#en-campaign">Campaign, achievements and daily challenge</a></li>
+    <li><a href="#en-two">Two players</a></li>
+    <li><a href="#en-settings">Difficulty and settings</a></li>
+    <li><a href="#en-tips">Tips</a></li>
+    <li><a href="#en-faq">FAQ</a></li>
+  </ol>
+
+  <h2 id="en-whats">What you’ll find</h2>
+  <ul>
+    <li><b>15 worlds</b>, each at its own time of day and with its own boss at the end.</li>
+    <li><b>16 planes</b>, each with its own weapon, bought with the coins you earn playing and upgraded three times.</li>
+    <li><b>45 kinds of enemies</b> in the air, on land and at sea, and an AI that learns how you play.</li>
+    <li><b>Upgrade cards</b> after every boss: your plane grows differently every run.</li>
+    <li>A <b>campaign</b> of 15 missions with 3 medals each, <b>34 achievements</b> and a <b>new challenge every day</b>.</li>
+    <li><b>25 animated liveries</b> for your planes, with no random draws or loot boxes.</li>
+    <li><b>2 players</b> on the same screen or each on their own device over Wi-Fi, with no internet.</li>
+    <li>Three difficulty levels, <b>14 languages</b>, playable <b>offline</b> and with <b>no ads</b>.</li>
+  </ul>
+  <p class="nota">The game is free and can be played in full without paying: everything is earned with the coins you collect while playing. If you want to go faster, you can buy coin packs in the game.</p>
+
+  <h2 id="en-start">Getting started</h2>
+  <ul>
+    <li><b>Android</b>: search for “Eaglebolt” on Google Play and tap “Install”.</li>
+    <li><b>Windows</b>: search for “Eaglebolt” in the Microsoft Store and click “Get”.</li>
+  </ul>
+  <p>Your progress saves itself on the device. The first time, the game spends a few seconds measuring what your device can do and picks the graphics quality that runs smoothly.</p>
+  <p>When it opens you’re in the cockpit of a fighter diving on an enemy squadron and firing its missiles. Skip the intro with any key, click or tap. The home screen has <b>Take off</b> (an endless run with your plane), <b>Missions</b>, <b>Hangar</b>, <b>Liveries</b> and <b>2 players</b>, and at the top the language, your coins, the legend (<b>?</b>), settings and sound.</p>
+
+  <h2 id="en-controls">Controls</h2>
+  <h3>On a computer</h3>
+  <div class="tabla"><table>
+    <tr><th>Action</th><th>Keyboard</th><th>Mouse</th><th>Gamepad</th></tr>
+    <tr><td>Move the plane</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Drag</td><td>Left stick or D-pad</td></tr>
+    <tr><td>Fire</td><td><kbd>Space</kbd> (hold)</td><td>Right button</td><td>A or right trigger</td></tr>
+    <tr><td>Special bomb</td><td><kbd>B</kbd></td><td>—</td><td>B or RB</td></tr>
+    <tr><td>Take off / retry</td><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td>Click</td><td>A</td></tr>
+    <tr><td>Pause</td><td><kbd>Esc</kbd>, <kbd>P</kbd> or <kbd>Backspace</kbd></td><td>❚❚ button</td><td>Start</td></tr>
+    <tr><td>Full screen</td><td><kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>—</td><td>—</td></tr>
+  </table></div>
+  <p>Every key can be changed in <b>Settings → Controls</b>.</p>
+  <h3>On phones and tablets</h3>
+  <p>No on-screen controls cover the action. The screen is split in two halves:</p>
+  <ul>
+    <li>On the <b>flying half</b> (the left one, unless you change it) rest a finger and drag: the plane follows it.</li>
+    <li>On the <b>other half</b>, hold a finger down to fire. The <b>bomb button</b> is in its corner.</li>
+    <li>Left-handed? Swap the halves in <b>Settings → Controls → Flying side</b>.</li>
+  </ul>
+  <h3>Firing and bombing</h3>
+  <ul>
+    <li>Firing isn’t automatic: hold the trigger. If you prefer automatic fire, change it in <b>Settings → General → Fire</b>.</li>
+    <li>While you fire, your plane also drops <b>bombs</b> that blow up on the first thing they hit: fly over ground enemies.</li>
+    <li>The <b>special bomb</b> clears enemy bullets from the screen, damages every enemy and makes you invulnerable for a moment.</li>
+  </ul>
+
+  <h2 id="en-run">The game</h2>
+  <p>Each stage has <b>10 waves</b> of enemies; the last one is always a big air-and-ground wave. Then comes the world’s <b>boss</b>: shooting it down gives lots of points, a shower of coins and lets you <b>pick an upgrade card</b>. Then you move on to the next world. The worlds come in a <b>different order every run</b>, and the game goes on as long as you survive: the goal is to get as far as you can and beat your record.</p>
+  <h3>Each stage’s objective</h3>
+  <p>Besides reaching the boss, each stage asks for something more (announced at the start and tracked on the HUD): shoot down planes, destroy ground targets, collect coins, reach a streak, finish without taking damage or without using bombs. Completing it gives extra coins and points.</p>
+  <h3>Armor, weapon and combos</h3>
+  <ul>
+    <li><b>Armor</b>: each hit takes a box, lowers your weapon one level and breaks your combo. With no boxes left, you go down.</li>
+    <li><b>Weapon level</b> (1 to 4), with the orange power-ups: more spread shots, faster fire and, at the top, homing missiles.</li>
+    <li><b>Combo</b>: every 4 kills in a row raises the score multiplier, up to x5. At x3 your plane leaves a golden trail; at x5, a red one.</li>
+    <li><b>Ramming a boss</b> is deadly unless you have a shield.</li>
+  </ul>
+  <p>From the pause menu you can open the settings or go back to the menu: what you’ve earned (coins, kills and record) is kept.</p>
+
+  <h2 id="en-powerups">Power-ups and coins</h2>
+  <p>Some enemies drop a bubble when they go down. Fly over it to grab it:</p>
+  <div class="tabla"><table>
+    <tr><th>Bubble</th><th>What it does</th></tr>
+    <tr><td>Orange with chevrons</td><td>Raises your weapon one level</td></tr>
+    <tr><td>Green with a cross</td><td>Repairs armor</td></tr>
+    <tr><td>Pink or gold with a badge</td><td>Shield: for a few seconds, or until it takes one hit</td></tr>
+    <tr><td>Red with a bomb</td><td>One more special bomb</td></tr>
+    <tr><td>Purple with a magnet</td><td>Pulls in every coin for a while</td></tr>
+  </table></div>
+  <p>There’s also a <b>companion drone</b> that flies and fires with you, <b>homing missiles</b> and a <b>slow motion</b> where everything slows down except you. The legend (<b>?</b> on the home screen) explains them all.</p>
+  <p><b>Coins</b> come from enemies (treasure balloons are loaded), bosses, each stage’s objective, new campaign medals and the daily challenge. The ones you collect are kept even if you go down, and you spend them on planes, upgrades and liveries.</p>
+
+  <h2 id="en-worlds">Worlds and bosses</h2>
+  <p>Each world is played at a time of day (dawn, noon, dusk or night), with its own weather: rain, wind, fog or a thunderstorm.</p>
+  <div class="tabla"><table>
+    <tr><th>World</th><th>Boss</th></tr>
+    <tr><td>Desert</td><td>War zeppelin</td></tr>
+    <tr><td>Arctic</td><td>Sky fortress</td></tr>
+    <tr><td>Jungle</td><td>Gunship</td></tr>
+    <tr><td>Volcano</td><td>Mothership</td></tr>
+    <tr><td>City ruins</td><td>Flying wing</td></tr>
+    <tr><td>Red canyon</td><td>Drone hive</td></tr>
+    <tr><td>Coast</td><td>Pirate galleon</td></tr>
+    <tr><td>Floating islands</td><td>Gunboat plane</td></tr>
+    <tr><td>Edge of space</td><td>Battle satellite</td></tr>
+    <tr><td>Cherry valley</td><td>Mecha dragon</td></tr>
+    <tr><td>Neon city</td><td>Neon cruiser</td></tr>
+    <tr><td>Savanna</td><td>Titan helicopter</td></tr>
+    <tr><td>Nordic fjord</td><td>Battleship</td></tr>
+    <tr><td>Swamp</td><td>Mecha dragonfly</td></tr>
+    <tr><td>Farmland</td><td>War harvester</td></tr>
+  </table></div>
+  <p>When a boss loses half its life it <b>gets angry</b>: it roars, sheds its armor piece by piece and from then on flies faster and attacks far more often. Save a bomb for that moment.</p>
+
+  <h2 id="en-cards">Upgrade cards</h2>
+  <p>When you shoot down a boss, three cards appear: pick one and it lasts for the rest of the run. They stack, so by stage six your plane looks nothing like the one that took off. There’s a bit of everything: faster fire, more damage, more armor, bombs, a magnet, extra wings, more speed, piercing shots… and some rare or risky ones, like <b>Glass cannon</b> (double damage, less armor) or <b>All or nothing</b> (double coins, but the enemy fires more).</p>
+
+  <h2 id="en-hangar">The hangar: 16 planes</h2>
+  <p>They’re bought in order, from cheapest to most expensive, and each one can be upgraded three times with the <b>Upgrade</b> button: every level gives it more damage and one more armor box, for good.</p>
+  <div class="tabla"><table>
+    <tr><th>Plane</th><th>Weapon</th></tr>
+    <tr><td>Hang glider</td><td>Single shot</td></tr>
+    <tr><td>Prop plane</td><td>Twin machine gun</td></tr>
+    <tr><td>Prop fighter</td><td>Four machine guns</td></tr>
+    <tr><td>Fighter</td><td>Cannons and missiles</td></tr>
+    <tr><td>Gyrocopter</td><td>Shotgun</td></tr>
+    <tr><td>Stealth jet</td><td>Piercing needles</td></tr>
+    <tr><td>Bomber</td><td>Spread shot</td></tr>
+    <tr><td>Tiltrotor</td><td>Rocket salvos</td></tr>
+    <tr><td>Helicopter</td><td>Rocket launcher</td></tr>
+    <tr><td>Flying wing</td><td>Boomerang discs</td></tr>
+    <tr><td>Biplane</td><td>Rapid burst</td></tr>
+    <tr><td>Attacker</td><td>Rotary cannon</td></tr>
+    <tr><td>Spy plane</td><td>Homing missiles</td></tr>
+    <tr><td>Flying saucer</td><td>Plasma cannon</td></tr>
+    <tr><td>Prototype</td><td>Laser beam</td></tr>
+    <tr><td>Starship</td><td>Chain lightning</td></tr>
+  </table></div>
+  <p class="nota">Tip: fully upgrading a cheap plane often pays off more than buying an expensive one without upgrades. Just remember: the better your plane, the more enemies come and the more they shoot.</p>
+
+  <h2 id="en-liveries">Liveries</h2>
+  <p>Twenty-five designs to paint your planes (flowing lava, galaxy, aurora, gold, holographic…). They’re purely cosmetic. In <b>Liveries</b> you point at one and see it on your plane before you buy it; each is bought individually with in-game coins, knowing exactly what you get: no random draws, no loot boxes. Each plane remembers its livery.</p>
+
+  <h2 id="en-campaign">Campaign, achievements and daily challenge</h2>
+  <ul>
+    <li><b>Missions</b>: 15, one per world, each ending with its boss. Each one gives three medals: clear it, finish it without taking a hit, and complete its objective. They unlock in order and every new medal pays coins.</li>
+    <li><b>34 achievements</b>, shown and counted in the game.</li>
+    <li><b>Daily challenge</b>: a different one each day (shoot down, destroy ground targets, beat bosses, land a combo…), paying more the longer your streak.</li>
+  </ul>
+
+  <h2 id="en-two">Two players</h2>
+  <p>Co-op with a scoreboard: both of you against the same waves and, when you’re both down, whoever has more points wins. It’s a separate mode: it doesn’t count towards your profile. Each player picks a plane and livery and can enter their name.</p>
+  <ul>
+    <li><b>On one device</b>: keyboard or two gamepads on a computer, or each player on one half of a phone screen.</li>
+    <li><b>Over Wi-Fi</b>: each on their own computer or phone. One creates the game and the other sees it in the list and joins. Your home Wi-Fi or a phone’s hotspot will do, with no internet or servers.</li>
+  </ul>
+  <div class="tabla"><table>
+    <tr><th></th><th>Player 1</th><th>Player 2</th></tr>
+    <tr><td>Keyboard</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Space</kbd> (fire), <kbd>B</kbd> (bomb)</td><td>Arrows, <kbd>Enter</kbd> (fire), right <kbd>Ctrl</kbd> (bomb)</td></tr>
+    <tr><td>Gamepad</td><td>Gamepad 1</td><td>Gamepad 2</td></tr>
+  </table></div>
+
+  <h2 id="en-settings">Difficulty and settings</h2>
+  <p><b>Difficulty</b> (easy, normal or hard) is chosen in <b>Settings → General</b> and only changes the enemies; on hard they drop more coins. Settings also has effects and music volume, sensitivity, screen shake, automatic fire, graphics quality (best left on AUTO), keys and, on phones, the flying side and the size of the bomb button.</p>
+  <p><b>Coins</b> can also be bought with the “+” next to your balance (in the Google Play and Microsoft Store versions). Payment is handled by the store: the game never sees your payment details. It’s optional: everything can be earned by playing.</p>
+
+  <h2 id="en-tips">Tips</h2>
+  <ul>
+    <li>Keep firing: that’s also how your bombs fall on ground enemies.</li>
+    <li>Stay in the left third: you’ll see bullets coming sooner… but some enemies come in from behind.</li>
+    <li>Look after your weapon level: every hit lowers it, and a level-4 weapon changes the game.</li>
+    <li>Save a bomb for when the boss gets angry.</li>
+    <li>A sharp vertical jink makes homing missiles overshoot.</li>
+    <li>Mecha dragon: only shots to the head hurt it, and its body burns.</li>
+    <li>Hunt the treasure balloons: they don’t attack and they’re full of coins.</li>
+    <li>Play the campaign and the daily challenge: they’re the quickest way to earn coins.</li>
+  </ul>
+
+  <h2 id="en-faq">FAQ</h2>
+  <h3>Do I need the internet?</h3>
+  <p>No. Only to buy coins or rate the game. For two players over Wi-Fi, the Wi-Fi is enough, even with no internet.</p>
+  <h3>Are there ads?</h3>
+  <p>No, none.</p>
+  <h3>Do I lose anything when I go down?</h3>
+  <p>Collected coins, kills and your record are kept. What you lose are that run’s upgrade cards.</p>
+  <h3>Where is my progress saved?</h3>
+  <p>On the device itself. If you uninstall the game it’s lost, and each device has its own.</p>
+  <h3>The game stutters.</h3>
+  <p>Leave graphics quality on AUTO: it steps down by itself if it isn’t smooth. You can also choose medium or low.</p>
+  <h3>Can I play with a gamepad?</h3>
+  <p>Yes, on a computer, with any compatible gamepad (one per player).</p>
+  <h3>Did it use to have another name?</h3>
+  <p>Yes: up to version 2.1 it was called <i>Steel Eagle 2</i>. It’s the same game and your progress is intact.</p>
+  <p><b>Happy flying, pilot!</b></p>
+</section>
+</main>
+
+<footer>Eaglebolt · <a href="https://jmagesp.github.io/">jmagesp.github.io</a> · <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Privacidad · Privacy</a></footer>
+</body>
+</html>

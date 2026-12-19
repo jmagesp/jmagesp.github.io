@@ -791,3 +791,225 @@ p { margin: 0; }
   .cp2 .cp-bloque { height: 76px; font-size: 32px; }
   .cp3 .cp-bloque { height: 56px; font-size: 32px; }
 }
+
+/* ==========================================================================
+   Diciembre de 2026: lo que se juega en la página, galerías y accesos
+   ========================================================================== */
+
+/* ---------- Accesos: manual, privacidad, clasificación ---------- */
+.atajos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.atajo {
+  display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 700; text-decoration: none; color: #fff;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.atajo:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px var(--oro); }
+.atajo svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--oro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.atajo .pill { font-size: 10.5px; padding: 3px 7px; margin-left: 2px; }
+.atajos-claros .atajo { color: #0e3f86; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(23,105,209,.22), 0 8px 20px -12px rgba(23,105,209,.5); }
+.atajos-claros .atajo:hover { box-shadow: inset 0 0 0 1.5px rgba(23,105,209,.6), 0 12px 26px -12px rgba(23,105,209,.6); }
+.atajos-claros .atajo svg { stroke: var(--azul); }
+.ma-cabeza .atajos { justify-content: center; }
+
+/* ---------- Galería con filtros ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 70px 0 22px; align-items: center; }
+.filtros > span { font-family: var(--display); font-weight: 800; font-size: 22px; margin-right: 12px; letter-spacing: -.02em; }
+.filtros button {
+  border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  color: var(--suave); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: all .2s;
+}
+.filtros button:hover { color: #fff; }
+.filtros button[aria-pressed="true"] { color: #1a0b10; background: var(--degradado-fuego); box-shadow: 0 8px 22px -10px rgba(255,61,119,.7); }
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 14px; }
+.galeria .tarjeta { aspect-ratio: 16 / 9; }
+.galeria .t-grande { grid-column: span 2; grid-row: span 2; }
+.galeria .tarjeta-texto { padding: 14px 16px; font-size: 13.5px; }
+.galeria .tarjeta-texto b { font-size: 16px; margin-bottom: 2px; }
+.galeria .t-grande .tarjeta-texto { padding: 22px 24px; font-size: 15px; }
+.galeria .t-grande .tarjeta-texto b { font-size: 22px; }
+.tarjeta.oculta, .foto.oculta { display: none; }
+.galeria .tarjeta { animation: aparece .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes aparece { from { opacity: 0; transform: scale(.94); } }
+
+/* ---------- Ronda relámpago ---------- */
+.juega {
+  position: relative; overflow: hidden; padding: 120px 0 130px;
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgba(255,122,61,.25), transparent 70%),
+    radial-gradient(50% 60% at 0% 90%, rgba(42,167,255,.18), transparent 70%),
+    linear-gradient(180deg, #0b0b2a 0%, var(--noche) 100%);
+}
+.juega-cabeza { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; margin-bottom: 34px; }
+.juega h2 { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 5.4vw, 74px); letter-spacing: -.04em; line-height: 1; }
+.juega-cabeza p:not(.sobretitulo) { color: var(--suave); font-size: 18px; max-width: 40em; margin-top: 16px; }
+.juega-record { text-align: right; }
+.juega-record small { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); font-weight: 700; }
+.juega-record b { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.1; background: var(--degradado-fuego); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.arcade-marco {
+  position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9; background: #1a1550;
+  box-shadow: 0 0 0 1px rgba(255,196,61,.35), 0 50px 120px -40px rgba(255,90,61,.55), 0 0 0 10px rgba(255,255,255,.03);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.arcade-marco.jugando { cursor: crosshair; box-shadow: 0 0 0 2px var(--oro), 0 50px 120px -40px rgba(255,90,61,.7); }
+#arcade { display: block; width: 100%; height: 100%; }
+.arcade-capa {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 24px; gap: 10px; background: radial-gradient(ellipse at center, rgba(7,10,31,.55), rgba(7,10,31,.88));
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.arcade-capa[hidden] { display: none; }
+.arcade-capa h3 { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 4.4vw, 52px); letter-spacing: -.03em; }
+.arcade-capa p { color: #dfe3fb; max-width: 34em; }
+.arcade-capa .boton { margin-top: 10px; font-size: 18px; padding: 16px 34px; }
+.arcade-ayuda { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 14px; color: var(--suave); margin: 6px 0 4px; }
+.arcade-ayuda span { display: inline-flex; align-items: center; gap: 6px; }
+.arcade-ayuda i { font-style: normal; display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 6px; font-size: 12px; font-weight: 800; background: rgba(255,255,255,.12); color: #fff; }
+.medallas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+.medallas span { font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.08); }
+.medallas span::before { content: "●"; margin-right: 6px; color: var(--m); }
+.arcade-puntos { font-family: var(--display); font-weight: 900; font-size: clamp(46px, 8vw, 96px); line-height: 1; background: var(--degradado-fuego); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.arcade-nuevo { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #1a0b10; background: #3ee08f; animation: latido-boton 1.2s ease-in-out infinite; }
+@keyframes latido-boton { 50% { transform: scale(1.08); } }
+.arcade-medalla { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.arcade-medalla[data-tipo="oro"] { color: #ffd56b; }
+.arcade-medalla[data-tipo="plata"] { color: #dfe6f5; }
+.arcade-medalla[data-tipo="bronce"] { color: #e0915a; }
+.arcade-pequeno { font-size: 14px; color: var(--suave) !important; }
+.arcade-capa .botones { justify-content: center; }
+.juega-nota { text-align: center; margin-top: 22px; color: var(--suave); font-size: 15px; }
+.confeti-local { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+/* ---------- Carrusel de capturas del móvil ---------- */
+.carrusel-titulo { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 18px; }
+.carrusel-titulo h3 { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.03em; color: var(--tinta); }
+.carrusel-titulo p { color: var(--tinta-suave); font-size: 15px; }
+.carrusel {
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 24px 34px; margin: 0 -24px 90px;
+  scrollbar-width: thin; scrollbar-color: rgba(23,105,209,.4) transparent;
+}
+.foto {
+  flex: none; width: 210px; aspect-ratio: 1080 / 2340; border: 0; padding: 0; cursor: zoom-in; scroll-snap-align: start;
+  border-radius: 26px; overflow: hidden; background: #000; position: relative;
+  box-shadow: 0 0 0 6px #0b0d1c, 0 26px 50px -24px rgba(14,63,134,.7); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.foto:hover { transform: translateY(-8px) rotate(-1.5deg); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto span { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(7,10,31,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.abanico .movil { cursor: zoom-in; border: 0; padding: 8px; }
+
+/* ---------- La ruleta: ¿a qué jugamos hoy? ---------- */
+.ruleta {
+  --c: #ec407a;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center;
+  margin-bottom: 110px; padding: 46px; border-radius: 36px; color: #fff;
+  background: radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--c) 55%, transparent), transparent 60%), linear-gradient(135deg, #1b1450, #0e1233);
+  box-shadow: 0 50px 100px -40px rgba(14,18,51,.8);
+  transition: background .4s;
+}
+.ruleta h3 { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.6vw, 46px); letter-spacing: -.03em; margin: 6px 0 12px; }
+.ruleta-texto > p:not(.sobretitulo) { color: #cfd4f3; }
+.ruleta-progreso { margin-top: 22px; font-size: 14px; color: #cfd4f3; }
+.ruleta-barra { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); margin-top: 8px; overflow: hidden; }
+.ruleta-barra i { display: block; height: 100%; width: var(--p, 0%); background: var(--degradado-fuego); border-radius: 99px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.ruleta-maquina { text-align: center; }
+.ruleta-ventana {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 190px;
+  padding: 26px 20px; border-radius: 26px; background: rgba(4,6,22,.6);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, white 10%), 0 0 60px -10px var(--c);
+  transition: box-shadow .3s;
+}
+.ruleta-ventana::before, .ruleta-ventana::after { content: ""; position: absolute; left: 50%; width: 0; height: 0; margin-left: -12px; border: 12px solid transparent; }
+.ruleta-ventana::before { top: -2px; border-top-color: var(--oro); }
+.ruleta-ventana::after { bottom: -2px; border-bottom-color: var(--oro); }
+.ruleta-nombre { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3.6vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.ruleta-seccion { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--c); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.ruleta.girando .ruleta-nombre { filter: blur(1.2px); opacity: .85; }
+.ruleta.tocado .ruleta-ventana { animation: golpe .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes golpe { 30% { transform: scale(1.06); } }
+.ruleta-maquina .boton { margin-top: 22px; font-size: 18px; padding: 16px 32px; }
+.ruleta-nuevo { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 800; color: #3ee08f; }
+
+/* ---------- Todo a mano (ayuda) ---------- */
+.ayuda { padding: 120px 0 40px; background: var(--noche); }
+.ayuda h2 { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 5vw, 64px); letter-spacing: -.04em; text-align: center; margin-bottom: 14px; }
+.ayuda > .contenedor > p { text-align: center; color: var(--suave); font-size: 18px; margin-bottom: 50px; }
+.ayuda-juegos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.ayuda-juego {
+  position: relative; overflow: hidden; border-radius: 30px; padding: 34px; isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .3s;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 40px 80px -40px rgba(0,0,0,.8);
+}
+.ayuda-juego::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.14), transparent 60%); }
+.ayuda-eb { background: linear-gradient(160deg, rgba(10,12,40,.55), rgba(10,12,40,.95) 60%), url("img/eb-arte-cerezos-960.webp") center top / cover; }
+.ayuda-ma { background: linear-gradient(160deg, rgba(20,80,170,.55), rgba(10,30,90,.95) 60%), url("img/ma-key-960.webp") center top / cover; }
+.ayuda-juego header { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.ayuda-juego header img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.ayuda-juego h3 { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: -.02em; }
+.ayuda-juego header p { color: #cfd4f3; font-size: 14px; }
+.ayuda-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ayuda-boton {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; text-decoration: none; color: #fff;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.ayuda-boton:hover { transform: translateY(-3px); background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px var(--oro); }
+.ayuda-boton svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--oro); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ayuda-boton b { display: block; font-size: 15.5px; }
+.ayuda-boton small { display: block; font-size: 12.5px; color: #c4cbef; line-height: 1.3; }
+.ayuda-boton.principal { grid-column: span 2; background: var(--degradado-fuego); color: #1a0b10; box-shadow: none; }
+.ayuda-boton.principal svg { stroke: #1a0b10; }
+.ayuda-boton.principal small { color: #4a1d10; }
+
+/* ---------- Visor: capturas de pie ---------- */
+.visor.vertical { width: min(480px, 94vw); }
+.visor.vertical img { max-height: 80vh; }
+.visor-cuenta { position: absolute; top: 14px; left: 16px; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; }
+
+@media (max-width: 1180px) {
+  .menu { gap: 18px; }
+  .menu a { font-size: 14px; }
+}
+@media (max-width: 1080px) {
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .ruleta { grid-template-columns: 1fr; padding: 34px; }
+}
+@media (max-width: 900px) {
+  .ayuda-juegos { grid-template-columns: 1fr; }
+  .juega-cabeza { grid-template-columns: 1fr; }
+  .juega-record { text-align: left; }
+}
+@media (max-width: 640px) {
+  .galeria { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .galeria .t-grande { grid-column: span 2; grid-row: auto; }
+  .galeria .tarjeta:not(.t-grande) .tarjeta-texto { padding: 10px 12px; font-size: 0; }
+  .galeria .tarjeta:not(.t-grande) .tarjeta-texto b { font-size: 13px; margin: 0; }
+  .filtros { margin-top: 50px; }
+  .filtros > span { width: 100%; margin-bottom: 4px; }
+  .juega { padding: 90px 0 100px; }
+  .arcade-marco { aspect-ratio: 4 / 3; border-radius: 20px; margin: 0 -6px; }
+  .arcade-capa { padding: 14px; gap: 6px; }
+  .arcade-capa p { font-size: 14px; }
+  .arcade-ayuda { display: none; }
+  .arcade-capa .boton { font-size: 16px; padding: 13px 26px; margin-top: 4px; }
+  .medallas { display: none; }
+  .ruleta { padding: 26px 20px; border-radius: 28px; gap: 26px; }
+  .ruleta-ventana { min-height: 160px; }
+  .ruleta-maquina .boton { width: 100%; justify-content: center; }
+  .foto { width: 170px; }
+  .carrusel { padding: 10px 18px 30px; margin: 0 -18px 70px; }
+  .carrusel-titulo { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ayuda-juego { padding: 24px 18px; border-radius: 24px; }
+  .ayuda-botones { grid-template-columns: 1fr; }
+  .ayuda-boton.principal { grid-column: auto; }
+  .atajo { font-size: 13.5px; padding: 9px 13px 9px 10px; }
+}
+
+/* Las capturas nuevas del móvil son más altas (1080 × 2340) y el portátil es un botón */
+.abanico .movil { aspect-ratio: 1080 / 2340; width: 236px; }
+.portatil { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; text-align: left; }
+.portatil-pantalla, .portatil-base { display: block; }
+.portatil-pantalla img { display: block; }
+@media (max-width: 640px) {
+  .abanico .movil, .js .abanico .movil.revelar, .js .abanico .movil.revelar.visible { width: 190px; }
+}
