@@ -153,8 +153,19 @@
       return cifra.format(v) + (unidad === "m" ? "\u00a0m" : "");
     };
     const tono = (texto) => { let h = 0; for (const c of texto) h = (h * 31 + c.codePointAt(0)) >>> 0; return h % 360; };
-    fetch("https://modoavion-clasificacion.testerjuegos1.workers.dev/v1/tabla?t=vectorrunner&n=3")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    // (Si el servidor no contesta en 6 s —en España, durante el fútbol, se cortan
+    // direcciones de Cloudflare—, sale de la copia de las tablas, que se hace
+    // cada 15 minutos: .github/workflows/clasificacion.yml.)
+    const pedir = (url, ms) => {
+      const corte = new AbortController();
+      const reloj = setTimeout(() => corte.abort(), ms);
+      return fetch(url, { cache: "no-cache", signal: corte.signal })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .finally(() => clearTimeout(reloj));
+    };
+    pedir("https://modoavion-clasificacion.testerjuegos1.workers.dev/v1/tabla?t=vectorrunner&n=3", 6000)
+      .catch(() => pedir("https://raw.githubusercontent.com/jmagesp/jmagesp.github.io/datos/instantanea.json", 10000)
+        .then((c) => (c && c.datos && c.datos["vectorrunner|todo"]) || Promise.reject(new Error("copia"))))
       .then((r) => {
         miniPodio.querySelectorAll(".cp").forEach((cp) => {
           const f = (r.filas || [])[+cp.dataset.i];

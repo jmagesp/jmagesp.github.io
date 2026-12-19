@@ -1,0 +1,53 @@
+# =============================================================================
+#  La copia de la clasificación mundial de Modo Avión y Viajes
+# -----------------------------------------------------------------------------
+#  Va en jmagesp.github.io, en .github/workflows/clasificacion.yml (con
+#  instantanea.mjs en .github/clasificacion/). La fuente está en el repositorio
+#  del juego: servidor/clasificacion/copia.
+#
+#  Para cuando el servidor de la clasificación (un Worker de Cloudflare) no
+#  contesta: en España, durante el fútbol, los operadores cortan direcciones de
+#  Cloudflare. Cada 15 minutos, desde GitHub (fuera de España), pide todas las
+#  tablas y las deja en la rama «datos» (instantanea.json): un solo commit que
+#  se reemplaza cada vez, así que no llena la historia ni toca la web. La página
+#  clasificacion/ la lee desde raw.githubusercontent.com si el servidor no le
+#  contesta. También se lanza a mano (Actions › Copia de la clasificación).
+# =============================================================================
+name: Copia de la clasificación
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copia-clasificacion
+  cancel-in-progress: false
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Pide las tablas
+        run: |
+          mkdir copia
+          node .github/clasificacion/instantanea.mjs copia/instantanea.json
+
+      - name: La deja en la rama «datos»
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd copia
+          git init -q -b datos
+          git add instantanea.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Copia de la clasificación"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datos

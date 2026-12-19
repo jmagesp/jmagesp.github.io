@@ -2,7 +2,9 @@
 //  clasificacion.js — la clasificación mundial de los juegos de jmagesp
 // -----------------------------------------------------------------------------
 //  Modo Avión y Viajes: pide las tablas al servidor (servidor/clasificacion: un
-//  Worker de Cloudflare) y las enseña con un podio, la lista, los países...
+//  Worker de Cloudflare) y las enseña con un podio, la lista, los países... Si
+//  el servidor no contesta (en España, durante el fútbol), las saca de su copia
+//  en GitHub, de hace unos minutos, y lo avisa.
 //  La primera, «Jugadores»: todos los dados de alta, por partidas ganadas.
 //  Eaglebolt: su clasificación llega en unos días (de momento, «muy pronto»).
 //  Las banderas (banderas.webp) y los nombres de los países y de los juegos en
@@ -20,6 +22,91 @@ function servidor() {
     const local = h => /^(127\.0\.0\.1|localhost)$/.test(h);
     if (otro && local(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(otro)) return otro;
     return SERVIDOR_WEB;
+}
+
+// La copia de las tablas, para cuando el servidor no contesta: durante el fútbol,
+// los operadores de España cortan direcciones de Cloudflare, también las de
+// workers.dev. La hace cada 15 minutos .github/workflows/clasificacion.yml (en el
+// repositorio de esta web, fuera de España) y la deja en la rama «datos», que se
+// lee desde raw.githubusercontent.com. Para probarla en este ordenador:
+// ?copia=http://127.0.0.1:<puerto>/<archivo>.json (solo si la página es local).
+const COPIA_WEB = 'https://raw.githubusercontent.com/jmagesp/jmagesp.github.io/datos/instantanea.json';
+function direccionCopia() {
+    const otra = new URLSearchParams(location.search).get('copia');
+    const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    if (otra && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+\/[\w./-]+$/.test(otra)) return otra;
+    return COPIA_WEB;
+}
+const ESPERA_DIRECTO = 6000;    // (Cortado, no contesta nunca: no se le espera más)
+const VIDA_COPIA = 120000;      // (La copia se vuelve a pedir pasados dos minutos)
+let COPIA = null;               // { generado, tablas, datos: { '<tabla>|<periodo>': respuesta } }
+let copiaPedida = 0;
+let directoCaido = 0;           // Cuándo dejó de contestar el servidor (0: contesta)
+let deCopia = false;            // Lo que se ve ahora sale de la copia
+
+async function pedirDirecto(ruta) {
+    const corte = new AbortController();
+    const reloj = setTimeout(() => corte.abort(), ESPERA_DIRECTO);
+    try {
+        const r = await fetch(servidor() + ruta, { cache: 'no-cache', signal: corte.signal });
+        if (!r.ok) throw new Error(String(r.status));
+        return await r.json();
+    } finally {
+        clearTimeout(reloj);
+    }
+}
+
+// La misma respuesta que daría el servidor, sacada de la copia. (El país se
+// filtra aquí, entre las 100 primeras de la tabla, que es lo que guarda.)
+async function pedirCopia(ruta) {
+    if (!COPIA || Date.now() - copiaPedida > VIDA_COPIA) {
+        const r = await fetch(direccionCopia(), { cache: 'no-cache' });
+        if (!r.ok) throw new Error(String(r.status));
+        const c = await r.json();
+        if (!c || !c.tablas || !c.datos) throw new Error('copia');
+        COPIA = c;
+        copiaPedida = Date.now();
+    }
+    const u = new URL(ruta, location.href);
+    if (u.pathname.endsWith('/v1/tablas')) return COPIA.tablas;
+    const q = u.searchParams;
+    const tabla = u.pathname.endsWith('/v1/jugadores') ? 'jugadores' : q.get('t') || '';
+    const r = COPIA.datos[`${tabla}|${q.get('periodo') || 'todo'}`];
+    if (!r) return { tabla, orden: 'desc', unidad: '', total: 0, filas: [] };
+    const pais = q.get('pais');
+    if (!pais) return r;
+    const filas = r.filas.filter(f => f.pais === pais);
+    return { ...r, total: filas.length, filas };
+}
+
+// Del servidor, o de la copia si no contesta. (Si acaba de fallar, no se le
+// vuelve a esperar hasta pasado un minuto: el refresco solo lo prueba.)
+async function pedir(ruta) {
+    if (!directoCaido || Date.now() - directoCaido > 60000) {
+        try {
+            const r = await pedirDirecto(ruta);
+            directoCaido = 0;
+            ponerCopia(false);
+            return r;
+        } catch {
+            directoCaido = Date.now();
+        }
+    }
+    const r = await pedirCopia(ruta);
+    ponerCopia(true);
+    return r;
+}
+
+// Avisa de que se ve la copia (y de cuándo es), arriba y bajo los botones.
+function ponerCopia(si) {
+    deCopia = si;
+    document.body.classList.toggle('en-copia', si);
+    const min = si ? Math.round((Date.now() - Date.parse(COPIA.generado)) / 60000) : 0;
+    const hace = numero(Number.isFinite(min) ? Math.max(1, min) : 1);
+    for (const e of document.querySelectorAll('[data-t="enDirecto"]')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
+    const p = $('copia');
+    p.hidden = !si;
+    p.textContent = si ? t('copia', hace) : '';
 }
 
 const IDIOMAS = ['es', 'en', 'zh', 'hi', 'ar', 'fr', 'bn', 'pt', 'ru', 'id'];
@@ -211,7 +298,7 @@ const T = {
 // Los textos de la página nueva (el podio, los dos juegos, Eaglebolt...).
 const T2 = {
     es: {
-        web: 'Los juegos', enDirecto: 'En directo',
+        web: 'Los juegos', enDirecto: 'En directo', copia: 'El servidor en directo no responde desde tu conexión: son los datos de hace %s min.', copiaCorta: 'Hace %s min',
         sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
         statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy', pronto: 'Muy pronto',
         pJugadores: 'Jugadores', victorias: 'Victorias: %s', partidas: 'Partidas: %s', sinContar: 'Sin contar aún', nuevo: 'Nuevo',
@@ -226,7 +313,7 @@ const T2 = {
         ebMientras: 'Mientras tanto, ve calentando motores:', descubreEb: 'Descubre Eaglebolt',
     },
     en: {
-        web: 'The games', enDirecto: 'Live',
+        web: 'The games', enDirecto: 'Live', copia: 'The live server isn’t answering from your connection: this is the data from %s min ago.', copiaCorta: '%s min ago',
         sub: 'The best players in the world at Modo Avión y Viajes: who wins the most games, VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges', pronto: 'Coming soon',
         pJugadores: 'Players', victorias: 'Wins: %s', partidas: 'Games: %s', sinContar: 'Not counted yet', nuevo: 'New',
@@ -241,7 +328,7 @@ const T2 = {
         ebMientras: 'Meanwhile, start warming up your engines:', descubreEb: 'Discover Eaglebolt',
     },
     zh: {
-        web: '游戏', enDirecto: '实时',
+        web: '游戏', enDirecto: '实时', copia: '实时服务器在你的网络下没有响应：以下是 %s 分钟前的数据。', copiaCorta: '%s 分钟前',
         sub: 'Modo Avión y Viajes 的全球高手：谁赢得最多、VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
         statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战', pronto: '即将推出',
         pJugadores: '玩家', victorias: '获胜：%s', partidas: '局数：%s', sinContar: '尚未统计', nuevo: '新',
@@ -256,7 +343,7 @@ const T2 = {
         ebMientras: '在此之前，先热热引擎吧：', descubreEb: '了解 Eaglebolt',
     },
     hi: {
-        web: 'खेल', enDirecto: 'लाइव',
+        web: 'खेल', enDirecto: 'लाइव', copia: 'आपके कनेक्शन से लाइव सर्वर जवाब नहीं दे रहा: ये %s मिनट पहले के आँकड़े हैं।', copiaCorta: '%s मिनट पहले',
         sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: सबसे ज़्यादा जीतने वाले, VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
         statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ', pronto: 'बहुत जल्द',
         pJugadores: 'खिलाड़ी', victorias: 'जीत: %s', partidas: 'खेल: %s', sinContar: 'अभी गिनती नहीं', nuevo: 'नया',
@@ -271,7 +358,7 @@ const T2 = {
         ebMientras: 'तब तक, इंजन गरम कर लीजिए:', descubreEb: 'Eaglebolt देखें',
     },
     ar: {
-        web: 'الألعاب', enDirecto: 'مباشر',
+        web: 'الألعاب', enDirecto: 'مباشر', copia: 'الخادم المباشر لا يستجيب من اتصالك: هذه بيانات قبل %s دقيقة.', copiaCorta: 'قبل %s دقيقة',
         sub: 'الأفضل في العالم في Modo Avión y Viajes: الأكثر فوزًا بالمباريات وVECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
         statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم', pronto: 'قريبًا جدًا',
         pJugadores: 'اللاعبون', victorias: 'الانتصارات: %s', partidas: 'المباريات: %s', sinContar: 'لم تُحتسب بعد', nuevo: 'جديد',
@@ -286,7 +373,7 @@ const T2 = {
         ebMientras: 'وفي الأثناء، ابدأ بتسخين المحركات:', descubreEb: 'اكتشف Eaglebolt',
     },
     fr: {
-        web: 'Les jeux', enDirecto: 'En direct',
+        web: 'Les jeux', enDirecto: 'En direct', copia: 'Le serveur en direct ne répond pas depuis votre connexion\u00a0: voici les données d’il y a %s\u00a0min.', copiaCorta: 'Il y a %s\u00a0min',
         sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: qui gagne le plus de parties, VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour', pronto: 'Très bientôt',
         pJugadores: 'Joueurs', victorias: 'Victoires\u00a0: %s', partidas: 'Parties\u00a0: %s', sinContar: 'Pas encore comptées', nuevo: 'Nouveau',
@@ -301,7 +388,7 @@ const T2 = {
         ebMientras: 'En attendant, faites chauffer les moteurs\u00a0:', descubreEb: 'Découvrir Eaglebolt',
     },
     bn: {
-        web: 'গেমগুলো', enDirecto: 'লাইভ',
+        web: 'গেমগুলো', enDirecto: 'লাইভ', copia: 'আপনার সংযোগ থেকে লাইভ সার্ভার সাড়া দিচ্ছে না: এগুলো %s মিনিট আগের তথ্য।', copiaCorta: '%s মিনিট আগে',
         sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: কে সবচেয়ে বেশি জেতে, VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
         statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ', pronto: 'খুব শিগগিরই',
         pJugadores: 'খেলোয়াড়', victorias: 'জয়: %s', partidas: 'খেলা: %s', sinContar: 'এখনও গোনা হয়নি', nuevo: 'নতুন',
@@ -316,7 +403,7 @@ const T2 = {
         ebMientras: 'ততক্ষণ ইঞ্জিন গরম করে নিন:', descubreEb: 'Eaglebolt দেখুন',
     },
     pt: {
-        web: 'Os jogos', enDirecto: 'Ao vivo',
+        web: 'Os jogos', enDirecto: 'Ao vivo', copia: 'O servidor ao vivo não está respondendo na sua conexão: estes são os dados de %s min atrás.', copiaCorta: 'Há %s min',
         sub: 'Os melhores do mundo em Modo Avión y Viajes: quem ganha mais partidas, VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
         statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje', pronto: 'Em breve',
         pJugadores: 'Jogadores', victorias: 'Vitórias: %s', partidas: 'Partidas: %s', sinContar: 'Ainda sem contar', nuevo: 'Novo',
@@ -331,7 +418,7 @@ const T2 = {
         ebMientras: 'Enquanto isso, vá aquecendo os motores:', descubreEb: 'Conheça Eaglebolt',
     },
     ru: {
-        web: 'Игры', enDirecto: 'Онлайн',
+        web: 'Игры', enDirecto: 'Онлайн', copia: 'Сервер не отвечает с вашего подключения: это данные %s мин назад.', copiaCorta: '%s мин назад',
         sub: 'Лучшие игроки мира в Modo Avión y Viajes: кто выигрывает больше всех партий, VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
         statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня', pronto: 'Совсем скоро',
         pJugadores: 'Игроки', victorias: 'Побед: %s', partidas: 'Партий: %s', sinContar: 'Ещё не подсчитано', nuevo: 'Новый',
@@ -346,7 +433,7 @@ const T2 = {
         ebMientras: 'А пока прогревайте двигатели:', descubreEb: 'Узнать об Eaglebolt',
     },
     id: {
-        web: 'Game', enDirecto: 'Langsung',
+        web: 'Game', enDirecto: 'Langsung', copia: 'Server langsung tidak merespons dari koneksimu: ini data %s menit yang lalu.', copiaCorta: '%s menit lalu',
         sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: siapa yang paling banyak menang, VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
         statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini', pronto: 'Segera hadir',
         pJugadores: 'Pemain', victorias: 'Menang: %s', partidas: 'Permainan: %s', sinContar: 'Belum dihitung', nuevo: 'Baru',
@@ -910,10 +997,7 @@ async function pintarTabla(silencioso) {
     if (estado.pais) q.set('pais', estado.pais);
     if (estado.pestana !== 'retos' && estado.periodo !== 'todo') q.set('periodo', estado.periodo);
     try {
-        // (Siempre lo de ahora: sin lo que el navegador tenga guardado de antes.)
-        const res = await fetch(`${servidor()}/v1/${jugadores ? 'jugadores' : 'tabla'}?${q}`, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(String(res.status));
-        const r = await res.json();
+        const r = await pedir(`/v1/${jugadores ? 'jugadores' : 'tabla'}?${q}`);
         if (yo !== pidiendo) return;
         const nueva = tabla !== ultimaTabla;
         ultimaTabla = tabla;
@@ -994,6 +1078,8 @@ function pintarTextos() {
     const isos = Object.keys(DATOS.paises).sort((a, b) => col.compare(nombrePais(a), nombrePais(b)));
     sel.replaceChildren(new Option(t('mundo'), ''), ...isos.map(i => new Option(nombrePais(i), i)));
     sel.value = estado.pais;
+    // (Si se ve la copia, su aviso también en el idioma nuevo.)
+    if (deCopia) ponerCopia(true);
 }
 
 function pintarControles() {
@@ -1055,9 +1141,7 @@ function cambiar(silencioso, sinEleccion) {
 async function empezar(silencioso) {
     const antes = JSON.stringify(TABLAS) + JUGADORES;
     try {
-        const r = await fetch(`${servidor()}/v1/tablas`, { cache: 'no-cache' });
-        if (!r.ok) throw new Error(String(r.status));
-        const j = await r.json();
+        const j = await pedir('/v1/tablas');
         TABLAS = j.tablas || [];
         JUGADORES = Number.isSafeInteger(j.jugadores) ? j.jugadores : 0;
         HOY = typeof j.hoy === 'string' ? j.hoy : '';
