@@ -214,7 +214,7 @@ const T2 = {
         web: 'Los juegos', enDirecto: 'En directo',
         sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
         statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy', pronto: 'Muy pronto',
-        pJugadores: 'Jugadores', victorias: 'Victorias: %s', partidas: 'Partidas: %s', nuevo: 'Nuevo',
+        pJugadores: 'Jugadores', victorias: 'Victorias: %s', partidas: 'Partidas: %s', sinContar: 'Sin contar aún', nuevo: 'Nuevo',
         actualizar: 'Actualizar', compartir: 'Copiar el enlace de esta tabla', copiado: 'Enlace copiado. ¡Reta a tus amigos!',
         buscar: 'Busca un nombre…', sinNadie: 'Nadie con ese nombre en esta tabla.',
         paisesTitulo: 'Países en esta tabla', paisesAyuda: 'Pulsa un país para ver solo a sus jugadores.',
@@ -229,7 +229,7 @@ const T2 = {
         web: 'The games', enDirecto: 'Live',
         sub: 'The best players in the world at Modo Avión y Viajes: who wins the most games, VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges', pronto: 'Coming soon',
-        pJugadores: 'Players', victorias: 'Wins: %s', partidas: 'Games: %s', nuevo: 'New',
+        pJugadores: 'Players', victorias: 'Wins: %s', partidas: 'Games: %s', sinContar: 'Not counted yet', nuevo: 'New',
         actualizar: 'Refresh', compartir: 'Copy the link to this board', copiado: 'Link copied. Challenge your friends!',
         buscar: 'Search a name…', sinNadie: 'Nobody with that name on this board.',
         paisesTitulo: 'Countries on this board', paisesAyuda: 'Tap a country to see only its players.',
@@ -244,7 +244,7 @@ const T2 = {
         web: '游戏', enDirecto: '实时',
         sub: 'Modo Avión y Viajes 的全球高手：谁赢得最多、VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
         statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战', pronto: '即将推出',
-        pJugadores: '玩家', victorias: '获胜：%s', partidas: '局数：%s', nuevo: '新',
+        pJugadores: '玩家', victorias: '获胜：%s', partidas: '局数：%s', sinContar: '尚未统计', nuevo: '新',
         actualizar: '刷新', compartir: '复制这个榜单的链接', copiado: '链接已复制。去挑战你的朋友吧！',
         buscar: '搜索名字…', sinNadie: '这个榜单上没有叫这个名字的玩家。',
         paisesTitulo: '这个榜单上的国家', paisesAyuda: '点一个国家，只看该国的玩家。',
@@ -259,7 +259,7 @@ const T2 = {
         web: 'खेल', enDirecto: 'लाइव',
         sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: सबसे ज़्यादा जीतने वाले, VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
         statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ', pronto: 'बहुत जल्द',
-        pJugadores: 'खिलाड़ी', victorias: 'जीत: %s', partidas: 'खेल: %s', nuevo: 'नया',
+        pJugadores: 'खिलाड़ी', victorias: 'जीत: %s', partidas: 'खेल: %s', sinContar: 'अभी गिनती नहीं', nuevo: 'नया',
         actualizar: 'ताज़ा करें', compartir: 'इस तालिका का लिंक कॉपी करें', copiado: 'लिंक कॉपी हो गया। अपने दोस्तों को चुनौती दें!',
         buscar: 'कोई नाम खोजें…', sinNadie: 'इस तालिका में इस नाम का कोई नहीं है।',
         paisesTitulo: 'इस तालिका के देश', paisesAyuda: 'सिर्फ़ उसी देश के खिलाड़ी देखने के लिए किसी देश पर टैप करें।',
@@ -274,7 +274,7 @@ const T2 = {
         web: 'الألعاب', enDirecto: 'مباشر',
         sub: 'الأفضل في العالم في Modo Avión y Viajes: الأكثر فوزًا بالمباريات وVECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
         statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم', pronto: 'قريبًا جدًا',
-        pJugadores: 'اللاعبون', victorias: 'الانتصارات: %s', partidas: 'المباريات: %s', nuevo: 'جديد',
+        pJugadores: 'اللاعبون', victorias: 'الانتصارات: %s', partidas: 'المباريات: %s', sinContar: 'لم تُحتسب بعد', nuevo: 'جديد',
         actualizar: 'تحديث', compartir: 'انسخ رابط هذا الجدول', copiado: 'تم نسخ الرابط. تحدَّ أصدقاءك!',
         buscar: 'ابحث عن اسم…', sinNadie: 'لا أحد بهذا الاسم في هذا الجدول.',
         paisesTitulo: 'البلدان في هذا الجدول', paisesAyuda: 'اضغط على بلد لترى لاعبيه فقط.',
@@ -289,7 +289,7 @@ const T2 = {
         web: 'Les jeux', enDirecto: 'En direct',
         sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: qui gagne le plus de parties, VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour', pronto: 'Très bientôt',
-        pJugadores: 'Joueurs', victorias: 'Victoires\u00a0: %s', partidas: 'Parties\u00a0: %s', nuevo: 'Nouveau',
+        pJugadores: 'Joueurs', victorias: 'Victoires\u00a0: %s', partidas: 'Parties\u00a0: %s', sinContar: 'Pas encore comptées', nuevo: 'Nouveau',
         actualizar: 'Actualiser', compartir: 'Copier le lien de ce classement', copiado: 'Lien copié. Défiez vos amis\u00a0!',
         buscar: 'Chercher un nom…', sinNadie: 'Personne ne s’appelle ainsi dans ce classement.',
         paisesTitulo: 'Pays de ce classement', paisesAyuda: 'Touchez un pays pour ne voir que ses joueurs.',
@@ -304,7 +304,7 @@ const T2 = {
         web: 'গেমগুলো', enDirecto: 'লাইভ',
         sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: কে সবচেয়ে বেশি জেতে, VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
         statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ', pronto: 'খুব শিগগিরই',
-        pJugadores: 'খেলোয়াড়', victorias: 'জয়: %s', partidas: 'খেলা: %s', nuevo: 'নতুন',
+        pJugadores: 'খেলোয়াড়', victorias: 'জয়: %s', partidas: 'খেলা: %s', sinContar: 'এখনও গোনা হয়নি', nuevo: 'নতুন',
         actualizar: 'রিফ্রেশ করুন', compartir: 'এই তালিকার লিংক কপি করুন', copiado: 'লিংক কপি হয়েছে। বন্ধুদের চ্যালেঞ্জ করুন!',
         buscar: 'একটি নাম খুঁজুন…', sinNadie: 'এই তালিকায় এই নামে কেউ নেই।',
         paisesTitulo: 'এই তালিকার দেশগুলো', paisesAyuda: 'শুধু সেই দেশের খেলোয়াড় দেখতে একটি দেশে চাপ দিন।',
@@ -319,7 +319,7 @@ const T2 = {
         web: 'Os jogos', enDirecto: 'Ao vivo',
         sub: 'Os melhores do mundo em Modo Avión y Viajes: quem ganha mais partidas, VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
         statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje', pronto: 'Em breve',
-        pJugadores: 'Jogadores', victorias: 'Vitórias: %s', partidas: 'Partidas: %s', nuevo: 'Novo',
+        pJugadores: 'Jogadores', victorias: 'Vitórias: %s', partidas: 'Partidas: %s', sinContar: 'Ainda sem contar', nuevo: 'Novo',
         actualizar: 'Atualizar', compartir: 'Copiar o link desta tabela', copiado: 'Link copiado. Desafie seus amigos!',
         buscar: 'Procure um nome…', sinNadie: 'Ninguém com esse nome nesta tabela.',
         paisesTitulo: 'Países nesta tabela', paisesAyuda: 'Toque num país para ver só os jogadores dele.',
@@ -334,7 +334,7 @@ const T2 = {
         web: 'Игры', enDirecto: 'Онлайн',
         sub: 'Лучшие игроки мира в Modo Avión y Viajes: кто выигрывает больше всех партий, VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
         statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня', pronto: 'Совсем скоро',
-        pJugadores: 'Игроки', victorias: 'Побед: %s', partidas: 'Партий: %s', nuevo: 'Новый',
+        pJugadores: 'Игроки', victorias: 'Побед: %s', partidas: 'Партий: %s', sinContar: 'Ещё не подсчитано', nuevo: 'Новый',
         actualizar: 'Обновить', compartir: 'Скопировать ссылку на эту таблицу', copiado: 'Ссылка скопирована. Бросьте вызов друзьям!',
         buscar: 'Найти имя…', sinNadie: 'В этой таблице нет никого с таким именем.',
         paisesTitulo: 'Страны в этой таблице', paisesAyuda: 'Нажмите на страну, чтобы видеть только её игроков.',
@@ -349,7 +349,7 @@ const T2 = {
         web: 'Game', enDirecto: 'Langsung',
         sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: siapa yang paling banyak menang, VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
         statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini', pronto: 'Segera hadir',
-        pJugadores: 'Pemain', victorias: 'Menang: %s', partidas: 'Permainan: %s', nuevo: 'Baru',
+        pJugadores: 'Pemain', victorias: 'Menang: %s', partidas: 'Permainan: %s', sinContar: 'Belum dihitung', nuevo: 'Baru',
         actualizar: 'Muat ulang', compartir: 'Salin tautan papan ini', copiado: 'Tautan disalin. Tantang teman-temanmu!',
         buscar: 'Cari nama…', sinNadie: 'Tidak ada yang bernama itu di papan ini.',
         paisesTitulo: 'Negara di papan ini', paisesAyuda: 'Ketuk negara untuk melihat pemainnya saja.',
@@ -456,9 +456,10 @@ function tono(texto) {
 function inicial(nick) { return (Array.from(nick.trim())[0] || '?').toLocaleUpperCase(LOCALE[estado.idioma]); }
 // Para buscar sin que importen mayúsculas ni acentos.
 function normal(s) { return s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(); }
-// (Empatados, el mismo puesto.)
+// (Empatados, el mismo puesto. Los «sin contar» de «Jugadores», con valor null,
+// empatan entre ellos.)
 function puestos(filas) {
-    let p = 0, anterior = null;
+    let p = 0, anterior;
     return filas.map((f, i) => { if (f.valor !== anterior) p = i + 1; anterior = f.valor; return p; });
 }
 
@@ -594,8 +595,16 @@ function pintarPodio(r, animar) {
             avatar.style.setProperty('--h', tono(f.ref || f.nick));
             avatar.append(bandera(f.pais));
             const valor = crear('span', 'valor');
-            if (r.unidad === 'g') valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
-            contar(valor, v => marca(r.unidad, v), f.valor, [900, 750, 600][i], animar);
+            if (f.valor === null) {
+                // (En «Jugadores», quien aún no ha mandado sus partidas: su juego es de antes.)
+                valor.textContent = '—';
+                valor.classList.add('sin-contar');
+                valor.title = t('sinContar');
+                valor.setAttribute('aria-label', t('sinContar'));
+            } else {
+                if (r.unidad === 'g') valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
+                contar(valor, v => marca(r.unidad, v), f.valor, [900, 750, 600][i], animar);
+            }
             quien.append(valor, crear('span', 'pais-nombre', DATOS.paises[f.pais] ? nombrePais(f.pais) : ''));
         }
         const bloque = crear('span', 'bloque');
@@ -637,20 +646,24 @@ function pintarLista(r, animar) {
         const deJugadores = r.unidad === 'g';
         if (HOY && f.fecha === HOY) linea.append(crear('span', 'nuevo', t(deJugadores ? 'nuevo' : 'hoy')));
         const meta = crear('div', 'meta');
-        // (En «Jugadores» no cabe el país entero: lo dice la bandera, también en voz alta.)
-        meta.append(bandera(f.pais), crear('span', '', deJugadores ? t('partidas', numero(f.jugadas || 0)) :
+        // (En «Jugadores» no cabe el país entero: lo dice la bandera, también en voz alta.
+        // Y quien aún no ha mandado sus partidas, porque su juego es de antes: «sin contar».)
+        const sinContar = f.valor === null;
+        meta.append(bandera(f.pais), crear('span', '', deJugadores ?
+            (sinContar ? t('sinContar') : t('partidas', numero(f.jugadas || 0))) :
             (DATOS.paises[f.pais] ? nombrePais(f.pais) + ' · ' : '') + fecha(f.fecha, true)));
         quien.append(linea, meta);
 
         // La barra: lo cerca que está del primero (al revés si gana el menor, como el tiempo).
-        const k = r.orden === 'asc' ? (f.valor > 0 ? mejor / f.valor : 1) : (mejor > 0 ? f.valor / mejor : 0);
+        const k = sinContar ? 0 : r.orden === 'asc' ? (f.valor > 0 ? mejor / f.valor : 1) : (mejor > 0 ? f.valor / mejor : 0);
         const m = crear('div', 'marca');
         const barra = crear('span', 'barra');
         const relleno = crear('i');
         relleno.style.setProperty('--p', String(Math.max(0, Math.min(1, k))));
         barra.append(relleno);
-        const valor = crear('b', '', marca(r.unidad, f.valor));
-        if (deJugadores) valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
+        const valor = crear('b', sinContar ? 'sin-contar' : '', sinContar ? '—' : marca(r.unidad, f.valor));
+        if (sinContar) valor.setAttribute('aria-label', t('sinContar'));
+        else if (deJugadores) valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
         m.append(valor, barra);
 
         const botones = crear('div', 'botones-fila');
@@ -897,7 +910,8 @@ async function pintarTabla(silencioso) {
     if (estado.pais) q.set('pais', estado.pais);
     if (estado.pestana !== 'retos' && estado.periodo !== 'todo') q.set('periodo', estado.periodo);
     try {
-        const res = await fetch(`${servidor()}/v1/${jugadores ? 'jugadores' : 'tabla'}?${q}`);
+        // (Siempre lo de ahora: sin lo que el navegador tenga guardado de antes.)
+        const res = await fetch(`${servidor()}/v1/${jugadores ? 'jugadores' : 'tabla'}?${q}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(String(res.status));
         const r = await res.json();
         if (yo !== pidiendo) return;
@@ -1041,7 +1055,7 @@ function cambiar(silencioso, sinEleccion) {
 async function empezar(silencioso) {
     const antes = JSON.stringify(TABLAS) + JUGADORES;
     try {
-        const r = await fetch(`${servidor()}/v1/tablas`);
+        const r = await fetch(`${servidor()}/v1/tablas`, { cache: 'no-cache' });
         if (!r.ok) throw new Error(String(r.status));
         const j = await r.json();
         TABLAS = j.tablas || [];
@@ -1068,7 +1082,7 @@ async function iniciar() {
     leerDireccion();
     YO = leerYo();
     cielo();
-    DATOS = await (await fetch('datos.json')).json();
+    DATOS = await (await fetch('datos.json', { cache: 'no-cache' })).json();
 
     const sel = $('idioma');
     sel.replaceChildren(...IDIOMAS.map(l => new Option(NOMBRE_IDIOMA[l], l)));
