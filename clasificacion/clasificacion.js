@@ -3,6 +3,7 @@
 // -----------------------------------------------------------------------------
 //  Modo Avión y Viajes: pide las tablas al servidor (servidor/clasificacion: un
 //  Worker de Cloudflare) y las enseña con un podio, la lista, los países...
+//  La primera, «Jugadores»: todos los dados de alta, por partidas ganadas.
 //  Eaglebolt: su clasificación llega en unos días (de momento, «muy pronto»).
 //  Las banderas (banderas.webp) y los nombres de los países y de los juegos en
 //  los diez idiomas (datos.json) salen del juego.
@@ -47,9 +48,9 @@ const T = {
         confirmar: '¿Avisar de que «%s» no es un nombre apropiado? Si avisan varias personas, deja de salir.',
         gracias: 'Gracias por avisar.', puesto: 'Puesto %d',
         comoTitulo: '¿Cómo salgo aquí?',
-        comoTexto: 'La clasificación viene encendida en el juego: basta con ponerte un nombre (el juego te lo pide la primera vez que lo abres) y elegir tu país. Tus récords de VECTOR RUNNER, del reto del día y de los recreativos se mandan solos cuando hay internet. Se quita en Ajustes, en «Clasificación mundial».',
+        comoTexto: 'La clasificación viene encendida en el juego: la primera vez que lo abres, pon tu nombre, elige tu país y pulsa «Empezar»; ya sales en «Jugadores». Cada partida que acabas suma a tu puntuación general, y tus récords de VECTOR RUNNER, del reto del día y de los recreativos se mandan solos (sin internet, más tarde). Se quita en Ajustes, en «Clasificación mundial».',
         privTitulo: 'Lo que se publica',
-        privTexto: 'Solo el nombre que elijas, tu país y tus récords con su fecha. Nada más. Para quitarlos: en el juego, Logros → «Quitar mis récords de la web».',
+        privTexto: 'Solo el nombre que elijas, tu país, cuántas partidas ganas y juegas, y tus récords con su fecha. Nada más. Para quitarlo todo: en el juego, Logros → «Quitar mis datos de la web».',
         privEnlace: 'Política de privacidad', descubre: 'Descubre Modo Avión y Viajes',
     },
     en: {
@@ -64,9 +65,9 @@ const T = {
         confirmar: 'Report that “%s” is not an appropriate name? If several people report it, it stops showing.',
         gracias: 'Thanks for letting us know.', puesto: 'Position %d',
         comoTitulo: 'How do I get on here?',
-        comoTexto: 'The leaderboard is on by default in the game: just set a name (the game asks the first time you open it) and choose your country. Your records in VECTOR RUNNER, the daily challenge and the arcade games are sent automatically when there’s internet. You can turn it off in Settings, under “World leaderboard”.',
+        comoTexto: 'The leaderboard is on by default in the game: the first time you open it, enter your name, choose your country and tap “Start”; you’re now listed under “Players”. Every game you finish adds to your overall score, and your records in VECTOR RUNNER, the daily challenge and the arcade games are sent automatically (without internet, later). You can turn it off in Settings, under “World leaderboard”.',
         privTitulo: 'What gets published',
-        privTexto: 'Only the name you choose, your country and your records with their dates. Nothing else. To remove them: in the game, Achievements → “Remove my records from the website”.',
+        privTexto: 'Only the name you choose, your country, how many games you win and play, and your records with their dates. Nothing else. To remove it all: in the game, Achievements → “Remove my data from the website”.',
         privEnlace: 'Privacy policy', descubre: 'Discover Modo Avión y Viajes',
     },
     zh: {
@@ -81,9 +82,9 @@ const T = {
         confirmar: '举报“%s”不是合适的名字吗？如果有多人举报，它将不再显示。',
         gracias: '谢谢你的举报。', puesto: '第 %d 名',
         comoTitulo: '怎样才能上榜？',
-        comoTexto: '游戏中的全球排行榜默认开启：只需起个名字（第一次打开游戏时会请你填写）并选择你的国家。有网络时，你在 VECTOR RUNNER、每日挑战和街机游戏中的纪录会自动发送。可以在“设置”的“全球排行榜”中关闭。',
+        comoTexto: '游戏中的全球排行榜默认开启：第一次打开游戏时，填写名字、选择国家并点击“开始”，你就会出现在“玩家”榜上。每完成一局都会计入你的总成绩，你在 VECTOR RUNNER、每日挑战和街机游戏中的纪录也会自动发送（没有网络时稍后发送）。可以在“设置”的“全球排行榜”中关闭。',
         privTitulo: '会发布哪些内容',
-        privTexto: '只有你选择的名字、你的国家，以及你的纪录和日期。仅此而已。要删除它们：在游戏中进入“成就”→“从网站上删除我的纪录”。',
+        privTexto: '只有你选择的名字、你的国家、你赢了和玩了多少局，以及你的纪录和日期。仅此而已。要全部删除：在游戏中进入“成就”→“从网站上删除我的数据”。',
         privEnlace: '隐私政策', descubre: '了解 Modo Avión y Viajes',
     },
     hi: {
@@ -98,9 +99,9 @@ const T = {
         confirmar: 'क्या शिकायत करें कि «%s» उचित नाम नहीं है? कई लोग शिकायत करें तो यह दिखना बंद हो जाता है।',
         gracias: 'बताने के लिए धन्यवाद।', puesto: 'स्थान %d',
         comoTitulo: 'मैं यहाँ कैसे आऊँ?',
-        comoTexto: 'खेल में विश्व लीडरबोर्ड शुरू से चालू रहता है: बस एक नाम रखें (खेल पहली बार खोलने पर पूछता है) और अपना देश चुनें। इंटरनेट होने पर VECTOR RUNNER, आज की चुनौती और आर्केड खेलों में आपके रिकॉर्ड अपने-आप भेजे जाते हैं। इसे सेटिंग्स में «विश्व लीडरबोर्ड» से बंद कर सकते हैं।',
+        comoTexto: 'खेल में विश्व लीडरबोर्ड शुरू से चालू रहता है: खेल पहली बार खोलने पर अपना नाम लिखें, अपना देश चुनें और «शुरू करें» छुएँ; आप «खिलाड़ी» में दिखने लगेंगे। हर पूरा किया गया खेल आपके कुल स्कोर में जुड़ता है, और VECTOR RUNNER, आज की चुनौती और आर्केड खेलों में आपके रिकॉर्ड अपने-आप भेजे जाते हैं (इंटरनेट न हो तो बाद में)। इसे सेटिंग्स में «विश्व लीडरबोर्ड» से बंद कर सकते हैं।',
         privTitulo: 'क्या प्रकाशित होता है',
-        privTexto: 'सिर्फ़ आपका चुना हुआ नाम, आपका देश और तारीख़ के साथ आपके रिकॉर्ड। और कुछ नहीं। उन्हें हटाने के लिए: खेल में उपलब्धियाँ → «वेबसाइट से मेरे रिकॉर्ड हटाएँ»।',
+        privTexto: 'सिर्फ़ आपका चुना हुआ नाम, आपका देश, आपने कितने खेल जीते और खेले, और तारीख़ के साथ आपके रिकॉर्ड। और कुछ नहीं। सब हटाने के लिए: खेल में उपलब्धियाँ → «वेबसाइट से मेरा डेटा हटाएँ»।',
         privEnlace: 'निजता नीति', descubre: 'Modo Avión y Viajes देखें',
     },
     ar: {
@@ -115,9 +116,9 @@ const T = {
         confirmar: 'هل تريد الإبلاغ عن أن «%s» ليس اسمًا لائقًا؟ إذا أبلغ عنه عدة أشخاص يتوقف ظهوره.',
         gracias: 'شكرًا على الإبلاغ.', puesto: 'المركز %d',
         comoTitulo: 'كيف أظهر هنا؟',
-        comoTexto: 'الترتيب العالمي مُفعّل في اللعبة من البداية: يكفي أن تختار اسمًا (تطلبه اللعبة أول مرة تفتحها) وأن تختار بلدك. تُرسل أرقامك القياسية في VECTOR RUNNER وتحدي اليوم وألعاب الأركيد تلقائيًا عند توفر الإنترنت. ويمكنك إيقافه من الإعدادات، في «الترتيب العالمي».',
+        comoTexto: 'الترتيب العالمي مُفعّل في اللعبة من البداية: أول مرة تفتحها، اكتب اسمك واختر بلدك والمس «ابدأ»، فتظهر في «اللاعبون». كل مباراة تنهيها تُضاف إلى نتيجتك العامة، وتُرسل أرقامك القياسية في VECTOR RUNNER وتحدي اليوم وألعاب الأركيد تلقائيًا (ودون إنترنت، لاحقًا). ويمكنك إيقافه من الإعدادات، في «الترتيب العالمي».',
         privTitulo: 'ما الذي يُنشر',
-        privTexto: 'فقط الاسم الذي تختاره وبلدك وأرقامك القياسية مع تواريخها. لا شيء غير ذلك. لحذفها: في اللعبة، الإنجازات ← «احذف أرقامي القياسية من الموقع».',
+        privTexto: 'فقط الاسم الذي تختاره وبلدك وعدد المباريات التي تفوز بها وتلعبها وأرقامك القياسية مع تواريخها. لا شيء غير ذلك. لحذف كل شيء: في اللعبة، الإنجازات ← «احذف بياناتي من الموقع».',
         privEnlace: 'سياسة الخصوصية', descubre: 'اكتشف Modo Avión y Viajes',
     },
     fr: {
@@ -132,9 +133,9 @@ const T = {
         confirmar: 'Signaler que «\u00a0%s\u00a0» n’est pas un nom approprié\u00a0? Si plusieurs personnes le signalent, il n’apparaît plus.',
         gracias: 'Merci de nous l’avoir signalé.', puesto: 'Place %d',
         comoTitulo: 'Comment apparaître ici\u00a0?',
-        comoTexto: 'Dans le jeu, le classement est activé au départ\u00a0: il suffit de choisir un nom (le jeu le demande la première fois que vous l’ouvrez) et votre pays. Vos records de VECTOR RUNNER, du défi du jour et des jeux d’arcade sont envoyés tout seuls quand il y a Internet. On peut le désactiver dans les Réglages, à «\u00a0Classement mondial\u00a0».',
+        comoTexto: 'Dans le jeu, le classement est activé au départ\u00a0: la première fois que vous l’ouvrez, choisissez un nom et votre pays, puis touchez «\u00a0Commencer\u00a0»\u00a0; vous apparaissez alors dans «\u00a0Joueurs\u00a0». Chaque partie terminée s’ajoute à votre score général, et vos records de VECTOR RUNNER, du défi du jour et des jeux d’arcade sont envoyés tout seuls (sans Internet, plus tard). On peut le désactiver dans les Réglages, à «\u00a0Classement mondial\u00a0».',
         privTitulo: 'Ce qui est publié',
-        privTexto: 'Seulement le nom que vous choisissez, votre pays et vos records avec leur date. Rien d’autre. Pour les retirer\u00a0: dans le jeu, Succès → «\u00a0Retirer mes records du site\u00a0».',
+        privTexto: 'Seulement le nom que vous choisissez, votre pays, le nombre de parties gagnées et jouées, et vos records avec leur date. Rien d’autre. Pour tout retirer\u00a0: dans le jeu, Succès → «\u00a0Retirer mes données du site\u00a0».',
         privEnlace: 'Politique de confidentialité', descubre: 'Découvrir Modo Avión y Viajes',
     },
     bn: {
@@ -149,9 +150,9 @@ const T = {
         confirmar: '«%s» উপযুক্ত নাম নয় বলে রিপোর্ট করবেন? কয়েকজন রিপোর্ট করলে এটি আর দেখা যায় না।',
         gracias: 'জানানোর জন্য ধন্যবাদ।', puesto: 'স্থান %d',
         comoTitulo: 'আমি এখানে কীভাবে আসব?',
-        comoTexto: 'গেমে বিশ্ব লিডারবোর্ড শুরু থেকেই চালু থাকে: শুধু একটি নাম দিন (গেমটি প্রথমবার খুললে তা চায়) আর আপনার দেশ বাছুন। ইন্টারনেট থাকলে VECTOR RUNNER, আজকের চ্যালেঞ্জ ও আর্কেড গেমে আপনার রেকর্ড নিজে থেকেই পাঠানো হয়। সেটিংসে «বিশ্ব লিডারবোর্ড»-এ গিয়ে এটি বন্ধ করা যায়।',
+        comoTexto: 'গেমে বিশ্ব লিডারবোর্ড শুরু থেকেই চালু থাকে: গেমটি প্রথমবার খুললে একটি নাম দিন, আপনার দেশ বাছুন আর «শুরু করুন» চাপুন; তখনই আপনাকে «খেলোয়াড়»-এ দেখা যাবে। প্রতিটি শেষ করা খেলা আপনার মোট স্কোরে যোগ হয়, আর VECTOR RUNNER, আজকের চ্যালেঞ্জ ও আর্কেড গেমে আপনার রেকর্ড নিজে থেকেই পাঠানো হয় (ইন্টারনেট না থাকলে পরে)। সেটিংসে «বিশ্ব লিডারবোর্ড»-এ গিয়ে এটি বন্ধ করা যায়।',
         privTitulo: 'কী প্রকাশিত হয়',
-        privTexto: 'শুধু আপনার বাছাই করা নাম, আপনার দেশ আর তারিখসহ আপনার রেকর্ড। আর কিছু না। সরাতে: গেমে অর্জন → «ওয়েবসাইট থেকে আমার রেকর্ড সরান»।',
+        privTexto: 'শুধু আপনার বাছাই করা নাম, আপনার দেশ, আপনি কতগুলো খেলা জিতেছেন ও খেলেছেন, আর তারিখসহ আপনার রেকর্ড। আর কিছু না। সব সরাতে: গেমে অর্জন → «ওয়েবসাইট থেকে আমার তথ্য সরান»।',
         privEnlace: 'গোপনীয়তা নীতি', descubre: 'Modo Avión y Viajes দেখুন',
     },
     pt: {
@@ -166,9 +167,9 @@ const T = {
         confirmar: 'Denunciar que «%s» não é um nome apropriado? Se várias pessoas denunciarem, ele deixa de aparecer.',
         gracias: 'Obrigado por avisar.', puesto: '%dº lugar',
         comoTitulo: 'Como apareço aqui?',
-        comoTexto: 'No jogo, a classificação vem ligada: basta escolher um nome (o jogo pede na primeira vez que você o abre) e o seu país. Seus recordes de VECTOR RUNNER, do desafio do dia e dos fliperamas são enviados sozinhos quando há internet. Dá para desligá-la nas Configurações, em «Classificação mundial».',
+        comoTexto: 'No jogo, a classificação vem ligada: na primeira vez que você o abre, escolha um nome e o seu país e toque em «Começar»; pronto, você aparece em «Jogadores». Cada partida que você termina soma à sua pontuação geral, e seus recordes de VECTOR RUNNER, do desafio do dia e dos fliperamas são enviados sozinhos (sem internet, depois). Dá para desligá-la nas Configurações, em «Classificação mundial».',
         privTitulo: 'O que é publicado',
-        privTexto: 'Só o nome que você escolher, seu país e seus recordes com a data. Nada mais. Para removê-los: no jogo, Conquistas → «Remover meus recordes do site».',
+        privTexto: 'Só o nome que você escolher, seu país, quantas partidas você ganha e joga, e seus recordes com a data. Nada mais. Para remover tudo: no jogo, Conquistas → «Remover meus dados do site».',
         privEnlace: 'Política de privacidade', descubre: 'Conheça Modo Avión y Viajes',
     },
     ru: {
@@ -183,9 +184,9 @@ const T = {
         confirmar: 'Сообщить, что «%s» — неподходящее имя? Если пожалуются несколько человек, оно перестанет показываться.',
         gracias: 'Спасибо, что сообщили.', puesto: '%d-е место',
         comoTitulo: 'Как сюда попасть?',
-        comoTexto: 'В игре мировой рейтинг включён по умолчанию: достаточно вписать имя (игра спросит его при первом запуске) и выбрать страну. Ваши рекорды в VECTOR RUNNER, задании дня и аркадах отправляются сами, когда есть интернет. Выключить его можно в настройках, в разделе «Мировой рейтинг».',
+        comoTexto: 'В игре мировой рейтинг включён по умолчанию: при первом запуске впишите имя, выберите страну и нажмите «Начать» — и вы уже в таблице «Игроки». Каждая законченная партия добавляется к общему счёту, а ваши рекорды в VECTOR RUNNER, задании дня и аркадах отправляются сами (без интернета — позже). Выключить его можно в настройках, в разделе «Мировой рейтинг».',
         privTitulo: 'Что публикуется',
-        privTexto: 'Только выбранное вами имя, ваша страна и ваши рекорды с датами. Больше ничего. Чтобы удалить их: в игре «Достижения» → «Удалить мои рекорды с сайта».',
+        privTexto: 'Только выбранное вами имя, ваша страна, сколько партий вы выиграли и сыграли, и ваши рекорды с датами. Больше ничего. Чтобы удалить всё: в игре «Достижения» → «Удалить мои данные с сайта».',
         privEnlace: 'Политика конфиденциальности', descubre: 'Узнать о Modo Avión y Viajes',
     },
     id: {
@@ -200,9 +201,9 @@ const T = {
         confirmar: 'Laporkan bahwa «%s» bukan nama yang pantas? Jika beberapa orang melaporkannya, nama itu tidak ditampilkan lagi.',
         gracias: 'Terima kasih sudah memberi tahu.', puesto: 'Peringkat %d',
         comoTitulo: 'Bagaimana caranya muncul di sini?',
-        comoTexto: 'Di game, papan peringkat dunia aktif sejak awal: cukup isi nama (game memintanya saat pertama kali dibuka) dan pilih negaramu. Rekormu di VECTOR RUNNER, tantangan harian, dan game arkade terkirim sendiri saat ada internet. Kamu bisa menonaktifkannya di Pengaturan, di «Papan peringkat dunia».',
+        comoTexto: 'Di game, papan peringkat dunia aktif sejak awal: saat pertama kali dibuka, isi nama, pilih negaramu, lalu ketuk «Mulai»; kamu langsung muncul di «Pemain». Setiap permainan yang selesai menambah skor keseluruhanmu, dan rekormu di VECTOR RUNNER, tantangan harian, dan game arkade terkirim sendiri (tanpa internet, nanti). Kamu bisa menonaktifkannya di Pengaturan, di «Papan peringkat dunia».',
         privTitulo: 'Apa yang diterbitkan',
-        privTexto: 'Hanya nama yang kamu pilih, negaramu, dan rekormu beserta tanggalnya. Tidak ada yang lain. Untuk menghapusnya: di game, Pencapaian → «Hapus rekorku dari situs».',
+        privTexto: 'Hanya nama yang kamu pilih, negaramu, berapa permainan yang kamu menangkan dan mainkan, serta rekormu beserta tanggalnya. Tidak ada yang lain. Untuk menghapus semuanya: di game, Pencapaian → «Hapus dataku dari situs».',
         privEnlace: 'Kebijakan privasi', descubre: 'Kenali Modo Avión y Viajes',
     },
 };
@@ -211,8 +212,9 @@ const T = {
 const T2 = {
     es: {
         web: 'Los juegos', enDirecto: 'En directo',
-        sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
+        sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
         statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy', pronto: 'Muy pronto',
+        pJugadores: 'Jugadores', victorias: 'Victorias: %s', partidas: 'Partidas: %s', nuevo: 'Nuevo',
         actualizar: 'Actualizar', compartir: 'Copiar el enlace de esta tabla', copiado: 'Enlace copiado. ¡Reta a tus amigos!',
         buscar: 'Busca un nombre…', sinNadie: 'Nadie con ese nombre en esta tabla.',
         paisesTitulo: 'Países en esta tabla', paisesAyuda: 'Pulsa un país para ver solo a sus jugadores.',
@@ -225,8 +227,9 @@ const T2 = {
     },
     en: {
         web: 'The games', enDirecto: 'Live',
-        sub: 'The best players in the world at Modo Avión y Viajes: VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
+        sub: 'The best players in the world at Modo Avión y Viajes: who wins the most games, VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges', pronto: 'Coming soon',
+        pJugadores: 'Players', victorias: 'Wins: %s', partidas: 'Games: %s', nuevo: 'New',
         actualizar: 'Refresh', compartir: 'Copy the link to this board', copiado: 'Link copied. Challenge your friends!',
         buscar: 'Search a name…', sinNadie: 'Nobody with that name on this board.',
         paisesTitulo: 'Countries on this board', paisesAyuda: 'Tap a country to see only its players.',
@@ -239,8 +242,9 @@ const T2 = {
     },
     zh: {
         web: '游戏', enDirecto: '实时',
-        sub: 'Modo Avión y Viajes 的全球高手：VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
+        sub: 'Modo Avión y Viajes 的全球高手：谁赢得最多、VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
         statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战', pronto: '即将推出',
+        pJugadores: '玩家', victorias: '获胜：%s', partidas: '局数：%s', nuevo: '新',
         actualizar: '刷新', compartir: '复制这个榜单的链接', copiado: '链接已复制。去挑战你的朋友吧！',
         buscar: '搜索名字…', sinNadie: '这个榜单上没有叫这个名字的玩家。',
         paisesTitulo: '这个榜单上的国家', paisesAyuda: '点一个国家，只看该国的玩家。',
@@ -253,8 +257,9 @@ const T2 = {
     },
     hi: {
         web: 'खेल', enDirecto: 'लाइव',
-        sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
+        sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: सबसे ज़्यादा जीतने वाले, VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
         statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ', pronto: 'बहुत जल्द',
+        pJugadores: 'खिलाड़ी', victorias: 'जीत: %s', partidas: 'खेल: %s', nuevo: 'नया',
         actualizar: 'ताज़ा करें', compartir: 'इस तालिका का लिंक कॉपी करें', copiado: 'लिंक कॉपी हो गया। अपने दोस्तों को चुनौती दें!',
         buscar: 'कोई नाम खोजें…', sinNadie: 'इस तालिका में इस नाम का कोई नहीं है।',
         paisesTitulo: 'इस तालिका के देश', paisesAyuda: 'सिर्फ़ उसी देश के खिलाड़ी देखने के लिए किसी देश पर टैप करें।',
@@ -267,8 +272,9 @@ const T2 = {
     },
     ar: {
         web: 'الألعاب', enDirecto: 'مباشر',
-        sub: 'الأفضل في العالم في Modo Avión y Viajes: VECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
+        sub: 'الأفضل في العالم في Modo Avión y Viajes: الأكثر فوزًا بالمباريات وVECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
         statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم', pronto: 'قريبًا جدًا',
+        pJugadores: 'اللاعبون', victorias: 'الانتصارات: %s', partidas: 'المباريات: %s', nuevo: 'جديد',
         actualizar: 'تحديث', compartir: 'انسخ رابط هذا الجدول', copiado: 'تم نسخ الرابط. تحدَّ أصدقاءك!',
         buscar: 'ابحث عن اسم…', sinNadie: 'لا أحد بهذا الاسم في هذا الجدول.',
         paisesTitulo: 'البلدان في هذا الجدول', paisesAyuda: 'اضغط على بلد لترى لاعبيه فقط.',
@@ -281,8 +287,9 @@ const T2 = {
     },
     fr: {
         web: 'Les jeux', enDirecto: 'En direct',
-        sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
+        sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: qui gagne le plus de parties, VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
         statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour', pronto: 'Très bientôt',
+        pJugadores: 'Joueurs', victorias: 'Victoires\u00a0: %s', partidas: 'Parties\u00a0: %s', nuevo: 'Nouveau',
         actualizar: 'Actualiser', compartir: 'Copier le lien de ce classement', copiado: 'Lien copié. Défiez vos amis\u00a0!',
         buscar: 'Chercher un nom…', sinNadie: 'Personne ne s’appelle ainsi dans ce classement.',
         paisesTitulo: 'Pays de ce classement', paisesAyuda: 'Touchez un pays pour ne voir que ses joueurs.',
@@ -295,8 +302,9 @@ const T2 = {
     },
     bn: {
         web: 'গেমগুলো', enDirecto: 'লাইভ',
-        sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
+        sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: কে সবচেয়ে বেশি জেতে, VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
         statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ', pronto: 'খুব শিগগিরই',
+        pJugadores: 'খেলোয়াড়', victorias: 'জয়: %s', partidas: 'খেলা: %s', nuevo: 'নতুন',
         actualizar: 'রিফ্রেশ করুন', compartir: 'এই তালিকার লিংক কপি করুন', copiado: 'লিংক কপি হয়েছে। বন্ধুদের চ্যালেঞ্জ করুন!',
         buscar: 'একটি নাম খুঁজুন…', sinNadie: 'এই তালিকায় এই নামে কেউ নেই।',
         paisesTitulo: 'এই তালিকার দেশগুলো', paisesAyuda: 'শুধু সেই দেশের খেলোয়াড় দেখতে একটি দেশে চাপ দিন।',
@@ -309,8 +317,9 @@ const T2 = {
     },
     pt: {
         web: 'Os jogos', enDirecto: 'Ao vivo',
-        sub: 'Os melhores do mundo em Modo Avión y Viajes: VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
+        sub: 'Os melhores do mundo em Modo Avión y Viajes: quem ganha mais partidas, VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
         statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje', pronto: 'Em breve',
+        pJugadores: 'Jogadores', victorias: 'Vitórias: %s', partidas: 'Partidas: %s', nuevo: 'Novo',
         actualizar: 'Atualizar', compartir: 'Copiar o link desta tabela', copiado: 'Link copiado. Desafie seus amigos!',
         buscar: 'Procure um nome…', sinNadie: 'Ninguém com esse nome nesta tabela.',
         paisesTitulo: 'Países nesta tabela', paisesAyuda: 'Toque num país para ver só os jogadores dele.',
@@ -323,8 +332,9 @@ const T2 = {
     },
     ru: {
         web: 'Игры', enDirecto: 'Онлайн',
-        sub: 'Лучшие игроки мира в Modo Avión y Viajes: VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
+        sub: 'Лучшие игроки мира в Modo Avión y Viajes: кто выигрывает больше всех партий, VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
         statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня', pronto: 'Совсем скоро',
+        pJugadores: 'Игроки', victorias: 'Побед: %s', partidas: 'Партий: %s', nuevo: 'Новый',
         actualizar: 'Обновить', compartir: 'Скопировать ссылку на эту таблицу', copiado: 'Ссылка скопирована. Бросьте вызов друзьям!',
         buscar: 'Найти имя…', sinNadie: 'В этой таблице нет никого с таким именем.',
         paisesTitulo: 'Страны в этой таблице', paisesAyuda: 'Нажмите на страну, чтобы видеть только её игроков.',
@@ -337,8 +347,9 @@ const T2 = {
     },
     id: {
         web: 'Game', enDirecto: 'Langsung',
-        sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
+        sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: siapa yang paling banyak menang, VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
         statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini', pronto: 'Segera hadir',
+        pJugadores: 'Pemain', victorias: 'Menang: %s', partidas: 'Permainan: %s', nuevo: 'Baru',
         actualizar: 'Muat ulang', compartir: 'Salin tautan papan ini', copiado: 'Tautan disalin. Tantang teman-temanmu!',
         buscar: 'Cari nama…', sinNadie: 'Tidak ada yang bernama itu di papan ini.',
         paisesTitulo: 'Negara di papan ini', paisesAyuda: 'Ketuk negara untuk melihat pemainnya saja.',
@@ -355,11 +366,12 @@ for (const l of IDIOMAS) Object.assign(T[l], T2[l]);
 // ---------------------------------------------------------------------------
 const $ = id => document.getElementById(id);
 const estado = {
-    idioma: 'es', vista: 'ma', pestana: 'vr', pais: '', periodo: 'todo',
+    idioma: 'es', vista: 'ma', pestana: 'jugadores', pais: '', periodo: 'todo',
     dia: '', reto: '', juego: '', variante: 0,
 };
 let DATOS = null;           // datos.json
 let TABLAS = [];            // [{ tabla, jugadores }] de /v1/tablas
+let JUGADORES = 0;          // Cuántos dados de alta (también de /v1/tablas)
 let HOY = '';               // 'AAAA-MM-DD' (el día del servidor)
 let pidiendo = 0;           // Para no pintar una respuesta vieja
 let ultimaTabla = '';       // Para el confeti: solo al llegar a otra tabla
@@ -493,6 +505,7 @@ function recreativos() {
 
 // La tabla que toca según lo elegido ('' si no hay ninguna).
 function tablaElegida() {
+    if (estado.pestana === 'jugadores') return 'jugadores';
     if (estado.pestana === 'vr') return 'vectorrunner';
     if (estado.pestana === 'retos') return estado.reto;
     return estado.juego ? `${estado.juego}-${estado.variante}` : '';
@@ -503,9 +516,10 @@ function pintarCifras(animar) {
     const hoy = HOY ? HOY.replace(/-/g, '') : diaLocal(0);
     const records = TABLAS.reduce((a, x) => a + x.jugadores, 0);
     const retosHoy = TABLAS.filter(x => x.tabla.startsWith(`reto-${hoy}-`)).length;
-    contar($('c-records'), numero, records, 200, animar);
-    contar($('c-tablas'), numero, TABLAS.length, 350, animar);
-    contar($('c-retos'), numero, retosHoy, 500, animar);
+    contar($('c-jugadores'), numero, JUGADORES, 150, animar);
+    contar($('c-records'), numero, records, 300, animar);
+    contar($('c-tablas'), numero, TABLAS.length, 450, animar);
+    contar($('c-retos'), numero, retosHoy, 600, animar);
 }
 
 // --- Pintar --------------------------------------------------------------------
@@ -580,6 +594,7 @@ function pintarPodio(r, animar) {
             avatar.style.setProperty('--h', tono(f.ref || f.nick));
             avatar.append(bandera(f.pais));
             const valor = crear('span', 'valor');
+            if (r.unidad === 'g') valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
             contar(valor, v => marca(r.unidad, v), f.valor, [900, 750, 600][i], animar);
             quien.append(valor, crear('span', 'pais-nombre', DATOS.paises[f.pais] ? nombrePais(f.pais) : ''));
         }
@@ -618,9 +633,13 @@ function pintarLista(r, animar) {
         const quien = crear('div', 'jugador');
         const linea = crear('span', 'nick-linea');
         linea.append(crear('span', 'nick', f.nick));
-        if (HOY && f.fecha === HOY) linea.append(crear('span', 'nuevo', t('hoy')));
+        // (En «Jugadores», la fecha es la del alta: «Nuevo»; y abajo, sus partidas.)
+        const deJugadores = r.unidad === 'g';
+        if (HOY && f.fecha === HOY) linea.append(crear('span', 'nuevo', t(deJugadores ? 'nuevo' : 'hoy')));
         const meta = crear('div', 'meta');
-        meta.append(bandera(f.pais), crear('span', '', (DATOS.paises[f.pais] ? nombrePais(f.pais) + ' · ' : '') + fecha(f.fecha, true)));
+        // (En «Jugadores» no cabe el país entero: lo dice la bandera, también en voz alta.)
+        meta.append(bandera(f.pais), crear('span', '', deJugadores ? t('partidas', numero(f.jugadas || 0)) :
+            (DATOS.paises[f.pais] ? nombrePais(f.pais) + ' · ' : '') + fecha(f.fecha, true)));
         quien.append(linea, meta);
 
         // La barra: lo cerca que está del primero (al revés si gana el menor, como el tiempo).
@@ -630,7 +649,9 @@ function pintarLista(r, animar) {
         const relleno = crear('i');
         relleno.style.setProperty('--p', String(Math.max(0, Math.min(1, k))));
         barra.append(relleno);
-        m.append(crear('b', '', marca(r.unidad, f.valor)), barra);
+        const valor = crear('b', '', marca(r.unidad, f.valor));
+        if (deJugadores) valor.setAttribute('aria-label', t('victorias', numero(f.valor)));
+        m.append(valor, barra);
 
         const botones = crear('div', 'botones-fila');
         const yo = crear('button', 'icono-boton estrella');
@@ -871,11 +892,12 @@ async function pintarTabla(silencioso) {
     const yo = ++pidiendo;
     document.body.classList.add('cargando');
     if (!silencioso) $('resumen').textContent = t('cargando');
-    const q = new URLSearchParams({ t: tabla, n: '100' });
+    const jugadores = tabla === 'jugadores';
+    const q = new URLSearchParams(jugadores ? { n: '100' } : { t: tabla, n: '100' });
     if (estado.pais) q.set('pais', estado.pais);
     if (estado.pestana !== 'retos' && estado.periodo !== 'todo') q.set('periodo', estado.periodo);
     try {
-        const res = await fetch(`${servidor()}/v1/tabla?${q}`);
+        const res = await fetch(`${servidor()}/v1/${jugadores ? 'jugadores' : 'tabla'}?${q}`);
         if (!res.ok) throw new Error(String(res.status));
         const r = await res.json();
         if (yo !== pidiendo) return;
@@ -995,7 +1017,7 @@ function leerDireccion() {
     const q = new URLSearchParams(location.hash.slice(1));
     if (IDIOMAS.includes(q.get('l'))) estado.idioma = q.get('l');
     estado.vista = q.get('j') === 'eb' ? 'eb' : 'ma';
-    if (['vr', 'retos', 'recreativos'].includes(q.get('v'))) estado.pestana = q.get('v');
+    if (['jugadores', 'vr', 'retos', 'recreativos'].includes(q.get('v'))) estado.pestana = q.get('v');
     const tabla = q.get('t') || '';
     let m = /^reto-(\d{8})-[a-z0-9]+-\d+$/.exec(tabla);
     if (m) { estado.reto = tabla; estado.dia = m[1]; }
@@ -1007,6 +1029,7 @@ function leerDireccion() {
 
 function cambiar(silencioso, sinEleccion) {
     document.body.classList.toggle('en-retos', estado.pestana === 'retos');
+    document.body.classList.toggle('en-jugadores', estado.pestana === 'jugadores');
     pintarControles();
     if (!sinEleccion) pintarEleccion();
     guardarEnDireccion();
@@ -1016,12 +1039,13 @@ function cambiar(silencioso, sinEleccion) {
 // Pide las tablas que hay y pinta la elegida. ('silencioso': el refresco solo,
 // cada minuto: sin animaciones y sin avisos si falla.)
 async function empezar(silencioso) {
-    const antes = JSON.stringify(TABLAS);
+    const antes = JSON.stringify(TABLAS) + JUGADORES;
     try {
         const r = await fetch(`${servidor()}/v1/tablas`);
         if (!r.ok) throw new Error(String(r.status));
         const j = await r.json();
         TABLAS = j.tablas || [];
+        JUGADORES = Number.isSafeInteger(j.jugadores) ? j.jugadores : 0;
         HOY = typeof j.hoy === 'string' ? j.hoy : '';
     } catch {
         if (silencioso) return;
@@ -1034,7 +1058,7 @@ async function empezar(silencioso) {
     }
     pintarCifras(!silencioso);
     // (Al refrescar solo, los botones de arriba se rehacen únicamente si ha cambiado algo.)
-    cambiar(silencioso, silencioso && antes === JSON.stringify(TABLAS));
+    cambiar(silencioso, silencioso && antes === JSON.stringify(TABLAS) + JUGADORES);
 }
 
 async function iniciar() {

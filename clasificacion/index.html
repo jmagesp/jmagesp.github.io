@@ -55,6 +55,7 @@
     </h1>
     <p class="sub" data-t="sub"></p>
     <ul class="cifras" aria-live="polite">
+      <li><b id="c-jugadores">–</b><span data-t="pJugadores">Jugadores</span></li>
       <li><b id="c-records">–</b><span data-t="statRecords">Récords</span></li>
       <li><b id="c-tablas">–</b><span data-t="statTablas">Tablas</span></li>
       <li><b id="c-retos">–</b><span data-t="statRetos">Retos hoy</span></li>
@@ -82,6 +83,10 @@
   <!-- ===================== MODO AVIÓN Y VIAJES ===================== -->
   <div class="vista contenedor" id="vista-ma">
     <nav class="pestanas" role="tablist" id="pestanas">
+      <button role="tab" data-pestana="jugadores" id="p-jugadores">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 14.2c2.9-.4 5 1.6 5.5 4.8"/></svg>
+        <span data-t="pJugadores">Jugadores</span>
+      </button>
       <button role="tab" data-pestana="vr" id="p-vr">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
         <span>VECTOR RUNNER</span>
@@ -96,7 +101,7 @@
       </button>
     </nav>
 
-    <section class="panel" role="tabpanel" id="panel" aria-labelledby="p-vr">
+    <section class="panel" role="tabpanel" id="panel" aria-labelledby="p-jugadores">
       <div class="eleccion" id="eleccion"></div>
 
       <div class="filtros">
