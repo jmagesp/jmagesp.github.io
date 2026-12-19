@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eaglebolt y Modo Avión y Viajes · Juegos de jmagesp</title>
-  <meta name="description" content="Dos juegos, un mismo cielo: Eaglebolt, combate aéreo arcade en 3D con 15 mundos y 15 jefes, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios. Pruébalo aquí mismo.">
+  <meta name="description" content="Dos juegos, un mismo cielo: Eaglebolt, combate aéreo arcade en 3D con 15 mundos y 15 jefes, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios. Y su clasificación mundial, en directo.">
   <meta name="theme-color" content="#070a1f">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,7 +50,6 @@
   </a>
   <nav class="menu" aria-label="Secciones">
     <a href="#eaglebolt">Eaglebolt</a>
-    <a href="#juega">¡Juega ya!</a>
     <a href="#modo-avion">Modo Avión</a>
     <a href="#clasificacion">Clasificación</a>
     <a href="#ayuda">Manuales</a>
@@ -84,7 +83,7 @@
       <h1 class="revelar">Dos juegos.<br>Un mismo <em class="brillo">cielo</em>.</h1>
       <p class="entradilla revelar">Combate aéreo en 3D con quince jefes que se enfurecen, y 134 juegos para jugar sin conexión, solo o juntos por la wifi. En el móvil, la tablet y el ordenador.</p>
       <div class="botones revelar">
-        <a class="boton boton-oro" href="#juega">Juega aquí mismo <span aria-hidden="true">→</span></a>
+        <a class="boton boton-oro" href="#eaglebolt">Descubre los juegos <span aria-hidden="true">→</span></a>
         <a class="boton boton-cristal" href="#ayuda">Descargar gratis</a>
       </div>
       <ul class="hero-datos revelar" aria-label="En pocas palabras">
@@ -153,7 +152,7 @@
       <div class="atajos revelar">
         <a class="atajo" href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Manual del jugador</a>
         <a class="atajo" href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Privacidad</a>
-        <a class="atajo" href="clasificacion/#l=es&amp;j=eb"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación <span class="pill clasif-pronto">Muy pronto</span></a>
+        <a class="atajo" href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación mundial</a>
       </div>
       <p class="nota revelar">Gratis y sin anuncios. Se juega entero sin pagar: todo se gana jugando.</p>
     </div>
@@ -213,59 +212,17 @@
         <h3 class="revelar">El volcán y su nave nodriza.</h3>
         <p class="revelar">Un ovni gigante con un láser que barre la pantalla de lado a lado. Esquiva, aguanta y derríbalo antes de que se enfurezca. Y es solo uno de los quince jefes.</p>
         <ul class="lista-check revelar">
-          <li>Campaña de 15 misiones con tres medallas cada una</li>
+          <li>Campaña de 15 misiones con dos medallas cada una</li>
           <li>Tras cada jefe eliges una mejora entre tres cartas</li>
           <li>Una IA que aprende cómo juegas, y lluvia, niebla y tormentas</li>
           <li>Dos jugadores en el mismo aparato o por la wifi, sin internet</li>
         </ul>
         <div class="botones revelar">
-          <a class="boton boton-oro" href="#juega">Pruébalo en la web <span aria-hidden="true">→</span></a>
+          <a class="boton boton-oro" href="eaglebolt/clasificacion/#l=es">Ver la clasificación mundial <span aria-hidden="true">→</span></a>
           <a class="boton boton-cristal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Descargar gratis</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===================== ¡JUEGA YA! ===================== -->
-<section class="juega" id="juega">
-  <div class="contenedor">
-    <div class="juega-cabeza">
-      <div>
-        <p class="sobretitulo revelar">Pruébalo aquí mismo</p>
-        <h2 class="revelar">Ronda <em class="brillo">relámpago</em>.</h2>
-        <p class="revelar">45 segundos de oleadas y un zepelín de guerra al final. Encadena derribos para multiplicar los puntos, recoge las monedas y bate tu récord. ¿Una más?</p>
-      </div>
-      <p class="juega-record revelar"><small>Tu récord</small><b data-arcade-record>0</b></p>
-    </div>
-
-    <div class="arcade-marco revelar">
-      <canvas id="arcade" role="img" aria-label="Minijuego de aviones: mueve el avión para esquivar las balas; dispara solo"></canvas>
-      <div class="arcade-capa" id="arcade-inicio">
-        <h3>¿Listo, piloto?</h3>
-        <p>Tu avión dispara solo: tú esquiva las balas, derriba todo lo que puedas y aguanta hasta el jefe.</p>
-        <div class="arcade-ayuda">
-          <span><i>🖱</i> Mueve el ratón</span>
-          <span><i>☝</i> Arrastra el dedo</span>
-          <span><i>W</i><i>A</i><i>S</i><i>D</i> o flechas</span>
-        </div>
-        <div class="medallas"><span style="--m:#e0915a">Bronce 8.000</span><span style="--m:#dfe6f5">Plata 18.000</span><span style="--m:#ffd56b">Oro 28.000</span></div>
-        <button class="boton boton-oro" type="button" data-arcade-empezar>¡Despegar!</button>
-      </div>
-      <div class="arcade-capa" id="arcade-fin" hidden aria-live="polite">
-        <p data-titulo>¡Se acabó el tiempo!</p>
-        <b class="arcade-puntos" data-puntos>0</b>
-        <span class="arcade-nuevo" data-nuevo hidden>¡Nuevo récord!</span>
-        <p class="arcade-medalla" data-medalla data-tipo=""></p>
-        <p class="arcade-pequeno" data-detalle></p>
-        <p class="arcade-pequeno" data-siguiente></p>
-        <div class="botones">
-          <button class="boton boton-oro" type="button" data-arcade-empezar data-otra>Otra ronda</button>
-          <a class="boton boton-cristal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">El juego completo, gratis</a>
-        </div>
-      </div>
-    </div>
-    <p class="juega-nota revelar">Es un aperitivo hecho para la web. En Eaglebolt hay 15 mundos en 3D, 16 aviones, cartas de mejora y jefes que se enfurecen.</p>
   </div>
 </section>
 
@@ -491,11 +448,11 @@
     <div class="clasif-texto">
       <p class="etiqueta etiqueta-oscura revelar"><span class="punto punto-rosa"></span> En directo · Clasificación mundial</p>
       <h2 class="revelar">¿Quién es el mejor <em class="brillo">del mundo</em>?</h2>
-      <p class="clasif-desc revelar">Los récords de Modo Avión y Viajes de jugadores de todo el mundo, cada uno con su bandera: VECTOR RUNNER, el reto del día y los recreativos. Ponte un nombre en el juego y sal tú también.</p>
-      <a class="clasif-eb revelar" href="clasificacion/#l=es&amp;j=eb">
+      <p class="clasif-desc revelar">Jugadores de todo el mundo, cada uno con su bandera: los récords de Modo Avión y Viajes (VECTOR RUNNER, el reto del día y los recreativos) y los mejores pilotos de Eaglebolt en Fácil, Normal y Difícil. Ponte un nombre en el juego y sal tú también.</p>
+      <a class="clasif-eb revelar" href="eaglebolt/clasificacion/#l=es">
         <img src="img/eb-icon.png" alt="" width="44" height="44" loading="lazy">
-        <span class="clasif-eb-texto"><b>Eaglebolt</b> llega a la clasificación en unos días.</span>
-        <span class="pill clasif-pronto">Muy pronto</span>
+        <span class="clasif-eb-texto"><b>Eaglebolt</b>: los mejores pilotos del mundo, con su fase y su avión.</span>
+        <span class="pill pill-verde">En directo</span>
       </a>
       <div class="botones revelar">
         <a class="boton boton-oro" href="clasificacion/#l=es">Ver la clasificación <span aria-hidden="true">→</span></a>
@@ -529,8 +486,8 @@
           <a class="ayuda-boton principal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Google Play</b><small>Para Android, gratis</small></span></a>
           <a class="ayuda-boton" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>Para Windows, gratis</small></span></a>
           <a class="ayuda-boton" href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>Manual del jugador</b><small>Controles, jefes y aviones</small></span></a>
-          <a class="ayuda-boton" href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>No recoge datos personales</small></span></a>
-          <a class="ayuda-boton" href="clasificacion/#l=es&amp;j=eb"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación</b><small>Muy pronto</small></span></a>
+          <a class="ayuda-boton" href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>Sin cuentas ni datos personales</small></span></a>
+          <a class="ayuda-boton" href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación mundial</b><small>En directo</small></span></a>
         </div>
       </article>
       <article class="ayuda-juego ayuda-ma revelar" data-inclina>
@@ -606,6 +563,7 @@
         <h5>Eaglebolt</h5>
         <a href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Google Play</a>
         <a href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">Microsoft Store</a>
+        <a href="eaglebolt/clasificacion/#l=es">Clasificación mundial</a>
         <a href="eaglebolt/manual/">Manual del jugador</a>
         <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Privacidad</a>
       </div>
@@ -624,7 +582,6 @@
       </div>
       <div>
         <h5>Más</h5>
-        <a href="#juega">Ronda relámpago</a>
         <a href="https://github.com/jmagesp" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -651,7 +608,7 @@
 
 <!-- Los textos de lo que se juega en la página (juegos.js) -->
 <script type="application/json" id="textos-web">
-{"arcade": {"combo": "Combo", "tocado": "¡Tocado!", "arma": "¡Arma mejorada!", "repara": "+1 blindaje", "jefe": "¡JEFE! Zepelín de guerra", "furia": "¡Se enfurece!", "jefeCaido": "¡Jefe derribado!", "nombreJefe": "ZEPELÍN DE GUERRA", "record": "Récord", "ganaste": "¡Zepelín derribado!", "derribado": "¡Te han derribado!", "tiempo": "¡Se acabó el tiempo!", "detalle": "{d} derribos · {m} monedas", "medallas": [{"tipo": "bronce", "nombre": "Medalla de bronce", "desde": 8000}, {"tipo": "plata", "nombre": "Medalla de plata", "desde": 18000}, {"tipo": "oro", "nombre": "Medalla de oro", "desde": 28000}], "sinMedalla": "Sin medalla… ¡todavía!", "siguiente": "Te faltan {n} puntos para la {m}.", "todas": "¡Oro! Eres un as del cielo."}, "ruleta": {"cuenta": "{n} de {t} descubiertos", "otra": "Otra vez", "todos": "¡Los has descubierto todos!", "secciones": [{"n": "Recreativos", "c": "#ec407a", "j": ["Bloques", "Burbujas", "Serpiente", "Ladrillos", "Invasores", "Hockey de mesa", "Saltos", "Carretera", "Topos", "Apila", "Zigzag", "Junta y crecen", "Balanceo con gancho", "Botellas de colores", "Bolos", "Avioneta", "VECTOR RUNNER"]}, {"n": "Deportes", "c": "#43a047", "j": ["Minigolf", "Billar", "Futbolín", "Dardos", "Petanca", "Curling", "Penaltis", "Sumo de juguete"]}, {"n": "Peques", "c": "#8e5bd6", "j": ["Álbum de pegatinas", "Colorear", "Globos", "Encaja formas", "Laberinto", "Une los puntos", "Música", "Pesca", "Clasifica", "Torre de aros", "Rompecabezas", "La granja", "¿Quién hace...?", "Cocinita", "Contar", "Tres en raya", "Tren de colores", "Mis piezas", "¿De qué color?"]}, {"n": "Aprender", "c": "#f39c12", "j": ["Tablas de multiplicar", "Aprender la hora", "Banderas", "Preguntas en familia"]}, {"n": "Lápiz y papel", "c": "#2f7fd1", "j": ["Sudoku", "Nonogramas", "Sopa de letras", "Kakuro", "Takuzu", "Hitori", "Apaga las luces", "Tuberías", "Une los colores", "Puentes", "Empuja cajas", "Atasco", "Ahorcado", "Seis intentos", "Anagramas", "Crucigrama", "Cifras", "Letras"]}, {"n": "Tablero", "c": "#e2533d", "j": ["Parchís", "Ajedrez", "Damas", "La oca", "Reversi", "Backgammon", "Cuatro en raya", "Molino", "Mancala", "Hundir la flota", "Damas chinas", "Tres en raya", "Dominó"]}, {"n": "Asiáticos", "c": "#b8323a", "j": ["Mahjong", "Enlaza", "Gomoku", "Go", "Xiangqi", "Ajedrez japonés", "Cartas de flores", "Selva", "Serpientes y escaleras", "Tangram", "Yut Nori"]}, {"n": "Solitarios", "c": "#1e8f5a", "j": ["Klondike", "Carta Blanca", "Spider", "Pirámide", "Golf", "Tres picos"]}, {"n": "Cartas", "c": "#c08a00", "j": ["Brisca", "Chinchón", "Tute", "Escoba", "Cinquillo", "Mus", "Texas Hold'em", "Short Deck", "Crazy Pineapple", "Omaha", "Omaha de 5 cartas", "Póker de 5 cartas", "Stud de 7 cartas", "Stud de 5 cartas", "Razz", "Póker solitario"]}, {"n": "Dados", "c": "#e67e22", "j": ["Generala", "Póker de dados", "Diez mil", "Mentiroso", "Cierra la caja", "Cerdo"]}, {"n": "Clásicos", "c": "#5468e0", "j": ["Buscaminas", "2048", "Bingo", "Puzle deslizante", "Parejas", "Descifra el código"]}, {"n": "Mente", "c": "#119c9c", "j": ["Flechas", "Bloques en rejilla", "Ordena estantes", "Tornillos de colores", "Construye", "Memoria de casillas", "¿Cuál es distinto?", "Busca las diferencias", "Test psicotécnico", "N atrás"]}]}}
+{"ruleta": {"cuenta": "{n} de {t} descubiertos", "otra": "Otra vez", "todos": "¡Los has descubierto todos!", "secciones": [{"n": "Recreativos", "c": "#ec407a", "j": ["Bloques", "Burbujas", "Serpiente", "Ladrillos", "Invasores", "Hockey de mesa", "Saltos", "Carretera", "Topos", "Apila", "Zigzag", "Junta y crecen", "Balanceo con gancho", "Botellas de colores", "Bolos", "Avioneta", "VECTOR RUNNER"]}, {"n": "Deportes", "c": "#43a047", "j": ["Minigolf", "Billar", "Futbolín", "Dardos", "Petanca", "Curling", "Penaltis", "Sumo de juguete"]}, {"n": "Peques", "c": "#8e5bd6", "j": ["Álbum de pegatinas", "Colorear", "Globos", "Encaja formas", "Laberinto", "Une los puntos", "Música", "Pesca", "Clasifica", "Torre de aros", "Rompecabezas", "La granja", "¿Quién hace...?", "Cocinita", "Contar", "Tres en raya", "Tren de colores", "Mis piezas", "¿De qué color?"]}, {"n": "Aprender", "c": "#f39c12", "j": ["Tablas de multiplicar", "Aprender la hora", "Banderas", "Preguntas en familia"]}, {"n": "Lápiz y papel", "c": "#2f7fd1", "j": ["Sudoku", "Nonogramas", "Sopa de letras", "Kakuro", "Takuzu", "Hitori", "Apaga las luces", "Tuberías", "Une los colores", "Puentes", "Empuja cajas", "Atasco", "Ahorcado", "Seis intentos", "Anagramas", "Crucigrama", "Cifras", "Letras"]}, {"n": "Tablero", "c": "#e2533d", "j": ["Parchís", "Ajedrez", "Damas", "La oca", "Reversi", "Backgammon", "Cuatro en raya", "Molino", "Mancala", "Hundir la flota", "Damas chinas", "Tres en raya", "Dominó"]}, {"n": "Asiáticos", "c": "#b8323a", "j": ["Mahjong", "Enlaza", "Gomoku", "Go", "Xiangqi", "Ajedrez japonés", "Cartas de flores", "Selva", "Serpientes y escaleras", "Tangram", "Yut Nori"]}, {"n": "Solitarios", "c": "#1e8f5a", "j": ["Klondike", "Carta Blanca", "Spider", "Pirámide", "Golf", "Tres picos"]}, {"n": "Cartas", "c": "#c08a00", "j": ["Brisca", "Chinchón", "Tute", "Escoba", "Cinquillo", "Mus", "Texas Hold'em", "Short Deck", "Crazy Pineapple", "Omaha", "Omaha de 5 cartas", "Póker de 5 cartas", "Stud de 7 cartas", "Stud de 5 cartas", "Razz", "Póker solitario"]}, {"n": "Dados", "c": "#e67e22", "j": ["Generala", "Póker de dados", "Diez mil", "Mentiroso", "Cierra la caja", "Cerdo"]}, {"n": "Clásicos", "c": "#5468e0", "j": ["Buscaminas", "2048", "Bingo", "Puzle deslizante", "Parejas", "Descifra el código"]}, {"n": "Mente", "c": "#119c9c", "j": ["Flechas", "Bloques en rejilla", "Ordena estantes", "Tornillos de colores", "Construye", "Memoria de casillas", "¿Cuál es distinto?", "Busca las diferencias", "Test psicotécnico", "N atrás"]}]}}
 </script>
 
 <script src="script.js" defer></script>
