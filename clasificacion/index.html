@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clasificación mundial · Juegos de jmagesp</title>
-  <meta name="description" content="Los mejores del mundo en Modo Avión y Viajes (VECTOR RUNNER, el reto del día y los recreativos) y, muy pronto, en Eaglebolt.">
+  <title>Clasificación mundial · Modo Avión y Viajes</title>
+  <meta name="description" content="Los mejores del mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos. En directo.">
   <meta name="theme-color" content="#070a1f">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/ma-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Clasificación mundial · Juegos de jmagesp">
-  <meta property="og:description" content="VECTOR RUNNER, el reto del día y los recreativos: los mejores de todo el mundo. Y muy pronto, Eaglebolt.">
+  <meta property="og:title" content="Clasificación mundial · Modo Avión y Viajes">
+  <meta property="og:description" content="VECTOR RUNNER, el reto del día y los recreativos: los mejores de todo el mundo, en directo.">
   <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
   <meta property="og:url" content="https://jmagesp.github.io/clasificacion/">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
   <!-- (?v=: al cambiar la página, el navegador pide los archivos nuevos y no mezcla los de antes) -->
-  <link rel="stylesheet" href="clasificacion.css?v=20261219d">
-  <script src="clasificacion.js?v=20261219d" defer></script>
+  <link rel="stylesheet" href="clasificacion.css?v=20261219e">
+  <script src="clasificacion.js?v=20261219e" defer></script>
 </head>
 <body>
 
@@ -64,21 +64,24 @@
   </section>
 
   <!-- ===================== LOS DOS JUEGOS ===================== -->
+  <!-- (Esta página es la de Modo Avión y Viajes; la de Eaglebolt, en su propia
+       página: /eaglebolt/clasificacion/. El enlace lleva el idioma: clasificacion.js.) -->
   <nav class="juegos contenedor" id="juegos">
-    <button type="button" class="juego-carta" data-juego="ma" aria-pressed="true">
+    <div class="juego-carta" aria-current="page">
       <img class="juego-fondo" src="../img/ma-key-960.webp" alt="" width="960" height="540">
       <span class="juego-pie">
         <img class="juego-icono" src="../img/ma-icon.png" alt="" width="56" height="56">
         <span class="juego-nombre"><strong>Modo Avión y Viajes</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
       </span>
-    </button>
-    <button type="button" class="juego-carta" data-juego="eb" aria-pressed="false">
+    </div>
+    <a class="juego-carta" id="ir-eb" href="../eaglebolt/clasificacion/#l=es">
       <img class="juego-fondo" src="../img/eb-key-960.webp" alt="" width="960" height="365">
       <span class="juego-pie">
         <img class="juego-icono" src="../img/eb-icon.png" alt="" width="56" height="56">
-        <span class="juego-nombre"><strong>Eaglebolt</strong><small class="estado pronto" data-t="pronto">Muy pronto</small></span>
+        <span class="juego-nombre"><strong>Eaglebolt</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
+        <span class="juego-ir" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
-    </button>
+    </a>
   </nav>
 
   <!-- ===================== MODO AVIÓN Y VIAJES ===================== -->
@@ -168,48 +171,12 @@
       </div>
     </section>
   </div>
-
-  <!-- ===================== EAGLEBOLT (muy pronto) ===================== -->
-  <div class="vista contenedor" id="vista-eb" hidden>
-    <section class="eb-pronto">
-      <picture class="eb-arte">
-        <source media="(max-width: 700px)" srcset="../img/eb-key-960.webp">
-        <img src="../img/eb-key.webp" alt="" width="1920" height="730">
-      </picture>
-      <div class="eb-avion" aria-hidden="true">
-        <span class="eb-estela"></span>
-        <svg viewBox="0 0 120 40"><path d="M118 20 96 14.5 72 13.5 53 1h-8l8 12.5H25L15 5H9l3.5 11.5L2 18.3v3.4l10.5 1.8L9 35h6l10-8.5h28L45 39h8l19-12.5 24-1Z"/></svg>
-      </div>
-      <div class="eb-dentro">
-        <img class="eb-icono" src="../img/eb-icon.png" alt="" width="84" height="84">
-        <p class="estado pronto grande" data-t="pronto">Muy pronto</p>
-        <h2 data-t="ebTitulo"></h2>
-        <p class="eb-texto" data-t="ebTexto"></p>
-        <div class="podio fantasma" aria-hidden="true">
-          <div class="escalon e2"><span class="avatar">?</span><span class="bloque"><b>2</b></span></div>
-          <div class="escalon e1"><span class="corona"></span><span class="avatar">?</span><span class="bloque"><b>1</b></span></div>
-          <div class="escalon e3"><span class="avatar">?</span><span class="bloque"><b>3</b></span></div>
-        </div>
-        <p class="eb-mientras" data-t="ebMientras"></p>
-        <div class="tiendas">
-          <a class="tienda" id="eb-play" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.6-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z"/></svg>
-            Google Play
-          </a>
-          <a class="tienda" id="eb-ms" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-            Microsoft Store
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
 </main>
 
 <footer class="pie">
   <div class="contenedor pie-dentro">
     <a class="boton" id="descubre-ma" href="../#modo-avion" data-t="descubre">Descubre Modo Avión y Viajes</a>
-    <a class="boton" id="descubre-eb" href="../#eaglebolt" data-t="descubreEb">Descubre Eaglebolt</a>
+    <a class="boton" id="clasif-eb" href="../eaglebolt/clasificacion/#l=es">Clasificación mundial · Eaglebolt</a>
   </div>
 </footer>
 

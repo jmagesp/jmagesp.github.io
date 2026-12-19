@@ -6,7 +6,8 @@
 //  el servidor no contesta (en España, durante el fútbol), las saca de su copia
 //  en GitHub, de hace unos minutos, y lo avisa.
 //  La primera, «Jugadores»: todos los dados de alta, por partidas ganadas.
-//  Eaglebolt: su clasificación llega en unos días (de momento, «muy pronto»).
+//  Eaglebolt tiene la suya en su propia página (/eaglebolt/clasificacion/):
+//  aquí, su tarjeta y el botón de abajo llevan a ella, en el mismo idioma.
 //  Las banderas (banderas.webp) y los nombres de los países y de los juegos en
 //  los diez idiomas (datos.json) salen del juego.
 //  Todo lo que viene del servidor se pone como texto (nunca como HTML).
@@ -103,7 +104,8 @@ function ponerCopia(si) {
     document.body.classList.toggle('en-copia', si);
     const min = si ? Math.round((Date.now() - Date.parse(COPIA.generado)) / 60000) : 0;
     const hace = numero(Number.isFinite(min) ? Math.max(1, min) : 1);
-    for (const e of document.querySelectorAll('[data-t="enDirecto"]')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
+    // (La tarjeta de Eaglebolt sigue «En directo»: su página tiene su propio servidor.)
+    for (const e of document.querySelectorAll('[data-t="enDirecto"]:not(#ir-eb *)')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
     const p = $('copia');
     p.hidden = !si;
     p.textContent = si ? t('copia', hace) : '';
@@ -299,8 +301,8 @@ const T = {
 const T2 = {
     es: {
         web: 'Los juegos', enDirecto: 'En directo', copia: 'El servidor en directo no responde desde tu conexión: son los datos de hace %s min.', copiaCorta: 'Hace %s min',
-        sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos. Y muy pronto, Eaglebolt.',
-        statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy', pronto: 'Muy pronto',
+        sub: 'Los mejores de todo el mundo en Modo Avión y Viajes: quién gana más partidas, VECTOR RUNNER, el reto del día y los recreativos.',
+        statRecords: 'Récords', statTablas: 'Tablas', statRetos: 'Retos de hoy',
         pJugadores: 'Jugadores', victorias: 'Victorias: %s', partidas: 'Partidas: %s', sinContar: 'Sin contar aún', nuevo: 'Nuevo',
         actualizar: 'Actualizar', compartir: 'Copiar el enlace de esta tabla', copiado: 'Enlace copiado. ¡Reta a tus amigos!',
         buscar: 'Busca un nombre…', sinNadie: 'Nadie con ese nombre en esta tabla.',
@@ -308,14 +310,11 @@ const T2 = {
         tu: '¿Tú?', soyYo: 'Soy yo: resáltame', noSoyYo: 'No soy yo',
         yoMarcado: 'Hecho. Saldrás resaltado en todas las tablas (solo en este aparato).',
         tuPuesto: 'Tu puesto: %d', verme: 'Ver',
-        ebTitulo: 'La clasificación de Eaglebolt despega en unos días',
-        ebTexto: 'Pilotos de todo el mundo, cada uno con su bandera, luchando por el primer puesto. Como en Modo Avión y Viajes: siempre voluntario y solo con el nombre que tú elijas.',
-        ebMientras: 'Mientras tanto, ve calentando motores:', descubreEb: 'Descubre Eaglebolt',
     },
     en: {
         web: 'The games', enDirecto: 'Live', copia: 'The live server isn’t answering from your connection: this is the data from %s min ago.', copiaCorta: '%s min ago',
-        sub: 'The best players in the world at Modo Avión y Viajes: who wins the most games, VECTOR RUNNER, the daily challenge and the arcade games. And very soon, Eaglebolt.',
-        statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges', pronto: 'Coming soon',
+        sub: 'The best players in the world at Modo Avión y Viajes: who wins the most games, VECTOR RUNNER, the daily challenge and the arcade games.',
+        statRecords: 'Records', statTablas: 'Boards', statRetos: 'Today’s challenges',
         pJugadores: 'Players', victorias: 'Wins: %s', partidas: 'Games: %s', sinContar: 'Not counted yet', nuevo: 'New',
         actualizar: 'Refresh', compartir: 'Copy the link to this board', copiado: 'Link copied. Challenge your friends!',
         buscar: 'Search a name…', sinNadie: 'Nobody with that name on this board.',
@@ -323,14 +322,11 @@ const T2 = {
         tu: 'You?', soyYo: 'That’s me: highlight me', noSoyYo: 'That’s not me',
         yoMarcado: 'Done. You’ll be highlighted on every board (on this device only).',
         tuPuesto: 'Your position: %d', verme: 'Show',
-        ebTitulo: 'The Eaglebolt leaderboard takes off in a few days',
-        ebTexto: 'Pilots from all over the world, each with their flag, fighting for first place. Just like in Modo Avión y Viajes: always optional, and only with the name you choose.',
-        ebMientras: 'Meanwhile, start warming up your engines:', descubreEb: 'Discover Eaglebolt',
     },
     zh: {
         web: '游戏', enDirecto: '实时', copia: '实时服务器在你的网络下没有响应：以下是 %s 分钟前的数据。', copiaCorta: '%s 分钟前',
-        sub: 'Modo Avión y Viajes 的全球高手：谁赢得最多、VECTOR RUNNER、每日挑战和街机游戏。Eaglebolt 也即将加入。',
-        statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战', pronto: '即将推出',
+        sub: 'Modo Avión y Viajes 的全球高手：谁赢得最多、VECTOR RUNNER、每日挑战和街机游戏。',
+        statRecords: '纪录', statTablas: '榜单', statRetos: '今日挑战',
         pJugadores: '玩家', victorias: '获胜：%s', partidas: '局数：%s', sinContar: '尚未统计', nuevo: '新',
         actualizar: '刷新', compartir: '复制这个榜单的链接', copiado: '链接已复制。去挑战你的朋友吧！',
         buscar: '搜索名字…', sinNadie: '这个榜单上没有叫这个名字的玩家。',
@@ -338,14 +334,11 @@ const T2 = {
         tu: '你？', soyYo: '这是我：高亮显示', noSoyYo: '这不是我',
         yoMarcado: '好了。你会在所有榜单上高亮显示（仅限本设备）。',
         tuPuesto: '你的名次：%d', verme: '查看',
-        ebTitulo: 'Eaglebolt 排行榜几天后起飞',
-        ebTexto: '来自世界各地的飞行员，各自带着国旗，争夺第一名。和 Modo Avión y Viajes 一样：完全自愿，只使用你自己选的名字。',
-        ebMientras: '在此之前，先热热引擎吧：', descubreEb: '了解 Eaglebolt',
     },
     hi: {
         web: 'खेल', enDirecto: 'लाइव', copia: 'आपके कनेक्शन से लाइव सर्वर जवाब नहीं दे रहा: ये %s मिनट पहले के आँकड़े हैं।', copiaCorta: '%s मिनट पहले',
-        sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: सबसे ज़्यादा जीतने वाले, VECTOR RUNNER, आज की चुनौती और आर्केड खेल। और बहुत जल्द, Eaglebolt भी।',
-        statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ', pronto: 'बहुत जल्द',
+        sub: 'Modo Avión y Viajes में दुनिया के सबसे अच्छे खिलाड़ी: सबसे ज़्यादा जीतने वाले, VECTOR RUNNER, आज की चुनौती और आर्केड खेल।',
+        statRecords: 'रिकॉर्ड', statTablas: 'तालिकाएँ', statRetos: 'आज की चुनौतियाँ',
         pJugadores: 'खिलाड़ी', victorias: 'जीत: %s', partidas: 'खेल: %s', sinContar: 'अभी गिनती नहीं', nuevo: 'नया',
         actualizar: 'ताज़ा करें', compartir: 'इस तालिका का लिंक कॉपी करें', copiado: 'लिंक कॉपी हो गया। अपने दोस्तों को चुनौती दें!',
         buscar: 'कोई नाम खोजें…', sinNadie: 'इस तालिका में इस नाम का कोई नहीं है।',
@@ -353,14 +346,11 @@ const T2 = {
         tu: 'आप?', soyYo: 'यह मैं हूँ: मुझे हाइलाइट करें', noSoyYo: 'यह मैं नहीं हूँ',
         yoMarcado: 'हो गया। आप हर तालिका में हाइलाइट दिखेंगे (सिर्फ़ इस डिवाइस पर)।',
         tuPuesto: 'आपका स्थान: %d', verme: 'देखें',
-        ebTitulo: 'Eaglebolt का लीडरबोर्ड कुछ ही दिनों में उड़ान भरेगा',
-        ebTexto: 'दुनिया भर के पायलट, हर कोई अपने झंडे के साथ, पहले स्थान के लिए मुक़ाबला करते हुए। Modo Avión y Viajes की तरह: हमेशा अपनी मर्ज़ी से, और सिर्फ़ आपके चुने हुए नाम के साथ।',
-        ebMientras: 'तब तक, इंजन गरम कर लीजिए:', descubreEb: 'Eaglebolt देखें',
     },
     ar: {
         web: 'الألعاب', enDirecto: 'مباشر', copia: 'الخادم المباشر لا يستجيب من اتصالك: هذه بيانات قبل %s دقيقة.', copiaCorta: 'قبل %s دقيقة',
-        sub: 'الأفضل في العالم في Modo Avión y Viajes: الأكثر فوزًا بالمباريات وVECTOR RUNNER وتحدي اليوم وألعاب الأركيد. وقريبًا جدًا، Eaglebolt.',
-        statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم', pronto: 'قريبًا جدًا',
+        sub: 'الأفضل في العالم في Modo Avión y Viajes: الأكثر فوزًا بالمباريات وVECTOR RUNNER وتحدي اليوم وألعاب الأركيد.',
+        statRecords: 'الأرقام القياسية', statTablas: 'الجداول', statRetos: 'تحديات اليوم',
         pJugadores: 'اللاعبون', victorias: 'الانتصارات: %s', partidas: 'المباريات: %s', sinContar: 'لم تُحتسب بعد', nuevo: 'جديد',
         actualizar: 'تحديث', compartir: 'انسخ رابط هذا الجدول', copiado: 'تم نسخ الرابط. تحدَّ أصدقاءك!',
         buscar: 'ابحث عن اسم…', sinNadie: 'لا أحد بهذا الاسم في هذا الجدول.',
@@ -368,14 +358,11 @@ const T2 = {
         tu: 'أنت؟', soyYo: 'هذا أنا: ميّزني', noSoyYo: 'هذا ليس أنا',
         yoMarcado: 'تم. ستظهر مميزًا في كل الجداول (على هذا الجهاز فقط).',
         tuPuesto: 'مركزك: %d', verme: 'اعرض',
-        ebTitulo: 'ترتيب Eaglebolt ينطلق خلال أيام',
-        ebTexto: 'طيارون من كل أنحاء العالم، كلٌّ بعلمه، يتنافسون على المركز الأول. كما في Modo Avión y Viajes: المشاركة اختيارية دائمًا، وبالاسم الذي تختاره أنت فقط.',
-        ebMientras: 'وفي الأثناء، ابدأ بتسخين المحركات:', descubreEb: 'اكتشف Eaglebolt',
     },
     fr: {
         web: 'Les jeux', enDirecto: 'En direct', copia: 'Le serveur en direct ne répond pas depuis votre connexion\u00a0: voici les données d’il y a %s\u00a0min.', copiaCorta: 'Il y a %s\u00a0min',
-        sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: qui gagne le plus de parties, VECTOR RUNNER, le défi du jour et les jeux d’arcade. Et très bientôt, Eaglebolt.',
-        statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour', pronto: 'Très bientôt',
+        sub: 'Les meilleurs du monde entier dans Modo Avión y Viajes\u00a0: qui gagne le plus de parties, VECTOR RUNNER, le défi du jour et les jeux d’arcade.',
+        statRecords: 'Records', statTablas: 'Classements', statRetos: 'Défis du jour',
         pJugadores: 'Joueurs', victorias: 'Victoires\u00a0: %s', partidas: 'Parties\u00a0: %s', sinContar: 'Pas encore comptées', nuevo: 'Nouveau',
         actualizar: 'Actualiser', compartir: 'Copier le lien de ce classement', copiado: 'Lien copié. Défiez vos amis\u00a0!',
         buscar: 'Chercher un nom…', sinNadie: 'Personne ne s’appelle ainsi dans ce classement.',
@@ -383,14 +370,11 @@ const T2 = {
         tu: 'Vous\u00a0?', soyYo: 'C’est moi\u00a0: me mettre en valeur', noSoyYo: 'Ce n’est pas moi',
         yoMarcado: 'C’est fait. Vous serez mis en valeur dans tous les classements (sur cet appareil seulement).',
         tuPuesto: 'Votre place\u00a0: %d', verme: 'Voir',
-        ebTitulo: 'Le classement d’Eaglebolt décolle dans quelques jours',
-        ebTexto: 'Des pilotes du monde entier, chacun avec son drapeau, à la conquête de la première place. Comme dans Modo Avión y Viajes\u00a0: toujours facultatif, et seulement avec le nom que vous choisissez.',
-        ebMientras: 'En attendant, faites chauffer les moteurs\u00a0:', descubreEb: 'Découvrir Eaglebolt',
     },
     bn: {
         web: 'গেমগুলো', enDirecto: 'লাইভ', copia: 'আপনার সংযোগ থেকে লাইভ সার্ভার সাড়া দিচ্ছে না: এগুলো %s মিনিট আগের তথ্য।', copiaCorta: '%s মিনিট আগে',
-        sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: কে সবচেয়ে বেশি জেতে, VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম। আর খুব শিগগিরই, Eaglebolt।',
-        statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ', pronto: 'খুব শিগগিরই',
+        sub: 'Modo Avión y Viajes-এ সারা বিশ্বের সেরারা: কে সবচেয়ে বেশি জেতে, VECTOR RUNNER, আজকের চ্যালেঞ্জ আর আর্কেড গেম।',
+        statRecords: 'রেকর্ড', statTablas: 'তালিকা', statRetos: 'আজকের চ্যালেঞ্জ',
         pJugadores: 'খেলোয়াড়', victorias: 'জয়: %s', partidas: 'খেলা: %s', sinContar: 'এখনও গোনা হয়নি', nuevo: 'নতুন',
         actualizar: 'রিফ্রেশ করুন', compartir: 'এই তালিকার লিংক কপি করুন', copiado: 'লিংক কপি হয়েছে। বন্ধুদের চ্যালেঞ্জ করুন!',
         buscar: 'একটি নাম খুঁজুন…', sinNadie: 'এই তালিকায় এই নামে কেউ নেই।',
@@ -398,14 +382,11 @@ const T2 = {
         tu: 'আপনি?', soyYo: 'এটা আমি: আমাকে হাইলাইট করুন', noSoyYo: 'এটা আমি নই',
         yoMarcado: 'হয়ে গেছে। সব তালিকায় আপনাকে হাইলাইট করে দেখানো হবে (শুধু এই ডিভাইসে)।',
         tuPuesto: 'আপনার স্থান: %d', verme: 'দেখুন',
-        ebTitulo: 'Eaglebolt-এর লিডারবোর্ড কয়েক দিনের মধ্যেই উড়বে',
-        ebTexto: 'সারা বিশ্বের পাইলট, প্রত্যেকে নিজের পতাকা নিয়ে, প্রথম স্থানের জন্য লড়ছে। Modo Avión y Viajes-এর মতোই: সব সময় ঐচ্ছিক, আর শুধু আপনার বাছাই করা নামে।',
-        ebMientras: 'ততক্ষণ ইঞ্জিন গরম করে নিন:', descubreEb: 'Eaglebolt দেখুন',
     },
     pt: {
         web: 'Os jogos', enDirecto: 'Ao vivo', copia: 'O servidor ao vivo não está respondendo na sua conexão: estes são os dados de %s min atrás.', copiaCorta: 'Há %s min',
-        sub: 'Os melhores do mundo em Modo Avión y Viajes: quem ganha mais partidas, VECTOR RUNNER, o desafio do dia e os fliperamas. E muito em breve, Eaglebolt.',
-        statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje', pronto: 'Em breve',
+        sub: 'Os melhores do mundo em Modo Avión y Viajes: quem ganha mais partidas, VECTOR RUNNER, o desafio do dia e os fliperamas.',
+        statRecords: 'Recordes', statTablas: 'Tabelas', statRetos: 'Desafios de hoje',
         pJugadores: 'Jogadores', victorias: 'Vitórias: %s', partidas: 'Partidas: %s', sinContar: 'Ainda sem contar', nuevo: 'Novo',
         actualizar: 'Atualizar', compartir: 'Copiar o link desta tabela', copiado: 'Link copiado. Desafie seus amigos!',
         buscar: 'Procure um nome…', sinNadie: 'Ninguém com esse nome nesta tabela.',
@@ -413,14 +394,11 @@ const T2 = {
         tu: 'Você?', soyYo: 'Sou eu: me destaque', noSoyYo: 'Não sou eu',
         yoMarcado: 'Pronto. Você vai aparecer em destaque em todas as tabelas (só neste aparelho).',
         tuPuesto: 'Sua posição: %d', verme: 'Ver',
-        ebTitulo: 'A classificação de Eaglebolt decola em poucos dias',
-        ebTexto: 'Pilotos do mundo todo, cada um com sua bandeira, disputando o primeiro lugar. Como em Modo Avión y Viajes: sempre opcional, e só com o nome que você escolher.',
-        ebMientras: 'Enquanto isso, vá aquecendo os motores:', descubreEb: 'Conheça Eaglebolt',
     },
     ru: {
         web: 'Игры', enDirecto: 'Онлайн', copia: 'Сервер не отвечает с вашего подключения: это данные %s мин назад.', copiaCorta: '%s мин назад',
-        sub: 'Лучшие игроки мира в Modo Avión y Viajes: кто выигрывает больше всех партий, VECTOR RUNNER, задание дня и аркады. А совсем скоро — Eaglebolt.',
-        statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня', pronto: 'Совсем скоро',
+        sub: 'Лучшие игроки мира в Modo Avión y Viajes: кто выигрывает больше всех партий, VECTOR RUNNER, задание дня и аркады.',
+        statRecords: 'Рекорды', statTablas: 'Таблицы', statRetos: 'Заданий сегодня',
         pJugadores: 'Игроки', victorias: 'Побед: %s', partidas: 'Партий: %s', sinContar: 'Ещё не подсчитано', nuevo: 'Новый',
         actualizar: 'Обновить', compartir: 'Скопировать ссылку на эту таблицу', copiado: 'Ссылка скопирована. Бросьте вызов друзьям!',
         buscar: 'Найти имя…', sinNadie: 'В этой таблице нет никого с таким именем.',
@@ -428,14 +406,11 @@ const T2 = {
         tu: 'Вы?', soyYo: 'Это я: выделить меня', noSoyYo: 'Это не я',
         yoMarcado: 'Готово. Вы будете выделены во всех таблицах (только на этом устройстве).',
         tuPuesto: 'Ваше место: %d', verme: 'Показать',
-        ebTitulo: 'Рейтинг Eaglebolt взлетит через несколько дней',
-        ebTexto: 'Пилоты со всего мира, каждый под своим флагом, сражаются за первое место. Как и в Modo Avión y Viajes: всегда по желанию и только под выбранным вами именем.',
-        ebMientras: 'А пока прогревайте двигатели:', descubreEb: 'Узнать об Eaglebolt',
     },
     id: {
         web: 'Game', enDirecto: 'Langsung', copia: 'Server langsung tidak merespons dari koneksimu: ini data %s menit yang lalu.', copiaCorta: '%s menit lalu',
-        sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: siapa yang paling banyak menang, VECTOR RUNNER, tantangan harian, dan game arkade. Dan sebentar lagi, Eaglebolt.',
-        statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini', pronto: 'Segera hadir',
+        sub: 'Yang terbaik di seluruh dunia di Modo Avión y Viajes: siapa yang paling banyak menang, VECTOR RUNNER, tantangan harian, dan game arkade.',
+        statRecords: 'Rekor', statTablas: 'Papan', statRetos: 'Tantangan hari ini',
         pJugadores: 'Pemain', victorias: 'Menang: %s', partidas: 'Permainan: %s', sinContar: 'Belum dihitung', nuevo: 'Baru',
         actualizar: 'Muat ulang', compartir: 'Salin tautan papan ini', copiado: 'Tautan disalin. Tantang teman-temanmu!',
         buscar: 'Cari nama…', sinNadie: 'Tidak ada yang bernama itu di papan ini.',
@@ -443,9 +418,6 @@ const T2 = {
         tu: 'Kamu?', soyYo: 'Ini aku: sorot aku', noSoyYo: 'Ini bukan aku',
         yoMarcado: 'Beres. Kamu akan disorot di semua papan (hanya di perangkat ini).',
         tuPuesto: 'Peringkatmu: %d', verme: 'Lihat',
-        ebTitulo: 'Papan peringkat Eaglebolt lepas landas dalam beberapa hari',
-        ebTexto: 'Pilot dari seluruh dunia, masing-masing dengan benderanya, berebut tempat pertama. Sama seperti di Modo Avión y Viajes: selalu sukarela, dan hanya dengan nama yang kamu pilih.',
-        ebMientras: 'Sementara itu, panaskan mesinmu:', descubreEb: 'Kenali Eaglebolt',
     },
 };
 for (const l of IDIOMAS) Object.assign(T[l], T2[l]);
@@ -453,7 +425,7 @@ for (const l of IDIOMAS) Object.assign(T[l], T2[l]);
 // ---------------------------------------------------------------------------
 const $ = id => document.getElementById(id);
 const estado = {
-    idioma: 'es', vista: 'ma', pestana: 'jugadores', pais: '', periodo: 'todo',
+    idioma: 'es', pestana: 'jugadores', pais: '', periodo: 'todo',
     dia: '', reto: '', juego: '', variante: 0,
 };
 let DATOS = null;           // datos.json
@@ -852,7 +824,7 @@ function filaYo() {
     return YO ? [...$('filas').children].find(li => li.dataset.ref === YO.ref) : null;
 }
 function pintarBarraYo() {
-    const li = estado.vista === 'ma' ? filaYo() : null;
+    const li = filaYo();
     $('yo-barra').hidden = !li;
     if (li) $('yo-texto').textContent = `${li.querySelector('.nick').textContent} · ${t('tuPuesto', numero(+li.dataset.puesto))}`;
 }
@@ -1060,7 +1032,7 @@ function pintarTextos() {
     const l = estado.idioma;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    document.title = `${t('titulo')} · Modo Avión y Viajes · Eaglebolt`;
+    document.title = `${t('titulo')} · Modo Avión y Viajes`;
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
     $('p-retos-texto').textContent = DATOS.textos.reto[iIdioma()];
     $('p-recreativos-texto').textContent = DATOS.textos.recreativos[iIdioma()];
@@ -1071,7 +1043,9 @@ function pintarTextos() {
     document.querySelector('.logo').href = web;
     $('volver').href = web;
     $('descubre-ma').href = web + '#modo-avion';
-    $('descubre-eb').href = web + '#eaglebolt';
+    // La clasificación de Eaglebolt, en su página: en el mismo idioma.
+    $('ir-eb').href = $('clasif-eb').href = aEaglebolt();
+    $('clasif-eb').textContent = `${t('titulo')} · Eaglebolt`;
     // Los países, por su nombre en este idioma.
     const sel = $('pais');
     const col = new Intl.Collator(LOCALE[l]);
@@ -1092,20 +1066,13 @@ function pintarControles() {
     }
 }
 
-function pintarVista() {
-    for (const b of document.querySelectorAll('#juegos .juego-carta')) {
-        b.setAttribute('aria-pressed', b.dataset.juego === estado.vista ? 'true' : 'false');
-    }
-    $('vista-ma').hidden = estado.vista !== 'ma';
-    $('vista-eb').hidden = estado.vista !== 'eb';
-    pintarBarraYo();
-}
+// La clasificación de Eaglebolt: /eaglebolt/clasificacion/, en este idioma.
+const aEaglebolt = () => `../eaglebolt/clasificacion/#l=${estado.idioma}`;
 
 // El estado, en la dirección (#...): se puede compartir el enlace de una tabla.
 function guardarEnDireccion() {
     const q = new URLSearchParams();
     q.set('l', estado.idioma);
-    if (estado.vista === 'eb') q.set('j', 'eb');
     q.set('v', estado.pestana);
     if (estado.pestana === 'retos' && estado.reto) q.set('t', estado.reto);
     if (estado.pestana === 'recreativos' && estado.juego) q.set('t', `${estado.juego}-${estado.variante}`);
@@ -1113,10 +1080,12 @@ function guardarEnDireccion() {
     if (estado.periodo !== 'todo') q.set('periodo', estado.periodo);
     history.replaceState(null, '', '#' + q);
 }
+// (Devuelve false si se va a otra página: los enlaces de antes a Eaglebolt,
+// «#j=eb», llevan ahora a su página.)
 function leerDireccion() {
     const q = new URLSearchParams(location.hash.slice(1));
     if (IDIOMAS.includes(q.get('l'))) estado.idioma = q.get('l');
-    estado.vista = q.get('j') === 'eb' ? 'eb' : 'ma';
+    if (q.get('j') === 'eb') { location.replace(aEaglebolt()); return false; }
     if (['jugadores', 'vr', 'retos', 'recreativos'].includes(q.get('v'))) estado.pestana = q.get('v');
     const tabla = q.get('t') || '';
     let m = /^reto-(\d{8})-[a-z0-9]+-\d+$/.exec(tabla);
@@ -1125,6 +1094,7 @@ function leerDireccion() {
     if (m) { estado.juego = m[1]; estado.variante = +m[2]; }
     estado.pais = /^[A-Z]{2}$/.test(q.get('pais') || '') ? q.get('pais') : '';
     estado.periodo = ['semana', 'mes', 'todo'].includes(q.get('periodo')) ? q.get('periodo') : 'todo';
+    return true;
 }
 
 function cambiar(silencioso, sinEleccion) {
@@ -1163,7 +1133,7 @@ async function iniciar() {
     // El idioma: el de la dirección, o el del navegador (o inglés).
     const delNavegador = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2).toLowerCase());
     estado.idioma = delNavegador.find(x => IDIOMAS.includes(x)) || 'en';
-    leerDireccion();
+    if (!leerDireccion()) return;
     YO = leerYo();
     cielo();
     DATOS = await (await fetch('datos.json', { cache: 'no-cache' })).json();
@@ -1179,14 +1149,6 @@ async function iniciar() {
     for (const b of document.querySelectorAll('#periodo button')) {
         b.addEventListener('click', () => { estado.periodo = b.dataset.periodo; cambiar(); });
     }
-    for (const b of document.querySelectorAll('#juegos .juego-carta')) {
-        b.addEventListener('click', () => {
-            if (estado.vista === b.dataset.juego) return;
-            estado.vista = b.dataset.juego;
-            pintarVista();
-            guardarEnDireccion();
-        });
-    }
     $('buscar').addEventListener('input', filtrarBusqueda);
     $('actualizar').addEventListener('click', () => empezar());
     $('compartir').addEventListener('click', compartir);
@@ -1201,19 +1163,19 @@ async function iniciar() {
     });
     // (Un enlace a otra tabla con la página ya abierta.)
     window.addEventListener('hashchange', () => {
-        leerDireccion();
+        if (!leerDireccion()) return;
         sel.value = estado.idioma;
         pintarTextos();
-        pintarVista();
+        pintarBarraYo();
         cambiar();
     });
     // En directo: cada minuto, si se está mirando, se pide otra vez sin hacer ruido.
     setInterval(() => {
-        if (document.visibilityState === 'visible' && estado.vista === 'ma' && !document.body.classList.contains('cargando')) empezar(true);
+        if (document.visibilityState === 'visible' && !document.body.classList.contains('cargando')) empezar(true);
     }, 60000);
     pintarTextos();
     pintarControles();
-    pintarVista();
+    pintarBarraYo();
     empezar();
 }
 
