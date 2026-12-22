@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="[[lang]]">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>[[titulo]]</title>
+  <meta name="description" content="[[descripcion]]">
+  <meta name="theme-color" content="#0b0620">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("listo"))h.classList.remove("js")},8000)</script>
+  <link rel="canonical" href="[[url]]">
+  <link rel="alternate" hreflang="es" href="https://jmagesp.github.io/">
+  <link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/">
+  <link rel="icon" href="[[r]]favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="[[r]]img/app-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jmagesp">
+  <meta property="og:title" content="[[og_titulo]]">
+  <meta property="og:description" content="[[og_desc]]">
+  <meta property="og:image" content="[[og_img]]">
+  <meta property="og:url" content="[[url]]">
+  <meta property="og:locale" content="[[og_locale]]">
+  <meta property="og:locale:alternate" content="[[og_locale_alt]]">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+  <!-- (?v=: al cambiar la web, el navegador pide los archivos nuevos) -->
+  <link rel="stylesheet" href="[[r]]css/web.css?v=[[v]]">
+  <script type="module" src="[[r]]js/web.js?v=[[v]]"></script>
+  <script type="application/ld+json">[[jsonld]]</script>
+</head>
+<body data-pantalla="inicio">
+
+<!-- Los iconos (se usan con <use href="#...">) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 2 4 14h7l-2 8 11-13h-7l1-7Z"/></symbol>
+  <symbol id="i-avion" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></symbol>
+  <symbol id="i-copa" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="m5.3 5.3 3.9 3.9M14.8 14.8l3.9 3.9M18.7 5.3l-3.9 3.9M9.2 14.8l-3.9 3.9"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a.8.8 0 0 0 1.2.7l12.3-7.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7Zm10.9 8.5 2.9-2.9-11.3-6.5c-.4-.2-.8-.3-1.1-.2Zm0 2.4-9.5 9.6c.3.1.7 0 1.1-.2l11.3-6.5Zm4.2-4.1-3.1-1.8-3.1 3.1 3.1 3.1 3.1-1.8c.9-.5.9-2.1 0-2.6Z"/></symbol>
+  <symbol id="i-ventanas" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-ampliar" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0Z"/></symbol>
+  <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-sinred" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-instalar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-dado" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></g></symbol>
+  <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-portatil" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/><path d="m12 12.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3Z"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+
+<!-- El cielo de fondo: WebGL (js/fondo.js); sin WebGL, el de CSS -->
+<div class="fondo" aria-hidden="true">
+  <div class="fondo-css"><span class="fondo-sol"></span><span class="fondo-suelo"></span></div>
+  <canvas class="fondo-gl" id="fondo-gl"></canvas>
+  <div class="fondo-velo"></div>
+</div>
+
+<a class="saltar" href="#contenido">[[saltar]]</a>
+
+<!-- ===================== LA BARRA DE ARRIBA ===================== -->
+<header class="barra">
+  <a class="marca" href="#inicio" data-ir="inicio" aria-label="[[marca_aria]]">
+    <img src="[[r]]img/app-180.png" alt="" width="40" height="40">
+    <span class="marca-texto">jmagesp<small>[[marca_sub]]</small></span>
+  </a>
+  <nav class="menu" aria-label="[[nav_aria]]">
+[[B_MENU]]
+    <span class="menu-pista" aria-hidden="true"></span>
+  </nav>
+  <div class="barra-der">
+    <button class="icono-b b-logros solo-js" id="b-logros" type="button" aria-haspopup="dialog" aria-label="[[logros_aria]]" title="[[logros_aria]]">
+      <svg aria-hidden="true"><use href="#i-medalla"/></svg><span class="logros-cuenta" id="logros-cuenta">0</span>
+    </button>
+    <button class="icono-b b-sonido solo-js" id="b-sonido" type="button" aria-pressed="false" aria-label="[[sonido_aria]]" title="[[sonido_aria]]">
+      <svg class="s-si" aria-hidden="true"><use href="#i-sonido"/></svg><svg class="s-no" aria-hidden="true"><use href="#i-mudo"/></svg>
+    </button>
+    <div class="idioma" role="group" aria-label="Idioma · Language">
+      <a href="[[url_es]]" lang="es" hreflang="es" data-idioma="es"[[cur_es]]>ES</a>
+      <a href="[[url_en]]" lang="en" hreflang="en" data-idioma="en"[[cur_en]]>EN</a>
+    </div>
+  </div>
+</header>
+
+<main class="escenario" id="contenido">
+
+<!-- ===================== 1 · INICIO ===================== -->
+<section class="pantalla p-inicio" id="inicio" aria-labelledby="h-inicio" data-tema="inicio">
+  <div class="inicio">
+    <div class="inicio-texto">
+      <p class="chip entra"><span class="punto"></span>[[ini_chip]]</p>
+      <h1 class="entra" id="h-inicio">[[ini_h1]]</h1>
+      <p class="entradilla entra">[[ini_entradilla]]</p>
+      <div class="botones entra">
+        <a class="boton boton-fuego" href="#eaglebolt" data-ir="eaglebolt">[[ini_cta]] <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <button class="boton boton-cristal solo-js" type="button" data-trailer><svg aria-hidden="true"><use href="#i-play"/></svg>[[ini_trailer]]</button>
+      </div>
+      <ul class="cifras entra">
+        <li><b data-contar="15">15</b><span>[[c_jefes]]</span></li>
+        <li><b data-contar="134">134</b><span>[[c_juegos]]</span></li>
+        <li><b>0</b><span>[[c_anuncios]]</span></li>
+        <li><b data-contar="14">14</b><span>[[c_idiomas]]</span></li>
+      </ul>
+    </div>
+    <div class="inicio-cartas">
+      <a class="cartucho c-eb entra" href="#eaglebolt" data-ir="eaglebolt" data-tema="eaglebolt">
+        <span class="cartucho-arte"><img src="[[rn]]eb-arte-cerezos-960.webp" alt="[[eb_arte_alt]]" width="960" height="540"></span>
+        <span class="cartucho-brillo"></span>
+        <span class="cartucho-sello">[[eb_sello]]</span>
+        <span class="cartucho-pie">
+          <img class="cartucho-icono" src="[[rn]]eb-icon.png" alt="" width="64" height="64">
+          <span class="cartucho-nombre"><strong>Eaglebolt</strong><small>[[eb_genero]]</small></span>
+          <span class="cartucho-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span>
+        </span>
+      </a>
+      <a class="cartucho c-ma entra" href="#modo-avion" data-ir="modo-avion" data-tema="modo-avion">
+        <span class="cartucho-arte"><img src="[[rn]]ma-key-960.webp" alt="[[ma_arte_alt]]" width="960" height="540"></span>
+        <span class="cartucho-brillo"></span>
+        <span class="cartucho-sello">[[ma_sello]]</span>
+        <span class="cartucho-pie">
+          <img class="cartucho-icono" src="[[rn]]ma-icon.png" alt="" width="64" height="64">
+          <span class="cartucho-nombre"><strong>[[ma_nombre]]</strong><small>[[ma_genero]]</small></span>
+          <span class="cartucho-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </div>
+  <!-- Los primeros de las dos clasificaciones, en directo (js/vivo.js) -->
+  <a class="cinta entra" href="#clasificacion" data-ir="clasificacion">
+    <span class="cinta-etq"><span class="punto"></span>[[en_directo]]</span>
+    <span class="cinta-ventana"><span class="cinta-pista" id="cinta-pista">[[cinta_defecto]]</span></span>
+    <svg class="cinta-ir" aria-hidden="true"><use href="#i-flecha"/></svg>
+  </a>
+</section>
+
+<!-- ===================== 2 · EAGLEBOLT ===================== -->
+<section class="pantalla p-juego p-eb" id="eaglebolt" aria-labelledby="h-eb" data-tema="eaglebolt" data-vista="info">
+  <div class="vistas solo-js" role="tablist" aria-label="[[vistas_aria]]">
+    <button type="button" role="tab" data-vista="info" aria-selected="true">[[v_juego]]</button>
+    <button type="button" role="tab" data-vista="media" aria-selected="false">[[v_capturas_eb]]</button>
+  </div>
+  <div class="juego">
+    <div class="juego-media" data-de="media">
+      <div class="escena solo-js" id="escena-eb" tabindex="0" role="group" aria-roledescription="[[carrusel]]" aria-label="[[escena_aria]]">
+        <div class="escena-marco">
+          <img class="escena-img" alt="" width="1600" height="900" decoding="async">
+          <video class="escena-video" preload="none" playsinline controls poster="[[rn]]eb-video-poster.webp" hidden><source src="[[r]]video/[[video]]" type="video/mp4"></video>
+          <button class="escena-play" type="button" hidden aria-label="[[play_aria]]"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <p class="escena-pie"><b class="escena-titulo"></b> <span class="escena-texto"></span></p>
+        <button class="flecha ant" type="button" aria-label="[[anterior]]"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <button class="flecha sig" type="button" aria-label="[[siguiente]]"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+        <button class="escena-grande" type="button" aria-label="[[ver_grande]]" title="[[ver_grande]]"><svg aria-hidden="true"><use href="#i-ampliar"/></svg></button>
+        <span class="escena-cuenta"></span>
+        <span class="escena-reloj" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="filtros solo-js" role="group" aria-label="[[filtros_aria]]" data-desliza>
+        <button type="button" data-cat="todo" aria-pressed="true">[[f_todo]]</button>
+        <button type="button" data-cat="video" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>[[f_video]]</button>
+        <button type="button" data-cat="accion" aria-pressed="false">[[f_accion]]</button>
+        <button type="button" data-cat="jefes" aria-pressed="false">[[f_jefes]]</button>
+        <button type="button" data-cat="mundos" aria-pressed="false">[[f_mundos]]</button>
+        <button type="button" data-cat="hangar" aria-pressed="false">[[f_hangar]]</button>
+      </div>
+      <div class="tira" id="tira-eb" data-desliza>
+[[B_TIRA_EB]]
+      </div>
+    </div>
+
+    <div class="juego-info" data-de="info">
+      <div class="juego-cabeza entra">
+        <img class="juego-icono" src="[[rn]]eb-icon.png" alt="" width="72" height="72">
+        <p class="sello"><span class="punto"></span>[[eb_version]]</p>
+      </div>
+      <h2 class="juego-titulo entra" id="h-eb"><svg class="rayo" aria-hidden="true"><use href="#i-rayo"/></svg>Eaglebolt</h2>
+      <p class="juego-lema entra">[[eb_lema]]</p>
+      <p class="juego-desc entra">[[eb_desc]]</p>
+      <ul class="datos entra">
+        <li><b data-contar="16">16</b><span>[[eb_d1]]</span></li>
+        <li><b data-contar="15">15</b><span>[[eb_d2]]</span></li>
+        <li><b data-contar="45">45</b><span>[[eb_d3]]</span></li>
+        <li><b data-contar="25">25</b><span>[[eb_d4]]</span></li>
+        <li><b data-contar="34">34</b><span>[[eb_d5]]</span></li>
+        <li><b data-contar="14">14</b><span>[[eb_d6]]</span></li>
+      </ul>
+      <ul class="rasgos entra">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>[[eb_r1]]</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>[[eb_r2]]</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>[[eb_r3]]</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>[[eb_r4]]</li>
+      </ul>
+[[B_TIENDAS_EB]]
+      <div class="atajos entra">
+        <a href="[[eb_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg>[[manual_jugador]]</a>
+        <a href="[[eb_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg>[[privacidad]]</a>
+        <a href="[[eb_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg>[[clasif_mundial]]</a>
+      </div>
+      <p class="juego-nota entra">[[eb_nota]]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 · MODO AVIÓN Y VIAJES ===================== -->
+<section class="pantalla p-juego p-ma" id="modo-avion" aria-labelledby="h-ma" data-tema="modo-avion" data-vista="info">
+  <div class="vistas solo-js" role="tablist" aria-label="[[vistas_aria]]">
+    <button type="button" role="tab" data-vista="info" aria-selected="true">[[v_juego]]</button>
+    <button type="button" role="tab" data-vista="media" aria-selected="false">[[v_capturas_ma]]</button>
+  </div>
+  <div class="juego juego-invertido">
+    <div class="juego-info" data-de="info">
+      <div class="juego-cabeza entra">
+        <img class="juego-icono" src="[[rn]]ma-icon.png" alt="" width="72" height="72">
+        <p class="sello sello-claro"><span class="punto"></span>[[ma_version]]</p>
+      </div>
+      <h2 class="juego-titulo entra" id="h-ma">[[ma_titulo_html]]</h2>
+      <p class="juego-lema entra">[[ma_lema]]</p>
+
+      <div class="subpestanas solo-js entra" role="tablist" aria-label="[[ma_sub_aria]]">
+        <button type="button" role="tab" id="st-resumen" aria-controls="ma-resumen" aria-selected="true">[[ma_s1]]</button>
+        <button type="button" role="tab" id="st-juegos" aria-controls="ma-juegos" aria-selected="false" tabindex="-1">[[ma_s2]]</button>
+        <button type="button" role="tab" id="st-red" aria-controls="jugar-en-red" aria-selected="false" tabindex="-1">[[ma_s3]]</button>
+      </div>
+      <div class="subpaneles entra">
+        <div class="subpanel" role="tabpanel" id="ma-resumen" aria-labelledby="st-resumen">
+          <p class="juego-desc">[[ma_desc]]</p>
+          <ul class="ventajas">
+            <li style="--c:#4fa3ff"><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>[[ma_v1t]]</b><span>[[ma_v1x]]</span></li>
+            <li style="--c:#ffc43d"><svg aria-hidden="true"><use href="#i-copa"/></svg><b>[[ma_v2t]]</b><span>[[ma_v2x]]</span></li>
+            <li style="--c:#ff6b5a"><svg aria-hidden="true"><use href="#i-calendario"/></svg><b>[[ma_v3t]]</b><span>[[ma_v3x]]</span></li>
+            <li style="--c:#2fd6c6"><svg aria-hidden="true"><use href="#i-chispa"/></svg><b>[[ma_v4t]]</b><span>[[ma_v4x]]</span></li>
+            <li style="--c:#b08cff"><svg aria-hidden="true"><use href="#i-regalo"/></svg><b>[[ma_v5t]]</b><span>[[ma_v5x]]</span></li>
+            <li style="--c:#3ee08f"><svg aria-hidden="true"><use href="#i-escudo"/></svg><b>[[ma_v6t]]</b><span>[[ma_v6x]]</span></li>
+          </ul>
+        </div>
+
+        <div class="subpanel" role="tabpanel" id="ma-juegos" aria-labelledby="st-juegos">
+          <div class="ruleta solo-js" id="ruleta">
+            <div class="ruleta-ventana" aria-live="polite">
+              <span class="ruleta-nombre" data-nombre>[[ru_pregunta]]</span>
+              <span class="ruleta-seccion" data-seccion>[[ru_inicio]]</span>
+              <span class="ruleta-nuevo" data-nuevo hidden>[[ru_nuevo]]</span>
+            </div>
+            <div class="ruleta-lado">
+              <button class="boton boton-fuego boton-peq" type="button" data-girar><svg aria-hidden="true"><use href="#i-dado"/></svg>[[ru_girar]]</button>
+              <span class="ruleta-cuenta" data-cuenta></span>
+              <span class="barra-progreso"><i data-barra></i></span>
+            </div>
+          </div>
+          <div class="secciones solo-js" role="group" aria-label="[[secciones_aria]]" data-desliza>
+[[B_SECCIONES_BOTONES]]
+          </div>
+          <div class="lista-juegos" id="lista-juegos">
+[[B_SECCIONES_LISTAS]]
+          </div>
+        </div>
+
+        <div class="subpanel" role="tabpanel" id="jugar-en-red" aria-labelledby="st-red">
+          <div class="red">
+            <svg class="red-dibujo" viewBox="0 0 400 290" role="img" aria-label="[[red_aria]]">
+              <path class="enlace" d="M200 178Q120 182 62 198"/>
+              <path class="enlace" d="M200 178V212"/>
+              <path class="enlace" d="M200 178Q280 182 338 198"/>
+              <g class="ondas">
+                <path class="onda o3" d="M172.4 32.9A36 36 0 0 1 227.6 32.9"/>
+                <path class="onda o2" d="M181.6 40.6A24 24 0 0 1 218.4 40.6"/>
+                <path class="onda o1" d="M190.8 48.3A12 12 0 0 1 209.2 48.3"/>
+                <circle cx="200" cy="56" r="3.5"/>
+              </g>
+              <rect class="aparato principal" x="168" y="62" width="64" height="112" rx="13"/>
+              <rect class="pantallita" x="176" y="73" width="48" height="88" rx="5"/>
+              <rect class="aparato" x="40" y="200" width="44" height="78" rx="10"/>
+              <rect class="pantallita" x="46" y="208" width="32" height="60" rx="4"/>
+              <rect class="aparato" x="316" y="200" width="44" height="78" rx="10"/>
+              <rect class="pantallita" x="322" y="208" width="32" height="60" rx="4"/>
+              <rect class="aparato" x="158" y="214" width="84" height="54" rx="6"/>
+              <rect class="pantallita" x="165" y="221" width="70" height="40" rx="3"/>
+              <path class="aparato" d="M146 270h108l-8 9h-92Z"/>
+              <g class="numero"><circle cx="240" cy="70" r="12"/><text x="240" y="70">1</text></g>
+              <g class="numero n2"><circle cx="90" cy="204" r="11"/><text x="90" y="204">2</text></g>
+              <g class="numero n2"><circle cx="248" cy="218" r="11"/><text x="248" y="218">2</text></g>
+              <g class="numero n2"><circle cx="366" cy="204" r="11"/><text x="366" y="204">2</text></g>
+            </svg>
+            <div class="red-texto">
+              <h3>[[red_h3]]</h3>
+              <p>[[red_p]]</p>
+              <ol class="pasos">
+                <li><b>[[red_1b]]</b> [[red_1x]]</li>
+                <li><b>[[red_2b]]</b> [[red_2x]]</li>
+                <li><b>[[red_3b]]</b> [[red_3x]]</li>
+              </ol>
+              <p class="red-nota"><svg aria-hidden="true"><use href="#i-sinred"/></svg>[[red_nota]]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+[[B_TIENDAS_MA]]
+      <div class="atajos entra">
+        <a href="[[ma_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg>[[manual]]</a>
+        <a href="[[ma_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg>[[privacidad]]</a>
+        <a href="[[ma_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg>[[clasif_mundial]]</a>
+      </div>
+    </div>
+
+    <div class="juego-media" data-de="media">
+      <div class="aparatos solo-js" role="group" aria-label="[[aparatos_aria]]">
+        <button type="button" data-aparato="movil" aria-pressed="true"><svg aria-hidden="true"><use href="#i-movil"/></svg>[[ap_movil]]</button>
+        <button type="button" data-aparato="pc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-portatil"/></svg>[[ap_pc]]</button>
+      </div>
+      <div class="moviles" id="moviles" data-desliza tabindex="0" role="group" aria-roledescription="[[carrusel]]" aria-label="[[moviles_aria]]">
+[[B_MOVILES]]
+      </div>
+      <div class="moviles-pie solo-js">
+        <button class="flecha ant" type="button" aria-label="[[anterior]]"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <p class="moviles-texto" aria-live="polite"></p>
+        <button class="flecha sig" type="button" aria-label="[[siguiente]]"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+      </div>
+      <a class="portatil" id="portatil" href="[[ri]]ma-pc-portada-1920.webp" data-titulo="[[ma_pc_t]]" data-texto="[[ma_pc_x]]">
+        <span class="portatil-pantalla"><img src="[[ri]]ma-pc-portada-1280.webp" alt="[[ma_pc_alt]]" width="1280" height="720" loading="lazy"></span>
+        <span class="portatil-base"></span>
+        <span class="portatil-texto"><b>[[ma_pc_t]]</b> [[ma_pc_x]]</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4 · CLASIFICACIÓN MUNDIAL ===================== -->
+<section class="pantalla p-clasif" id="clasificacion" aria-labelledby="h-clasif" data-tema="clasificacion" data-vista="ma">
+  <div class="clasif-cabeza">
+    <div>
+      <p class="chip entra"><span class="punto"></span>[[en_directo]] <span class="vivo-estado" id="vivo-estado"></span></p>
+      <h2 class="entra" id="h-clasif">[[cl_h2]]</h2>
+      <p class="clasif-desc entra">[[cl_desc]]</p>
+    </div>
+    <div class="segmentos solo-js entra" id="periodos" role="group" aria-label="[[cl_periodo]]">
+      <button type="button" data-periodo="todo" aria-pressed="true">[[cl_siempre]]</button>
+      <button type="button" data-periodo="mes" aria-pressed="false">[[cl_mes]]</button>
+      <button type="button" data-periodo="semana" aria-pressed="false">[[cl_semana]]</button>
+    </div>
+  </div>
+  <div class="vistas solo-js" role="tablist" aria-label="[[cl_juegos_aria]]">
+    <button type="button" role="tab" data-vista="ma" aria-selected="true">[[ma_corto]]</button>
+    <button type="button" role="tab" data-vista="eb" aria-selected="false">Eaglebolt</button>
+  </div>
+  <div class="tablones">
+    <article class="tablon t-ma entra" data-de="ma" data-juego="ma" aria-labelledby="h-tma">
+      <header class="tablon-cabeza">
+        <img src="[[rn]]ma-icon.png" alt="" width="44" height="44" loading="lazy">
+        <h3 id="h-tma">[[ma_nombre]]</h3>
+        <div class="tablon-pestanas solo-js" role="group" aria-label="[[cl_tabla]]">
+          <button type="button" data-tabla="vectorrunner" aria-pressed="true">VECTOR RUNNER</button>
+          <button type="button" data-tabla="jugadores" aria-pressed="false">[[cl_jugadores]]</button>
+        </div>
+      </header>
+      <div class="podio solo-js"></div>
+      <ol class="filas solo-js"></ol>
+      <p class="tablon-aviso solo-js" hidden></p>
+      <a class="tablon-mas" href="[[ma_clasif]]" data-base="[[ma_clasif]]">[[cl_ver_toda]] <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </article>
+    <article class="tablon t-eb entra" data-de="eb" data-juego="eb" aria-labelledby="h-teb">
+      <header class="tablon-cabeza">
+        <img src="[[rn]]eb-icon.png" alt="" width="44" height="44" loading="lazy">
+        <h3 id="h-teb">Eaglebolt</h3>
+        <div class="tablon-pestanas solo-js" role="group" aria-label="[[cl_dificultad]]">
+          <button type="button" data-tabla="0" aria-pressed="false">[[cl_facil]]</button>
+          <button type="button" data-tabla="1" aria-pressed="true">[[cl_normal]]</button>
+          <button type="button" data-tabla="2" aria-pressed="false">[[cl_dificil]]</button>
+        </div>
+      </header>
+      <div class="podio solo-js"></div>
+      <ol class="filas solo-js"></ol>
+      <p class="tablon-aviso solo-js" hidden></p>
+      <a class="tablon-mas" href="[[eb_clasif]]" data-base="[[eb_clasif]]">[[cl_ver_toda]] <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </article>
+  </div>
+  <p class="clasif-pie entra"><svg aria-hidden="true"><use href="#i-mundo"/></svg>[[cl_pie]]</p>
+</section>
+
+<!-- ===================== 5 · TODO A MANO ===================== -->
+<section class="pantalla p-ayuda" id="ayuda" aria-labelledby="h-ayuda" data-tema="ayuda" data-vista="eb">
+  <div class="ayuda-cabeza">
+    <h2 class="entra" id="h-ayuda">[[ay_h2]]</h2>
+    <p class="entra">[[ay_sub]]</p>
+  </div>
+  <div class="vistas solo-js" role="tablist" aria-label="[[cl_juegos_aria]]">
+    <button type="button" role="tab" data-vista="eb" aria-selected="true">Eaglebolt</button>
+    <button type="button" role="tab" data-vista="ma" aria-selected="false">[[ma_corto]]</button>
+  </div>
+  <div class="ayuda-juegos">
+    <article class="ayuda-juego a-eb entra" data-de="eb">
+      <header>
+        <img src="[[rn]]eb-icon.png" alt="" width="56" height="56" loading="lazy">
+        <div><h3>Eaglebolt</h3><p>[[ay_eb_sub]]</p></div>
+      </header>
+      <div class="ayuda-botones">
+        <a class="principal" href="[[eb_play]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>[[ay_android_gratis]]</small></span></a>
+        <a href="[[eb_ms]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>[[ay_windows_gratis]]</small></span></a>
+        <a href="[[eb_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>[[manual_jugador]]</b><small>[[ay_eb_manual]]</small></span></a>
+        <a href="[[eb_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>[[privacidad]]</b><small>[[ay_eb_priv]]</small></span></a>
+        <a href="[[eb_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>[[clasif_mundial]]</b><small>[[en_directo]]</small></span></a>
+      </div>
+    </article>
+    <article class="ayuda-juego a-ma entra" data-de="ma">
+      <header>
+        <img src="[[rn]]ma-icon.png" alt="" width="56" height="56" loading="lazy">
+        <div><h3>[[ma_nombre]]</h3><p>[[ay_ma_sub]]</p></div>
+      </header>
+      <div class="ayuda-botones">
+        <a class="principal" href="[[ma_play]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>[[ay_android_probar]]</small></span></a>
+        <a href="[[ma_ms]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>[[ay_windows]]</small></span></a>
+        <a href="[[ma_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>[[manual]]</b><small>[[ay_ma_manual]]</small></span></a>
+        <a href="[[ma_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>[[privacidad]]</b><small>[[ay_ma_priv]]</small></span></a>
+        <a href="[[ma_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>[[clasif_mundial]]</b><small>[[en_directo]]</small></span></a>
+      </div>
+    </article>
+  </div>
+  <ul class="promesas entra">
+    <li><svg aria-hidden="true"><use href="#i-sinred"/></svg><b>[[pr_1t]]</b><span>[[pr_1x]]</span></li>
+    <li><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>[[pr_2t]]</b><span>[[pr_2x]]</span></li>
+    <li><svg aria-hidden="true"><use href="#i-codigo"/></svg><b>[[pr_3t]]</b><span>[[pr_3x]]</span></li>
+    <li><svg aria-hidden="true"><use href="#i-mundo"/></svg><b>[[pr_4t]]</b><span>[[pr_4x]]</span></li>
+  </ul>
+  <footer class="pie entra">
+    <div class="pie-botones">
+      <button class="boton boton-cristal boton-peq solo-js" type="button" id="b-compartir"><svg aria-hidden="true"><use href="#i-compartir"/></svg>[[compartir]]</button>
+      <button class="boton boton-cristal boton-peq" type="button" id="b-instalar" hidden><svg aria-hidden="true"><use href="#i-instalar"/></svg>[[instalar]]</button>
+      <a class="boton boton-cristal boton-peq" href="https://github.com/jmagesp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+    <p class="pie-sin-red solo-js"><svg aria-hidden="true"><use href="#i-avion"/></svg>[[sin_conexion]]</p>
+    <p class="legal">[[legal]]</p>
+  </footer>
+</section>
+
+</main>
+
+<!-- ===================== LA BARRA DE ABAJO (en el móvil) ===================== -->
+<nav class="abajo" aria-label="[[nav_aria]]">
+[[B_ABAJO]]
+</nav>
+
+<p class="pista solo-js" aria-hidden="true">[[pista]]</p>
+
+<!-- ===================== EL VISOR DE CAPTURAS ===================== -->
+<dialog class="visor" id="visor" aria-label="[[visor_aria]]">
+  <figure class="visor-marco">
+    <img class="visor-img" alt="">
+    <figcaption class="visor-pie"></figcaption>
+  </figure>
+  <span class="visor-cuenta"></span>
+  <button class="visor-cerrar" type="button" aria-label="[[cerrar]]"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <button class="flecha ant" type="button" aria-label="[[anterior]]"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+  <button class="flecha sig" type="button" aria-label="[[siguiente]]"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+</dialog>
+
+<!-- ===================== LOS LOGROS DE LA WEB ===================== -->
+<dialog class="hoja" id="d-logros" aria-labelledby="h-logros">
+  <header class="hoja-cabeza">
+    <svg aria-hidden="true"><use href="#i-medalla"/></svg>
+    <div><h2 id="h-logros">[[lg_titulo]]</h2><p>[[lg_sub]]</p></div>
+    <button class="visor-cerrar" type="button" aria-label="[[cerrar]]"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </header>
+  <div class="logros-avance"><span class="barra-progreso"><i id="logros-barra"></i></span><span id="logros-resumen"></span></div>
+  <ul class="logros-lista" id="logros-lista"></ul>
+  <button class="boton-texto" type="button" id="logros-borrar">[[lg_borrar]]</button>
+</dialog>
+
+<div class="tostadas" id="tostadas" aria-live="polite"></div>
+<canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
+
+<!-- Los textos que usa js/web.js -->
+<script type="application/json" id="datos-web">[[B_DATOS]]</script>
+</body>
+</html>

@@ -2,18 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eaglebolt y Modo Avión y Viajes · Juegos de jmagesp</title>
-  <meta name="description" content="Dos juegos, un mismo cielo: Eaglebolt, combate aéreo arcade en 3D con 15 mundos y 15 jefes, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios. Y su clasificación mundial, en directo.">
-  <meta name="theme-color" content="#070a1f">
-  <script>document.documentElement.classList.add("js")</script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/eb-icon.png">
+  <meta name="description" content="Dos juegos, un mismo cielo: Eaglebolt, combate aéreo arcade en 3D con 15 mundos y 15 jefes, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios, con clasificación mundial en directo.">
+  <meta name="theme-color" content="#0b0620">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("listo"))h.classList.remove("js")},8000)</script>
+  <link rel="canonical" href="https://jmagesp.github.io/">
   <link rel="alternate" hreflang="es" href="https://jmagesp.github.io/">
   <link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/app-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jmagesp">
   <meta property="og:title" content="Dos juegos. Un mismo cielo.">
   <meta property="og:description" content="Eaglebolt, combate aéreo arcade en 3D, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios.">
   <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
@@ -24,594 +28,544 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+  <!-- (?v=: al cambiar la web, el navegador pide los archivos nuevos) -->
+  <link rel="stylesheet" href="css/web.css?v=20261222d">
+  <script type="module" src="js/web.js?v=20261222d"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "jmagesp", "url": "https://jmagesp.github.io/", "inLanguage": "es", "description": "Dos juegos, un mismo cielo: Eaglebolt, combate aéreo arcade en 3D con 15 mundos y 15 jefes, y Modo Avión y Viajes, 134 juegos sin conexión. Sin anuncios, con clasificación mundial en directo."}, {"@type": "VideoGame", "name": "Eaglebolt", "url": "https://jmagesp.github.io/#eaglebolt", "inLanguage": "es", "description": "Un matamarcianos de scroll lateral en 3D con gráficos realistas: esquiva lluvias de balas y derriba oleadas de drones, cazas y bombarderos mientras tanques, robots y barcos te disparan desde abajo.", "image": "https://jmagesp.github.io/img/eb-key.webp", "genre": ["Shoot ’em up", "Arcade"], "gamePlatform": ["Android", "Windows"], "applicationCategory": "GameApplication", "operatingSystem": "Android, Windows", "author": {"@type": "Person", "name": "jmagesp", "url": "https://github.com/jmagesp"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2", "https://apps.microsoft.com/detail/9pc4sm699s08"]}, {"@type": "VideoGame", "name": "Modo Avión y Viajes", "url": "https://jmagesp.github.io/#modo-avion", "inLanguage": "es", "description": "134 juegos para cuando no hay conexión. En el avión, en el tren, en el coche o en casa. Sin internet, sin anuncios y sin cuentas, todo en 3D de juguete y a pantalla completa.", "image": "https://jmagesp.github.io/img/ma-key-960.webp", "genre": ["Casual", "Board", "Puzzle", "Arcade"], "gamePlatform": ["Android", "Windows"], "applicationCategory": "GameApplication", "operatingSystem": "Android, Windows", "author": {"@type": "Person", "name": "jmagesp", "url": "https://github.com/jmagesp"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.modoavion.juegos&hl=es_419", "https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&gl=ES"]}]}</script>
 </head>
-<body>
+<body data-pantalla="inicio">
 
-<!-- Iconos que se repiten -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Los iconos (se usan con <use href="#...">) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 2 4 14h7l-2 8 11-13h-7l1-7Z"/></symbol>
+  <symbol id="i-avion" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></symbol>
+  <symbol id="i-copa" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="m5.3 5.3 3.9 3.9M14.8 14.8l3.9 3.9M18.7 5.3l-3.9 3.9M9.2 14.8l-3.9 3.9"/></symbol>
   <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></symbol>
   <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-copa" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
-  <symbol id="i-ventanas" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a.8.8 0 0 0 1.2.7l12.3-7.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7Zm10.9 8.5 2.9-2.9-11.3-6.5c-.4-.2-.8-.3-1.1-.2Zm0 2.4-9.5 9.6c.3.1.7 0 1.1-.2l11.3-6.5Zm4.2-4.1-3.1-1.8-3.1 3.1 3.1 3.1 3.1-1.8c.9-.5.9-2.1 0-2.6Z"/></symbol>
+  <symbol id="i-ventanas" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-ampliar" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0Z"/></symbol>
+  <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-sinred" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-instalar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-dado" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></g></symbol>
+  <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-portatil" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/><path d="m12 12.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3Z"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 </svg>
 
-<!-- ===================== CABECERA ===================== -->
-<header class="cabecera" id="cabecera">
-  <a class="logo" href="#inicio" aria-label="Inicio">
-    <svg class="logo-avion" viewBox="0 0 24 24" aria-hidden="true">
-      <defs><linearGradient id="gLogo" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3d77"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffc43d"/></linearGradient></defs>
-      <path fill="url(#gLogo)" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/>
-      <path d="M10.4 13.6 21.4 2.6" stroke="#070a1f" stroke-width="1.2" stroke-linecap="round"/>
-    </svg>
-    <span class="logo-texto">jmagesp<small>juegos</small></span>
-  </a>
-  <nav class="menu" aria-label="Secciones">
-    <a href="#eaglebolt">Eaglebolt</a>
-    <a href="#modo-avion">Modo Avión</a>
-    <a href="#clasificacion">Clasificación</a>
-    <a href="#ayuda">Manuales</a>
-  </nav>
-  <div class="idioma" role="group" aria-label="Idioma · Language">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
-    <a href="./" lang="es" hreflang="es" aria-current="page" data-idioma="es" title="Español">ES</a>
-    <a href="en/" lang="en" hreflang="en" data-idioma="en" title="English">EN</a>
-  </div>
-  <a class="boton boton-oro boton-peq" href="#ayuda">Descargar gratis</a>
-</header>
-
-<main>
-
-<!-- ===================== PORTADA ===================== -->
-<section class="hero" id="inicio">
-  <div class="cielo" aria-hidden="true">
-    <div class="estrellas" id="estrellas"></div>
-    <div class="nube n1"></div><div class="nube n2"></div><div class="nube n3"></div>
-    <div class="avion-vuelo">
-      <span class="estela"></span>
-      <svg viewBox="0 0 120 40"><path d="M118 20 96 14.5 72 13.5 53 1h-8l8 12.5H25L15 5H9l3.5 11.5L2 18.3v3.4l10.5 1.8L9 35h6l10-8.5h28L45 39h8l19-12.5 24-1Z"/></svg>
-      <span class="fuego"></span>
-    </div>
-    <div class="resplandor"></div>
-  </div>
-
-  <div class="hero-contenido contenedor">
-    <div class="hero-texto">
-      <p class="etiqueta revelar"><span class="punto"></span> Juegos indie hechos a mano · Sin anuncios</p>
-      <h1 class="revelar">Dos juegos.<br>Un mismo <em class="brillo">cielo</em>.</h1>
-      <p class="entradilla revelar">Combate aéreo en 3D con quince jefes que se enfurecen, y 134 juegos para jugar sin conexión, solo o juntos por la wifi. En el móvil, la tablet y el ordenador.</p>
-      <div class="botones revelar">
-        <a class="boton boton-oro" href="#eaglebolt">Descubre los juegos <span aria-hidden="true">→</span></a>
-        <a class="boton boton-cristal" href="#ayuda">Descargar gratis</a>
-      </div>
-      <ul class="hero-datos revelar" aria-label="En pocas palabras">
-        <li><strong>15</strong> jefes finales</li>
-        <li><strong>134</strong> juegos sin conexión</li>
-        <li><strong>0</strong> anuncios</li>
-      </ul>
-    </div>
-
-    <div class="hero-cartas" id="cartas">
-      <a class="carta carta-eb" href="#eaglebolt">
-        <span class="pill pill-verde">Versión 3.1</span>
-        <span class="carta-img"><img src="img/eb-arte-cerezos-960.webp" alt="Dos cazas sobrevuelan el valle de cerezos al atardecer en Eaglebolt" width="960" height="540"></span>
-        <span class="carta-pie">
-          <img class="carta-icono" src="img/eb-icon.png" alt="" width="56" height="56">
-          <span class="carta-nombre"><strong>Eaglebolt</strong><span>Combate aéreo arcade en 3D</span></span>
-        </span>
-      </a>
-      <a class="carta carta-ma" href="#modo-avion">
-        <span class="pill pill-azul">134 juegos</span>
-        <span class="carta-img"><img src="img/ma-key-960.webp" alt="Una avioneta de juguete vuela sobre el mar, un tren y una carretera en Modo Avión y Viajes" width="960" height="540"></span>
-        <span class="carta-pie">
-          <img class="carta-icono" src="img/ma-icon.png" alt="" width="56" height="56">
-          <span class="carta-nombre"><strong>Modo Avión y Viajes</strong><span>134 juegos sin conexión</span></span>
-        </span>
-      </a>
-    </div>
-  </div>
-
-  <a class="bajar" href="#eaglebolt" aria-label="Bajar a Eaglebolt"><span></span></a>
-</section>
-
-<!-- ===================== CINTA ===================== -->
-<div class="cinta" aria-hidden="true">
-  <div class="cinta-pista">
-    <span>16 aviones</span><i>✦</i><span>15 jefes</span><i>✦</i><span>134 juegos</span><i>✦</i><span>Sin anuncios</span><i>✦</i><span>Sin conexión</span><i>✦</i><span>Juntos por la wifi</span><i>✦</i><span>Clasificación mundial</span><i>✦</i><span>Hecho en C++</span><i>✦</i>
-    <span>16 aviones</span><i>✦</i><span>15 jefes</span><i>✦</i><span>134 juegos</span><i>✦</i><span>Sin anuncios</span><i>✦</i><span>Sin conexión</span><i>✦</i><span>Juntos por la wifi</span><i>✦</i><span>Clasificación mundial</span><i>✦</i><span>Hecho en C++</span><i>✦</i>
-  </div>
+<!-- El cielo de fondo: WebGL (js/fondo.js); sin WebGL, el de CSS -->
+<div class="fondo" aria-hidden="true">
+  <div class="fondo-css"><span class="fondo-sol"></span><span class="fondo-suelo"></span></div>
+  <canvas class="fondo-gl" id="fondo-gl"></canvas>
+  <div class="fondo-velo"></div>
 </div>
 
-<!-- ===================== EAGLEBOLT ===================== -->
-<section class="eb" id="eaglebolt">
-  <div class="eb-banner">
-    <picture class="eb-fondo">
-      <source media="(max-width: 800px)" srcset="img/eb-arte-galeon-960.webp">
-      <img src="img/eb-arte-galeon-1920.webp" alt="" width="1920" height="1080" loading="lazy">
-    </picture>
-    <div class="contenedor eb-cabeza">
-      <p class="etiqueta etiqueta-oscura revelar"><span class="punto punto-verde"></span> Versión 3.1 · Android y Windows</p>
-      <h2 class="eb-titulo revelar">
-        <svg class="rayo" viewBox="0 0 24 40" aria-hidden="true"><path d="M15 0 2 23h8L7 40 22 15h-8l5-15Z"/></svg>
-        Eaglebolt
-      </h2>
-      <p class="eb-lema revelar">Despega y toma el cielo.</p>
-      <p class="eb-desc revelar">Un matamarcianos de scroll lateral en 3D con gráficos realistas. Vuela, esquiva lluvias de balas y derriba oleadas de drones, cazas, helicópteros y bombarderos mientras tanques, robots, cañones y barcos te disparan desde abajo.</p>
-      <div class="botones revelar">
-        <a class="boton tienda" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.6-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z"/></svg>
-          <span><small>Consíguelo en</small>Google Play</span>
-        </a>
-        <a class="boton tienda" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-          <span><small>Descárgalo en</small>Microsoft Store</span>
-        </a>
-      </div>
-      <div class="atajos revelar">
-        <a class="atajo" href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Manual del jugador</a>
-        <a class="atajo" href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Privacidad</a>
-        <a class="atajo" href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación mundial</a>
-      </div>
-      <p class="nota revelar">Gratis y sin anuncios. Se juega entero sin pagar: todo se gana jugando.</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== LA BARRA DE ARRIBA ===================== -->
+<header class="barra">
+  <a class="marca" href="#inicio" data-ir="inicio" aria-label="jmagesp · Inicio">
+    <img src="img/app-180.png" alt="" width="40" height="40">
+    <span class="marca-texto">jmagesp<small>juegos</small></span>
+  </a>
+  <nav class="menu" aria-label="Pantallas">
+    <a href="#inicio" data-ir="inicio"><svg aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+    <a href="#eaglebolt" data-ir="eaglebolt"><svg aria-hidden="true"><use href="#i-rayo"/></svg><span>Eaglebolt</span></a>
+    <a href="#modo-avion" data-ir="modo-avion"><svg aria-hidden="true"><use href="#i-avion"/></svg><span>Modo Avión</span></a>
+    <a href="#clasificacion" data-ir="clasificacion"><svg aria-hidden="true"><use href="#i-copa"/></svg><span>Clasificación</span></a>
+    <a href="#ayuda" data-ir="ayuda"><svg aria-hidden="true"><use href="#i-ayuda"/></svg><span>Ayuda</span></a>
+    <span class="menu-pista" aria-hidden="true"></span>
+  </nav>
+  <div class="barra-der">
+    <button class="icono-b b-logros solo-js" id="b-logros" type="button" aria-haspopup="dialog" aria-label="Tus logros en la web" title="Tus logros en la web">
+      <svg aria-hidden="true"><use href="#i-medalla"/></svg><span class="logros-cuenta" id="logros-cuenta">0</span>
+    </button>
+    <button class="icono-b b-sonido solo-js" id="b-sonido" type="button" aria-pressed="false" aria-label="Sonidos de la web" title="Sonidos de la web">
+      <svg class="s-si" aria-hidden="true"><use href="#i-sonido"/></svg><svg class="s-no" aria-hidden="true"><use href="#i-mudo"/></svg>
+    </button>
+    <div class="idioma" role="group" aria-label="Idioma · Language">
+      <a href="./" lang="es" hreflang="es" data-idioma="es" aria-current="page">ES</a>
+      <a href="en/" lang="en" hreflang="en" data-idioma="en">EN</a>
     </div>
   </div>
+</header>
 
-  <div class="contenedor">
-    <ul class="cifras">
-      <li class="revelar"><b data-contar="16">16</b><span>aviones, cada uno con su arma</span></li>
-      <li class="revelar"><b data-contar="15">15</b><span>mundos, cada uno con su jefe</span></li>
-      <li class="revelar"><b data-contar="45">45</b><span>tipos de enemigos de aire, tierra y mar</span></li>
-      <li class="revelar"><b data-contar="25">25</b><span>vinilos animados para tu avión</span></li>
-      <li class="revelar"><b data-contar="34">34</b><span>logros y un reto cada día</span></li>
-      <li class="revelar"><b data-contar="14">14</b><span>idiomas</span></li>
-    </ul>
+<main class="escenario" id="contenido">
 
-    <div class="filtros revelar" data-filtros="galeria-eb" role="group" aria-label="Filtrar las capturas">
-      <span>Capturas nuevas</span>
-      <button type="button" data-cat="todo" aria-pressed="true">Todo</button>
-      <button type="button" data-cat="accion" aria-pressed="false">Acción</button>
-      <button type="button" data-cat="jefes" aria-pressed="false">Jefes</button>
-      <button type="button" data-cat="mundos" aria-pressed="false">Mundos</button>
-      <button type="button" data-cat="hangar" aria-pressed="false">Hangar</button>
-    </div>
-    <div class="galeria" id="galeria-eb" data-grupo="eb">
-      <!--GALERIA-EB-->
-      <button class="tarjeta t-grande" type="button" data-cat="accion" data-visor data-src="img/eb-g-combo-1600.webp" data-pie="Combos de hasta x5. Encadena derribos sin parar: cada racha multiplica los puntos."><img src="img/eb-g-combo-800.webp" alt="Combos de hasta x5" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Combos de hasta x5</b>Encadena derribos sin parar: cada racha multiplica los puntos.</span></button>
-      <button class="tarjeta" type="button" data-cat="jefes" data-visor data-src="img/eb-g-jefe-1600.webp" data-pie="¡Jefe a la vista!. El zepelín de guerra del desierto, el primero de los quince jefes."><img src="img/eb-g-jefe-800.webp" alt="¡Jefe a la vista!" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>¡Jefe a la vista!</b>El zepelín de guerra del desierto, el primero de los quince jefes.</span></button>
-      <button class="tarjeta" type="button" data-cat="jefes" data-visor data-src="img/eb-g-furia-1600.webp" data-pie="Se enfurece. A media vida el jefe ruge, pierde la armadura y ataca mucho más seguido."><img src="img/eb-g-furia-800.webp" alt="Se enfurece" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Se enfurece</b>A media vida el jefe ruge, pierde la armadura y ataca mucho más seguido.</span></button>
-      <button class="tarjeta" type="button" data-cat="mundos" data-visor data-src="img/eb-g-islas-1600.webp" data-pie="Islas flotantes. Cascadas que caen al vacío, de noche."><img src="img/eb-g-islas-800.webp" alt="Islas flotantes" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Islas flotantes</b>Cascadas que caen al vacío, de noche.</span></button>
-      <button class="tarjeta" type="button" data-cat="jefes" data-visor data-src="img/eb-g-hidroavion-1600.webp" data-pie="Hidroavión artillado. El jefe de las islas flotantes."><img src="img/eb-g-hidroavion-800.webp" alt="Hidroavión artillado" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Hidroavión artillado</b>El jefe de las islas flotantes.</span></button>
-      <button class="tarjeta t-grande" type="button" data-cat="jefes" data-visor data-src="img/eb-g-dragon-1600.webp" data-pie="Dragón mecánico. El jefe del valle de cerezos: solo le hacen daño los disparos a la cabeza."><img src="img/eb-g-dragon-800.webp" alt="Dragón mecánico" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Dragón mecánico</b>El jefe del valle de cerezos: solo le hacen daño los disparos a la cabeza.</span></button>
-      <button class="tarjeta" type="button" data-cat="accion" data-visor data-src="img/eb-g-oleadas-1600.webp" data-pie="Oleadas sin respiro. Drones, cazas y bombarderos arriba; tanques y cañones abajo."><img src="img/eb-g-oleadas-800.webp" alt="Oleadas sin respiro" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Oleadas sin respiro</b>Drones, cazas y bombarderos arriba; tanques y cañones abajo.</span></button>
-      <button class="tarjeta" type="button" data-cat="mundos" data-visor data-src="img/eb-g-cerezos-1600.webp" data-pie="Valle de cerezos. Pagodas y cerezos en flor al pie de las montañas."><img src="img/eb-g-cerezos-800.webp" alt="Valle de cerezos" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Valle de cerezos</b>Pagodas y cerezos en flor al pie de las montañas.</span></button>
-      <button class="tarjeta" type="button" data-cat="mundos" data-visor data-src="img/eb-g-espacio-1600.webp" data-pie="Borde del espacio. Combate en órbita, entre asteroides."><img src="img/eb-g-espacio-800.webp" alt="Borde del espacio" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Borde del espacio</b>Combate en órbita, entre asteroides.</span></button>
-      <button class="tarjeta" type="button" data-cat="jefes" data-visor data-src="img/eb-g-satelite-1600.webp" data-pie="Satélite de combate. El jefe del borde del espacio."><img src="img/eb-g-satelite-800.webp" alt="Satélite de combate" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Satélite de combate</b>El jefe del borde del espacio.</span></button>
-      <button class="tarjeta t-grande" type="button" data-cat="mundos" data-visor data-src="img/eb-g-neon-1600.webp" data-pie="Ciudad de neón. Rascacielos de neón de noche y bajo la lluvia. Cada mundo tiene su hora y su tiempo."><img src="img/eb-g-neon-800.webp" alt="Ciudad de neón" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Ciudad de neón</b>Rascacielos de neón de noche y bajo la lluvia. Cada mundo tiene su hora y su tiempo.</span></button>
-      <button class="tarjeta" type="button" data-cat="jefes" data-visor data-src="img/eb-g-crucero-1600.webp" data-pie="Crucero de neón. El jefe de la ciudad de neón."><img src="img/eb-g-crucero-800.webp" alt="Crucero de neón" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Crucero de neón</b>El jefe de la ciudad de neón.</span></button>
-      <button class="tarjeta" type="button" data-cat="accion" data-visor data-src="img/eb-g-monedas-1600.webp" data-pie="Lluvia de monedas. Cada derribo suelta monedas para el hangar."><img src="img/eb-g-monedas-800.webp" alt="Lluvia de monedas" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Lluvia de monedas</b>Cada derribo suelta monedas para el hangar.</span></button>
-      <button class="tarjeta" type="button" data-cat="mundos" data-visor data-src="img/eb-g-costa-1600.webp" data-pie="La costa. Faros, playas y barcos de guerra que disparan desde el mar."><img src="img/eb-g-costa-800.webp" alt="La costa" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>La costa</b>Faros, playas y barcos de guerra que disparan desde el mar.</span></button>
-      <button class="tarjeta" type="button" data-cat="accion" data-visor data-src="img/eb-g-globo-1600.webp" data-pie="El globo del tesoro. No ataca y va lleno de monedas: ¡a por él!"><img src="img/eb-g-globo-800.webp" alt="El globo del tesoro" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>El globo del tesoro</b>No ataca y va lleno de monedas: ¡a por él!</span></button>
-      <button class="tarjeta" type="button" data-cat="hangar" data-visor data-src="img/eb-g-caza-1600.webp" data-pie="Caza. Cañones y misiles. Uno de los 16 aviones del hangar."><img src="img/eb-g-caza-800.webp" alt="Caza" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Caza</b>Cañones y misiles. Uno de los 16 aviones del hangar.</span></button>
-      <button class="tarjeta" type="button" data-cat="hangar" data-visor data-src="img/eb-g-biplano-1600.webp" data-pie="Biplano. Ráfaga rápida, con el vinilo de llamaradas."><img src="img/eb-g-biplano-800.webp" alt="Biplano" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Biplano</b>Ráfaga rápida, con el vinilo de llamaradas.</span></button>
-      <button class="tarjeta" type="button" data-cat="hangar" data-visor data-src="img/eb-g-platillo-1600.webp" data-pie="Platillo. Cañón de plasma."><img src="img/eb-g-platillo-800.webp" alt="Platillo" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Platillo</b>Cañón de plasma.</span></button>
-      <button class="tarjeta" type="button" data-cat="hangar" data-visor data-src="img/eb-g-nave-1600.webp" data-pie="Nave estelar. Rayo en cadena: el último avión del hangar."><img src="img/eb-g-nave-800.webp" alt="Nave estelar" loading="lazy" width="800" height="450"><span class="tarjeta-texto"><b>Nave estelar</b>Rayo en cadena: el último avión del hangar.</span></button>
-<!--/GALERIA-EB-->
-    </div>
-
-    <div class="eb-video">
-      <div class="movil movil-video revelar">
-        <video id="video-eb" src="video/eaglebolt-volcan.mp4" poster="img/eb-video-poster.webp" preload="none" playsinline loop></video>
-        <button class="play" id="play-eb" aria-label="Reproducir el vídeo de Eaglebolt">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a.8.8 0 0 0 1.2.7l12.3-7.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5Z"/></svg>
-        </button>
+<!-- ===================== 1 · INICIO ===================== -->
+<section class="pantalla p-inicio" id="inicio" aria-labelledby="h-inicio" data-tema="inicio">
+  <div class="inicio">
+    <div class="inicio-texto">
+      <p class="chip entra"><span class="punto"></span>Juegos indie hechos a mano · Sin anuncios</p>
+      <h1 class="entra" id="h-inicio">Dos juegos.<br>Un mismo <span class="degradado">cielo</span>.</h1>
+      <p class="entradilla entra">Combate aéreo en 3D con quince jefes que se enfurecen, y 134 juegos para jugar sin conexión, solo o juntos por la wifi. En el móvil, la tablet y el ordenador.</p>
+      <div class="botones entra">
+        <a class="boton boton-fuego" href="#eaglebolt" data-ir="eaglebolt">Descubre los juegos <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <button class="boton boton-cristal solo-js" type="button" data-trailer><svg aria-hidden="true"><use href="#i-play"/></svg>Ver el tráiler</button>
       </div>
-      <div class="eb-video-texto">
-        <p class="sobretitulo revelar">Míralo en acción</p>
-        <h3 class="revelar">El volcán y su nave nodriza.</h3>
-        <p class="revelar">Un ovni gigante con un láser que barre la pantalla de lado a lado. Esquiva, aguanta y derríbalo antes de que se enfurezca. Y es solo uno de los quince jefes.</p>
-        <ul class="lista-check revelar">
-          <li>Campaña de 15 misiones con dos medallas cada una</li>
-          <li>Tras cada jefe eliges una mejora entre tres cartas</li>
-          <li>Una IA que aprende cómo juegas, y lluvia, niebla y tormentas</li>
-          <li>Dos jugadores en el mismo aparato o por la wifi, sin internet</li>
-        </ul>
-        <div class="botones revelar">
-          <a class="boton boton-oro" href="eaglebolt/clasificacion/#l=es">Ver la clasificación mundial <span aria-hidden="true">→</span></a>
-          <a class="boton boton-cristal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Descargar gratis</a>
-        </div>
-      </div>
+      <ul class="cifras entra">
+        <li><b data-contar="15">15</b><span>jefes finales</span></li>
+        <li><b data-contar="134">134</b><span>juegos sin conexión</span></li>
+        <li><b>0</b><span>anuncios</span></li>
+        <li><b data-contar="14">14</b><span>idiomas</span></li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<!-- ===================== MODO AVIÓN ===================== -->
-<section class="ma" id="modo-avion">
-  <div class="ma-nubes" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="contenedor">
-    <div class="ma-cabeza">
-      <img class="ma-icono revelar" src="img/ma-icon.png" alt="Icono de Modo Avión y Viajes" width="96" height="96" loading="lazy">
-      <p class="etiqueta etiqueta-clara revelar"><span class="punto punto-verde"></span> Versión 1.1 · Android y Windows</p>
-      <h2 class="ma-titulo revelar">Modo Avión <span>y Viajes</span></h2>
-      <p class="ma-lema revelar">134 juegos para cuando no hay conexión.</p>
-      <p class="ma-desc revelar">En el avión, en el tren, en el coche o en casa. Sin internet, sin anuncios y sin cuentas. Y para jugar juntos basta una wifi, aunque no tenga internet.</p>
-      <div class="botones ma-tiendas revelar">
-        <a class="boton tienda" href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.6-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z"/></svg>
-          <span><small>Consíguelo en</small>Google Play</span>
-        </a>
-        <a class="boton tienda" href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-          <span><small>Descárgalo en</small>Microsoft Store</span>
-        </a>
-      </div>
-      <div class="atajos atajos-claros revelar">
-        <a class="atajo" href="https://jmagesp.github.io/modoavion/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Manual</a>
-        <a class="atajo" href="https://jmagesp.github.io/modoavion/privacidad/"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Privacidad</a>
-        <a class="atajo" href="clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación mundial</a>
-      </div>
-      <p class="ma-nota revelar">Gratis para probar: 24 juegos abiertos y una partida de prueba de cada uno de los demás.</p>
-    </div>
-
-    <div class="abanico" data-grupo="ma-abanico" aria-label="Capturas de Modo Avión y Viajes en el móvil">
-      <!--ABANICO-MA-->
-      <button class="movil revelar" type="button" data-visor data-forma="vertical" data-src="img/ma-m-poker-900.webp" data-pie="Texas Hold’em, uno de los nueve pókers"><img src="img/ma-m-poker-420.webp" alt="Texas Hold’em, uno de los nueve pókers" loading="lazy" width="420" height="910"></button>
-      <button class="movil revelar" type="button" data-visor data-forma="vertical" data-src="img/ma-m-parchis-900.webp" data-pie="Parchís contra la máquina"><img src="img/ma-m-parchis-420.webp" alt="Parchís contra la máquina" loading="lazy" width="420" height="910"></button>
-      <button class="movil revelar" type="button" data-visor data-forma="vertical" data-src="img/ma-m-portada-900.webp" data-pie="La portada: VECTOR RUNNER, los retos de hoy y las secciones"><img src="img/ma-m-portada-420.webp" alt="La portada: VECTOR RUNNER, los retos de hoy y las secciones" loading="lazy" width="420" height="910"></button>
-      <button class="movil revelar" type="button" data-visor data-forma="vertical" data-src="img/ma-m-red-900.webp" data-pie="Avioneta en competición, por la wifi"><img src="img/ma-m-red-420.webp" alt="Avioneta en competición, por la wifi" loading="lazy" width="420" height="910"></button>
-      <button class="movil revelar" type="button" data-visor data-forma="vertical" data-src="img/ma-m-carretera-900.webp" data-pie="Carretera, de noche por el pueblo"><img src="img/ma-m-carretera-420.webp" alt="Carretera, de noche por el pueblo" loading="lazy" width="420" height="910"></button>
-<!--/ABANICO-MA-->
-    </div>
-
-    <div class="carrusel-titulo">
-      <h3 class="revelar">Capturas nuevas</h3>
-      <p class="revelar">Desliza y toca una para verla en grande.</p>
-    </div>
-    <div class="carrusel" data-grupo="ma" aria-label="Más capturas de Modo Avión y Viajes">
-      <!--CARRUSEL-MA-->
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-portada-900.webp" data-pie="La portada: VECTOR RUNNER, los retos de hoy y las secciones"><img src="img/ma-m-portada-420.webp" alt="La portada: VECTOR RUNNER, los retos de hoy y las secciones" loading="lazy" width="420" height="910"><span>La portada</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-poker-900.webp" data-pie="Texas Hold’em, uno de los nueve pókers"><img src="img/ma-m-poker-420.webp" alt="Texas Hold’em, uno de los nueve pókers" loading="lazy" width="420" height="910"><span>Texas Hold’em</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-red-900.webp" data-pie="Avioneta en competición, por la wifi"><img src="img/ma-m-red-420.webp" alt="Avioneta en competición, por la wifi" loading="lazy" width="420" height="910"><span>Avioneta en competición</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-carretera-900.webp" data-pie="Carretera, de noche por el pueblo"><img src="img/ma-m-carretera-420.webp" alt="Carretera, de noche por el pueblo" loading="lazy" width="420" height="910"><span>Carretera</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-parchis-900.webp" data-pie="Parchís contra la máquina"><img src="img/ma-m-parchis-420.webp" alt="Parchís contra la máquina" loading="lazy" width="420" height="910"><span>Parchís contra la máquina</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-futbolin-900.webp" data-pie="Futbolín"><img src="img/ma-m-futbolin-420.webp" alt="Futbolín" loading="lazy" width="420" height="910"><span>Futbolín</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-billar-900.webp" data-pie="Billar"><img src="img/ma-m-billar-420.webp" alt="Billar" loading="lazy" width="420" height="910"><span>Billar</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-mahjong-900.webp" data-pie="Mahjong"><img src="img/ma-m-mahjong-420.webp" alt="Mahjong" loading="lazy" width="420" height="910"><span>Mahjong</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-sudoku-900.webp" data-pie="Sudoku, también en el reto del día"><img src="img/ma-m-sudoku-420.webp" alt="Sudoku, también en el reto del día" loading="lazy" width="420" height="910"><span>Sudoku</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-hockey-900.webp" data-pie="Hockey de mesa"><img src="img/ma-m-hockey-420.webp" alt="Hockey de mesa" loading="lazy" width="420" height="910"><span>Hockey de mesa</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-burbujas-900.webp" data-pie="Burbujas"><img src="img/ma-m-burbujas-420.webp" alt="Burbujas" loading="lazy" width="420" height="910"><span>Burbujas</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-invasores-900.webp" data-pie="Invasores"><img src="img/ma-m-invasores-420.webp" alt="Invasores" loading="lazy" width="420" height="910"><span>Invasores</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-sala-900.webp" data-pie="La sala: cuatro jugadores conectados"><img src="img/ma-m-sala-420.webp" alt="La sala: cuatro jugadores conectados" loading="lazy" width="420" height="910"><span>La sala</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-bolos-900.webp" data-pie="Bolos"><img src="img/ma-m-bolos-420.webp" alt="Bolos" loading="lazy" width="420" height="910"><span>Bolos</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-klondike-900.webp" data-pie="Solitario Klondike"><img src="img/ma-m-klondike-420.webp" alt="Solitario Klondike" loading="lazy" width="420" height="910"><span>Solitario Klondike</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-brisca-900.webp" data-pie="Brisca, con la baraja española"><img src="img/ma-m-brisca-420.webp" alt="Brisca, con la baraja española" loading="lazy" width="420" height="910"><span>Brisca</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-ajedrez-900.webp" data-pie="Ajedrez"><img src="img/ma-m-ajedrez-420.webp" alt="Ajedrez" loading="lazy" width="420" height="910"><span>Ajedrez</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-minigolf-900.webp" data-pie="Minigolf"><img src="img/ma-m-minigolf-420.webp" alt="Minigolf" loading="lazy" width="420" height="910"><span>Minigolf</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-curling-900.webp" data-pie="Curling"><img src="img/ma-m-curling-420.webp" alt="Curling" loading="lazy" width="420" height="910"><span>Curling</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-topos-900.webp" data-pie="Topos"><img src="img/ma-m-topos-420.webp" alt="Topos" loading="lazy" width="420" height="910"><span>Topos</span></button>
-      <button class="foto" type="button" data-visor data-forma="vertical" data-src="img/ma-m-logros-900.webp" data-pie="Logros, y tus récords en la clasificación mundial"><img src="img/ma-m-logros-420.webp" alt="Logros, y tus récords en la clasificación mundial" loading="lazy" width="420" height="910"><span>Logros</span></button>
-<!--/CARRUSEL-MA-->
-    </div>
-
-    <div class="secciones">
-      <div class="secciones-intro">
-        <p class="sobretitulo revelar">Qué hay dentro</p>
-        <h3 class="revelar"><b data-contar="134">134</b> juegos en 12 secciones</h3>
-        <p class="revelar">Toca una sección para ver sus juegos. Todo en 3D de juguete y a pantalla completa.</p>
-      </div>
-      <!--SECCIONES-MA-->
-      <div class="pestanas revelar" role="tablist" aria-label="Secciones de juegos">
-        <button role="tab" aria-selected="true" aria-controls="p-recreativos" id="t-recreativos" style="--c:#ec407a">Recreativos</button>
-        <button role="tab" aria-selected="false" aria-controls="p-deportes" id="t-deportes" style="--c:#43a047" tabindex="-1">Deportes</button>
-        <button role="tab" aria-selected="false" aria-controls="p-peques" id="t-peques" style="--c:#8e5bd6" tabindex="-1">Peques</button>
-        <button role="tab" aria-selected="false" aria-controls="p-aprender" id="t-aprender" style="--c:#f39c12" tabindex="-1">Aprender</button>
-        <button role="tab" aria-selected="false" aria-controls="p-lapiz" id="t-lapiz" style="--c:#2f7fd1" tabindex="-1">Lápiz y papel</button>
-        <button role="tab" aria-selected="false" aria-controls="p-tablero" id="t-tablero" style="--c:#e2533d" tabindex="-1">Tablero</button>
-        <button role="tab" aria-selected="false" aria-controls="p-asiaticos" id="t-asiaticos" style="--c:#b8323a" tabindex="-1">Asiáticos</button>
-        <button role="tab" aria-selected="false" aria-controls="p-solitarios" id="t-solitarios" style="--c:#1e8f5a" tabindex="-1">Solitarios</button>
-        <button role="tab" aria-selected="false" aria-controls="p-cartas" id="t-cartas" style="--c:#c08a00" tabindex="-1">Cartas</button>
-        <button role="tab" aria-selected="false" aria-controls="p-dados" id="t-dados" style="--c:#e67e22" tabindex="-1">Dados</button>
-        <button role="tab" aria-selected="false" aria-controls="p-clasicos" id="t-clasicos" style="--c:#5468e0" tabindex="-1">Clásicos</button>
-        <button role="tab" aria-selected="false" aria-controls="p-mente" id="t-mente" style="--c:#119c9c" tabindex="-1">Mente</button>
-      </div>
-      <div class="paneles revelar">
-        <ul role="tabpanel" id="p-recreativos" aria-labelledby="t-recreativos" style="--c:#ec407a"><li>Bloques</li><li>Burbujas</li><li>Serpiente</li><li>Ladrillos</li><li>Invasores</li><li>Hockey de mesa</li><li>Saltos</li><li>Carretera</li><li>Topos</li><li>Apila</li><li>Zigzag</li><li>Junta y crecen</li><li>Balanceo con gancho</li><li>Botellas de colores</li><li>Bolos</li><li>Avioneta</li><li class="destacado">VECTOR RUNNER</li></ul>
-        <ul role="tabpanel" id="p-deportes" aria-labelledby="t-deportes" style="--c:#43a047" hidden><li>Minigolf</li><li>Billar</li><li>Futbolín</li><li>Dardos</li><li>Petanca</li><li>Curling</li><li>Penaltis</li><li>Sumo de juguete</li></ul>
-        <ul role="tabpanel" id="p-peques" aria-labelledby="t-peques" style="--c:#8e5bd6" hidden><li>Álbum de pegatinas</li><li>Colorear</li><li>Globos</li><li>Encaja formas</li><li>Laberinto</li><li>Une los puntos</li><li>Música</li><li>Pesca</li><li>Clasifica</li><li>Torre de aros</li><li>Rompecabezas</li><li>La granja</li><li>¿Quién hace...?</li><li>Cocinita</li><li>Contar</li><li>Tres en raya</li><li>Tren de colores</li><li>Mis piezas</li><li>¿De qué color?</li></ul>
-        <ul role="tabpanel" id="p-aprender" aria-labelledby="t-aprender" style="--c:#f39c12" hidden><li>Tablas de multiplicar</li><li>Aprender la hora</li><li>Banderas</li><li>Preguntas en familia</li></ul>
-        <ul role="tabpanel" id="p-lapiz" aria-labelledby="t-lapiz" style="--c:#2f7fd1" hidden><li>Sudoku</li><li>Nonogramas</li><li>Sopa de letras</li><li>Kakuro</li><li>Takuzu</li><li>Hitori</li><li>Apaga las luces</li><li>Tuberías</li><li>Une los colores</li><li>Puentes</li><li>Empuja cajas</li><li>Atasco</li><li>Ahorcado</li><li>Seis intentos</li><li>Anagramas</li><li>Crucigrama</li><li>Cifras</li><li>Letras</li></ul>
-        <ul role="tabpanel" id="p-tablero" aria-labelledby="t-tablero" style="--c:#e2533d" hidden><li>Parchís</li><li>Ajedrez</li><li>Damas</li><li>La oca</li><li>Reversi</li><li>Backgammon</li><li>Cuatro en raya</li><li>Molino</li><li>Mancala</li><li>Hundir la flota</li><li>Damas chinas</li><li>Tres en raya</li><li>Dominó</li></ul>
-        <ul role="tabpanel" id="p-asiaticos" aria-labelledby="t-asiaticos" style="--c:#b8323a" hidden><li>Mahjong</li><li>Enlaza</li><li>Gomoku</li><li>Go</li><li>Xiangqi</li><li>Ajedrez japonés</li><li>Cartas de flores</li><li>Selva</li><li>Serpientes y escaleras</li><li>Tangram</li><li>Yut Nori</li></ul>
-        <ul role="tabpanel" id="p-solitarios" aria-labelledby="t-solitarios" style="--c:#1e8f5a" hidden><li>Klondike</li><li>Carta Blanca</li><li>Spider</li><li>Pirámide</li><li>Golf</li><li>Tres picos</li></ul>
-        <ul role="tabpanel" id="p-cartas" aria-labelledby="t-cartas" style="--c:#c08a00" hidden><li>Brisca</li><li>Chinchón</li><li>Tute</li><li>Escoba</li><li>Cinquillo</li><li>Mus</li><li>Texas Hold&#x27;em</li><li>Short Deck</li><li>Crazy Pineapple</li><li>Omaha</li><li>Omaha de 5 cartas</li><li>Póker de 5 cartas</li><li>Stud de 7 cartas</li><li>Stud de 5 cartas</li><li>Razz</li><li>Póker solitario</li></ul>
-        <ul role="tabpanel" id="p-dados" aria-labelledby="t-dados" style="--c:#e67e22" hidden><li>Generala</li><li>Póker de dados</li><li>Diez mil</li><li>Mentiroso</li><li>Cierra la caja</li><li>Cerdo</li></ul>
-        <ul role="tabpanel" id="p-clasicos" aria-labelledby="t-clasicos" style="--c:#5468e0" hidden><li>Buscaminas</li><li>2048</li><li>Bingo</li><li>Puzle deslizante</li><li>Parejas</li><li>Descifra el código</li></ul>
-        <ul role="tabpanel" id="p-mente" aria-labelledby="t-mente" style="--c:#119c9c" hidden><li>Flechas</li><li>Bloques en rejilla</li><li>Ordena estantes</li><li>Tornillos de colores</li><li>Construye</li><li>Memoria de casillas</li><li>¿Cuál es distinto?</li><li>Busca las diferencias</li><li>Test psicotécnico</li><li>N atrás</li></ul>
-      </div>
-<!--/SECCIONES-MA-->
-    </div>
-
-    <div class="ruleta revelar" id="ruleta">
-      <div class="ruleta-texto">
-        <p class="sobretitulo">¿No sabes a qué jugar?</p>
-        <h3>Gira la ruleta.</h3>
-        <p>Te elige uno de los juegos de Modo Avión. Cada uno que te sale nuevo cuenta: ¿los descubres todos?</p>
-        <p class="ruleta-progreso"><span data-cuenta>0 de 0 descubiertos</span></p>
-        <div class="ruleta-barra"><i data-barra></i></div>
-      </div>
-      <div class="ruleta-maquina">
-        <div class="ruleta-ventana" aria-live="polite">
-          <span class="ruleta-nombre" data-nombre>¿?</span>
-          <span class="ruleta-seccion" data-seccion>134 juegos</span>
-        </div>
-        <button class="boton boton-oro" type="button" data-girar>Girar la ruleta</button>
-        <span class="ruleta-nuevo" data-nuevo hidden>¡Nuevo descubrimiento!</span>
-      </div>
-    </div>
-
-    <div class="ventajas">
-      <article class="ventaja revelar" style="--c:#2f7fd1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/></svg>
-        <h4>Jugad juntos, sin internet</h4>
-        <p>De 2 a 4, cada uno en su móvil, tablet u ordenador, en la misma wifi. Parchís, cartas y pókers por turnos, futbolín entre dos móviles o la misma partida para todos con la clasificación a la vista.</p>
-      </article>
-      <article class="ventaja revelar" style="--c:#c08a00">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
-        <h4>Clasificación mundial</h4>
-        <p>Tus récords de VECTOR RUNNER, del reto del día y de los recreativos, con tu nombre y tu bandera, junto a los de todo el mundo. Se quita en los ajustes.</p>
-      </article>
-      <article class="ventaja revelar" style="--c:#e2533d">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <h4>Un reto cada día</h4>
-        <p>Tres retos nuevos cada día (un sudoku, un mahjong y un puzle de lápiz), los mismos para todos, con racha de días seguidos y 16 logros.</p>
-      </article>
-      <article class="ventaja revelar" style="--c:#119c9c">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0Z"/></svg>
-        <h4>Un profesor con IA</h4>
-        <p>Una pequeña inteligencia artificial, dentro del juego y sin internet, elige al acabar el consejo que mejor encaja con tu partida. Y el copiloto te echa una mano si te atascas.</p>
-      </article>
-      <article class="ventaja revelar" style="--c:#8e5bd6">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
-        <h4>Gratis para probar</h4>
-        <p>24 juegos abiertos y una partida de prueba de cada uno de los demás. Si te gusta, una sola compra abre los 134 para siempre. Sin suscripciones.</p>
-      </article>
-      <article class="ventaja revelar" style="--c:#43a047">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg>
-        <h4>Sin conexión de verdad</h4>
-        <p>Sin anuncios y sin cuentas. Jugando en red, los aparatos se hablan directamente por vuestra wifi, sin servidores, con un chat que solo veis vosotros y que se puede quitar.</p>
-      </article>
-    </div>
-
-    <div class="red" id="jugar-en-red">
-      <div class="red-dibujo revelar">
-        <span class="red-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Sin internet · Sin datos</span>
-        <svg viewBox="0 0 400 290" role="img" aria-label="Un móvil comparte su zona wifi y otros dos móviles y un portátil se conectan a él">
-          <path class="enlace" d="M200 178Q120 182 62 198"/>
-          <path class="enlace" d="M200 178V212"/>
-          <path class="enlace" d="M200 178Q280 182 338 198"/>
-          <g class="onda-grupo">
-            <path class="onda o3" d="M172.4 32.9A36 36 0 0 1 227.6 32.9"/>
-            <path class="onda o2" d="M181.6 40.6A24 24 0 0 1 218.4 40.6"/>
-            <path class="onda o1" d="M190.8 48.3A12 12 0 0 1 209.2 48.3"/>
-            <circle cx="200" cy="56" r="3.5" fill="#ffc43d"/>
-          </g>
-          <rect class="aparato principal" x="168" y="62" width="64" height="112" rx="13"/>
-          <rect class="pantalla" x="176" y="73" width="48" height="88" rx="5"/>
-          <rect class="aparato" x="40" y="200" width="44" height="78" rx="10"/>
-          <rect class="pantalla" x="46" y="208" width="32" height="60" rx="4"/>
-          <rect class="aparato" x="316" y="200" width="44" height="78" rx="10"/>
-          <rect class="pantalla" x="322" y="208" width="32" height="60" rx="4"/>
-          <rect class="aparato" x="158" y="214" width="84" height="54" rx="6"/>
-          <rect class="pantalla" x="165" y="221" width="70" height="40" rx="3"/>
-          <path class="aparato" d="M146 270h108l-8 9h-92Z"/>
-          <g class="numero"><circle cx="240" cy="70" r="12"/><text x="240" y="70">1</text></g>
-          <g class="numero n2"><circle cx="90" cy="204" r="11"/><text x="90" y="204">2</text></g>
-          <g class="numero n2"><circle cx="248" cy="218" r="11"/><text x="248" y="218">2</text></g>
-          <g class="numero n2"><circle cx="366" cy="204" r="11"/><text x="366" y="204">2</text></g>
-        </svg>
-      </div>
-      <div class="red-texto">
-        <p class="sobretitulo revelar">Jugar en red</p>
-        <h3 class="revelar">Solo hace falta un móvil.</h3>
-        <p class="revelar">Para jugar juntos no necesitáis internet: vale el router de casa aunque no tenga conexión, o uno de los móviles hace de wifi y los demás se conectan a él. Los aparatos se hablan directamente, sin servidores, sin cuentas y sin gastar datos.</p>
-        <ol class="pasos revelar">
-          <li><b>Uno enciende la zona wifi de su móvil</b>Es el punto de acceso de los ajustes del móvil. En Android, el propio juego tiene un botón que te lleva ahí.</li>
-          <li><b>Los demás se conectan a esa wifi</b>Desde su móvil, tablet u ordenador, como a cualquier otra wifi.</li>
-          <li><b>Uno crea la partida y los demás se unen</b>La partida aparece sola en «Partidas cerca»: se toca y a jugar. De 2 a 4 jugadores, cada uno con su nombre.</li>
-        </ol>
-        <p class="red-nota revelar">¿Estáis en casa? Vuestra wifi también vale, aunque no tenga internet.</p>
-      </div>
-    </div>
-
-    <div class="ma-pc" data-grupo="ma-pc">
-      <button class="portatil revelar" type="button" data-visor data-src="img/ma-pc-portada-1920.webp" data-pie="Modo Avión y Viajes en el ordenador, a pantalla completa" aria-label="Ver en grande Modo Avión y Viajes en el ordenador">
-        <span class="portatil-pantalla"><img src="img/ma-pc-portada-1280.webp" alt="Modo Avión y Viajes en un ordenador, a pantalla completa" loading="lazy" width="1280" height="720"></span>
-        <span class="portatil-base"></span>
-      </button>
-      <div class="ma-pc-texto">
-        <p class="sobretitulo revelar">En cualquier pantalla</p>
-        <h3 class="revelar">Del móvil al ordenador, sin perder la partida.</h3>
-        <p class="revelar">En vertical en el móvil y aprovechando todo el ancho en la tablet y el ordenador. La partida se guarda sola, con estadísticas y récords, en diez idiomas y con modo oscuro.</p>
-        <div class="botones revelar">
-          <a class="boton boton-azul" href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener">Descargar para Windows</a>
-          <a class="boton boton-claro" href="https://jmagesp.github.io/modoavion/manual/">Leer el manual</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CLASIFICACIÓN MUNDIAL ===================== -->
-<section class="clasif" id="clasificacion">
-  <div class="contenedor clasif-dentro">
-    <div class="clasif-texto">
-      <p class="etiqueta etiqueta-oscura revelar"><span class="punto punto-rosa"></span> En directo · Clasificación mundial</p>
-      <h2 class="revelar">¿Quién es el mejor <em class="brillo">del mundo</em>?</h2>
-      <p class="clasif-desc revelar">Jugadores de todo el mundo, cada uno con su bandera: los récords de Modo Avión y Viajes (VECTOR RUNNER, el reto del día y los recreativos) y los mejores pilotos de Eaglebolt en Fácil, Normal y Difícil. Ponte un nombre en el juego y sal tú también.</p>
-      <a class="clasif-eb revelar" href="eaglebolt/clasificacion/#l=es">
-        <img src="img/eb-icon.png" alt="" width="44" height="44" loading="lazy">
-        <span class="clasif-eb-texto"><b>Eaglebolt</b>: los mejores pilotos del mundo, con su fase y su avión.</span>
-        <span class="pill pill-verde">En directo</span>
+    <div class="inicio-cartas">
+      <a class="cartucho c-eb entra" href="#eaglebolt" data-ir="eaglebolt" data-tema="eaglebolt">
+        <span class="cartucho-arte"><img src="img/eb-arte-cerezos-960.webp" alt="Dos cazas sobrevuelan el valle de cerezos al atardecer en Eaglebolt" width="960" height="540"></span>
+        <span class="cartucho-brillo"></span>
+        <span class="cartucho-sello">Versión 3.1</span>
+        <span class="cartucho-pie">
+          <img class="cartucho-icono" src="img/eb-icon.png" alt="" width="64" height="64">
+          <span class="cartucho-nombre"><strong>Eaglebolt</strong><small>Combate aéreo arcade en 3D</small></span>
+          <span class="cartucho-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span>
+        </span>
       </a>
-      <div class="botones revelar">
-        <a class="boton boton-oro" href="clasificacion/#l=es">Ver la clasificación <span aria-hidden="true">→</span></a>
+      <a class="cartucho c-ma entra" href="#modo-avion" data-ir="modo-avion" data-tema="modo-avion">
+        <span class="cartucho-arte"><img src="img/ma-key-960.webp" alt="Una avioneta de juguete vuela sobre el mar, un tren y una carretera en Modo Avión y Viajes" width="960" height="540"></span>
+        <span class="cartucho-brillo"></span>
+        <span class="cartucho-sello">134 juegos</span>
+        <span class="cartucho-pie">
+          <img class="cartucho-icono" src="img/ma-icon.png" alt="" width="64" height="64">
+          <span class="cartucho-nombre"><strong>Modo Avión y Viajes</strong><small>Para jugar sin conexión</small></span>
+          <span class="cartucho-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </div>
+  <!-- Los primeros de las dos clasificaciones, en directo (js/vivo.js) -->
+  <a class="cinta entra" href="#clasificacion" data-ir="clasificacion">
+    <span class="cinta-etq"><span class="punto"></span>En directo</span>
+    <span class="cinta-ventana"><span class="cinta-pista" id="cinta-pista">La clasificación mundial de los dos juegos, en directo: ¿quién va primero?</span></span>
+    <svg class="cinta-ir" aria-hidden="true"><use href="#i-flecha"/></svg>
+  </a>
+</section>
+
+<!-- ===================== 2 · EAGLEBOLT ===================== -->
+<section class="pantalla p-juego p-eb" id="eaglebolt" aria-labelledby="h-eb" data-tema="eaglebolt" data-vista="info">
+  <div class="vistas solo-js" role="tablist" aria-label="Qué ver">
+    <button type="button" role="tab" data-vista="info" aria-selected="true">El juego</button>
+    <button type="button" role="tab" data-vista="media" aria-selected="false">Capturas y vídeo</button>
+  </div>
+  <div class="juego">
+    <div class="juego-media" data-de="media">
+      <div class="escena solo-js" id="escena-eb" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Capturas y vídeo de Eaglebolt">
+        <div class="escena-marco">
+          <img class="escena-img" alt="" width="1600" height="900" decoding="async">
+          <video class="escena-video" preload="none" playsinline controls poster="img/eb-video-poster.webp" hidden><source src="video/eaglebolt-volcan.mp4" type="video/mp4"></video>
+          <button class="escena-play" type="button" hidden aria-label="Reproducir el vídeo"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <p class="escena-pie"><b class="escena-titulo"></b> <span class="escena-texto"></span></p>
+        <button class="flecha ant" type="button" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <button class="flecha sig" type="button" aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+        <button class="escena-grande" type="button" aria-label="Ver en grande" title="Ver en grande"><svg aria-hidden="true"><use href="#i-ampliar"/></svg></button>
+        <span class="escena-cuenta"></span>
+        <span class="escena-reloj" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="filtros solo-js" role="group" aria-label="Filtrar las capturas" data-desliza>
+        <button type="button" data-cat="todo" aria-pressed="true">Todo</button>
+        <button type="button" data-cat="video" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>Vídeo</button>
+        <button type="button" data-cat="accion" aria-pressed="false">Acción</button>
+        <button type="button" data-cat="jefes" aria-pressed="false">Jefes</button>
+        <button type="button" data-cat="mundos" aria-pressed="false">Mundos</button>
+        <button type="button" data-cat="hangar" aria-pressed="false">Hangar</button>
+      </div>
+      <div class="tira" id="tira-eb" data-desliza>
+        <a class="tira-item tira-video" href="video/eaglebolt-volcan.mp4" data-cat="video" data-video data-titulo="El volcán y su nave nodriza" data-texto="Un ovni gigante con un láser que barre la pantalla. Y es solo uno de los quince jefes."><img src="img/eb-video-poster.webp" alt="El volcán y su nave nodriza" width="540" height="960" loading="lazy"><span class="tira-play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></a>
+        <a class="tira-item" href="img/eb-g-combo-1600.webp" data-cat="accion" data-clave="combo" data-titulo="Combos de hasta x5" data-texto="Encadena derribos sin parar: cada racha multiplica los puntos."><img src="img/eb-g-combo-800.webp" alt="Combos de hasta x5" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-jefe-1600.webp" data-cat="jefes" data-clave="jefe" data-titulo="¡Jefe a la vista!" data-texto="El zepelín de guerra del desierto, el primero de los quince jefes."><img src="img/eb-g-jefe-800.webp" alt="¡Jefe a la vista!" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-furia-1600.webp" data-cat="jefes" data-clave="furia" data-titulo="Se enfurece" data-texto="A media vida el jefe ruge, pierde la armadura y ataca mucho más seguido."><img src="img/eb-g-furia-800.webp" alt="Se enfurece" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-islas-1600.webp" data-cat="mundos" data-clave="islas" data-titulo="Islas flotantes" data-texto="Cascadas que caen al vacío, de noche."><img src="img/eb-g-islas-800.webp" alt="Islas flotantes" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-hidroavion-1600.webp" data-cat="jefes" data-clave="hidroavion" data-titulo="Hidroavión artillado" data-texto="El jefe de las islas flotantes."><img src="img/eb-g-hidroavion-800.webp" alt="Hidroavión artillado" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-dragon-1600.webp" data-cat="jefes" data-clave="dragon" data-titulo="Dragón mecánico" data-texto="El jefe del valle de cerezos: solo le hacen daño los disparos a la cabeza."><img src="img/eb-g-dragon-800.webp" alt="Dragón mecánico" width="800" height="450"></a>
+        <a class="tira-item" href="img/eb-g-oleadas-1600.webp" data-cat="accion" data-clave="oleadas" data-titulo="Oleadas sin respiro" data-texto="Drones, cazas y bombarderos arriba; tanques y cañones abajo."><img src="img/eb-g-oleadas-800.webp" alt="Oleadas sin respiro" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-cerezos-1600.webp" data-cat="mundos" data-clave="cerezos" data-titulo="Valle de cerezos" data-texto="Pagodas y cerezos en flor al pie de las montañas."><img src="img/eb-g-cerezos-800.webp" alt="Valle de cerezos" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-espacio-1600.webp" data-cat="mundos" data-clave="espacio" data-titulo="Borde del espacio" data-texto="Combate en órbita, entre asteroides."><img src="img/eb-g-espacio-800.webp" alt="Borde del espacio" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-satelite-1600.webp" data-cat="jefes" data-clave="satelite" data-titulo="Satélite de combate" data-texto="El jefe del borde del espacio."><img src="img/eb-g-satelite-800.webp" alt="Satélite de combate" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-neon-1600.webp" data-cat="mundos" data-clave="neon" data-titulo="Ciudad de neón" data-texto="Rascacielos de neón de noche y bajo la lluvia. Cada mundo tiene su hora y su tiempo."><img src="img/eb-g-neon-800.webp" alt="Ciudad de neón" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-crucero-1600.webp" data-cat="jefes" data-clave="crucero" data-titulo="Crucero de neón" data-texto="El jefe de la ciudad de neón."><img src="img/eb-g-crucero-800.webp" alt="Crucero de neón" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-monedas-1600.webp" data-cat="accion" data-clave="monedas" data-titulo="Lluvia de monedas" data-texto="Cada derribo suelta monedas para el hangar."><img src="img/eb-g-monedas-800.webp" alt="Lluvia de monedas" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-costa-1600.webp" data-cat="mundos" data-clave="costa" data-titulo="La costa" data-texto="Faros, playas y barcos de guerra que disparan desde el mar."><img src="img/eb-g-costa-800.webp" alt="La costa" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-globo-1600.webp" data-cat="accion" data-clave="globo" data-titulo="El globo del tesoro" data-texto="No ataca y va lleno de monedas: ¡a por él!"><img src="img/eb-g-globo-800.webp" alt="El globo del tesoro" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-caza-1600.webp" data-cat="hangar" data-clave="caza" data-titulo="Caza" data-texto="Cañones y misiles. Uno de los 16 aviones del hangar."><img src="img/eb-g-caza-800.webp" alt="Caza" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-biplano-1600.webp" data-cat="hangar" data-clave="biplano" data-titulo="Biplano" data-texto="Ráfaga rápida, con el vinilo de llamaradas."><img src="img/eb-g-biplano-800.webp" alt="Biplano" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-platillo-1600.webp" data-cat="hangar" data-clave="platillo" data-titulo="Platillo" data-texto="Cañón de plasma."><img src="img/eb-g-platillo-800.webp" alt="Platillo" width="800" height="450" loading="lazy"></a>
+        <a class="tira-item" href="img/eb-g-nave-1600.webp" data-cat="hangar" data-clave="nave" data-titulo="Nave estelar" data-texto="Rayo en cadena: el último avión del hangar."><img src="img/eb-g-nave-800.webp" alt="Nave estelar" width="800" height="450" loading="lazy"></a>
       </div>
     </div>
-    <!-- Los tres primeros de VECTOR RUNNER, en directo (script.js); sin servidor, se quedan los «¿Tú?». -->
-    <a class="clasif-podio revelar" id="mini-podio" href="clasificacion/#l=es&amp;v=vr" aria-label="Ver la clasificación de VECTOR RUNNER">
-      <span class="cp-titulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg> Ahora en VECTOR RUNNER</span>
-      <span class="cp-escalones">
-        <span class="cp cp1 libre" data-i="0"><span class="cp-corona"></span><span class="cp-avatar">?</span><span class="cp-nick">¿Tú?</span><span class="cp-pais"></span><span class="cp-valor"></span><span class="cp-bloque">1</span></span>
-        <span class="cp cp2 libre" data-i="1"><span class="cp-avatar">?</span><span class="cp-nick">¿Tú?</span><span class="cp-pais"></span><span class="cp-valor"></span><span class="cp-bloque">2</span></span>
-        <span class="cp cp3 libre" data-i="2"><span class="cp-avatar">?</span><span class="cp-nick">¿Tú?</span><span class="cp-pais"></span><span class="cp-valor"></span><span class="cp-bloque">3</span></span>
-      </span>
-    </a>
+
+    <div class="juego-info" data-de="info">
+      <div class="juego-cabeza entra">
+        <img class="juego-icono" src="img/eb-icon.png" alt="" width="72" height="72">
+        <p class="sello"><span class="punto"></span>Versión 3.1 · Android y Windows</p>
+      </div>
+      <h2 class="juego-titulo entra" id="h-eb"><svg class="rayo" aria-hidden="true"><use href="#i-rayo"/></svg>Eaglebolt</h2>
+      <p class="juego-lema entra">Despega y toma el cielo.</p>
+      <p class="juego-desc entra">Un matamarcianos de scroll lateral en 3D con gráficos realistas: esquiva lluvias de balas y derriba oleadas de drones, cazas y bombarderos mientras tanques, robots y barcos te disparan desde abajo.</p>
+      <ul class="datos entra">
+        <li><b data-contar="16">16</b><span>aviones, cada uno con su arma</span></li>
+        <li><b data-contar="15">15</b><span>mundos, cada uno con su jefe</span></li>
+        <li><b data-contar="45">45</b><span>enemigos de aire, tierra y mar</span></li>
+        <li><b data-contar="25">25</b><span>vinilos animados</span></li>
+        <li><b data-contar="34">34</b><span>logros y un reto cada día</span></li>
+        <li><b data-contar="14">14</b><span>idiomas</span></li>
+      </ul>
+      <ul class="rasgos entra">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Campaña de 15 misiones, con dos medallas cada una</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tras cada jefe, una mejora a elegir entre tres cartas</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Una IA que aprende cómo juegas, con lluvia, niebla y tormentas</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dos jugadores en el mismo aparato o por la wifi, sin internet</li>
+      </ul>
+      <div class="tiendas entra">
+        <a class="tienda" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><small>Consíguelo en</small>Google Play</span></a>
+        <a class="tienda" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><small>Descárgalo en</small>Microsoft Store</span></a>
+      </div>
+      <div class="atajos entra">
+        <a href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Manual del jugador</a>
+        <a href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Privacidad</a>
+        <a href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación mundial</a>
+      </div>
+      <p class="juego-nota entra">Gratis y sin anuncios. Se juega entero sin pagar: todo se gana jugando.</p>
+    </div>
   </div>
 </section>
 
-<!-- ===================== TODO A MANO ===================== -->
-<section class="ayuda" id="ayuda">
-  <div class="contenedor">
-    <p class="sobretitulo revelar" style="text-align:center">Todo a mano</p>
-    <h2 class="revelar">Descargas, manuales y privacidad.</h2>
-    <p class="revelar">Lo que necesitas de cada juego, a un toque.</p>
-    <div class="ayuda-juegos">
-      <article class="ayuda-juego ayuda-eb revelar" data-inclina>
-        <header>
-          <img src="img/eb-icon.png" alt="" width="64" height="64" loading="lazy">
-          <div><h3>Eaglebolt</h3><p>Combate aéreo en 3D · versión 3.1</p></div>
-        </header>
-        <div class="ayuda-botones">
-          <a class="ayuda-boton principal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Google Play</b><small>Para Android, gratis</small></span></a>
-          <a class="ayuda-boton" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>Para Windows, gratis</small></span></a>
-          <a class="ayuda-boton" href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>Manual del jugador</b><small>Controles, jefes y aviones</small></span></a>
-          <a class="ayuda-boton" href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>Sin cuentas ni datos personales</small></span></a>
-          <a class="ayuda-boton" href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación mundial</b><small>En directo</small></span></a>
+<!-- ===================== 3 · MODO AVIÓN Y VIAJES ===================== -->
+<section class="pantalla p-juego p-ma" id="modo-avion" aria-labelledby="h-ma" data-tema="modo-avion" data-vista="info">
+  <div class="vistas solo-js" role="tablist" aria-label="Qué ver">
+    <button type="button" role="tab" data-vista="info" aria-selected="true">El juego</button>
+    <button type="button" role="tab" data-vista="media" aria-selected="false">Capturas</button>
+  </div>
+  <div class="juego juego-invertido">
+    <div class="juego-info" data-de="info">
+      <div class="juego-cabeza entra">
+        <img class="juego-icono" src="img/ma-icon.png" alt="" width="72" height="72">
+        <p class="sello sello-claro"><span class="punto"></span>Versión 1.1 · Android y Windows</p>
+      </div>
+      <h2 class="juego-titulo entra" id="h-ma">Modo Avión <span>y Viajes</span></h2>
+      <p class="juego-lema entra">134 juegos para cuando no hay conexión.</p>
+
+      <div class="subpestanas solo-js entra" role="tablist" aria-label="Sobre Modo Avión y Viajes">
+        <button type="button" role="tab" id="st-resumen" aria-controls="ma-resumen" aria-selected="true">Resumen</button>
+        <button type="button" role="tab" id="st-juegos" aria-controls="ma-juegos" aria-selected="false" tabindex="-1">Los 134 juegos</button>
+        <button type="button" role="tab" id="st-red" aria-controls="jugar-en-red" aria-selected="false" tabindex="-1">Jugar en red</button>
+      </div>
+      <div class="subpaneles entra">
+        <div class="subpanel" role="tabpanel" id="ma-resumen" aria-labelledby="st-resumen">
+          <p class="juego-desc">En el avión, en el tren, en el coche o en casa. Sin internet, sin anuncios y sin cuentas, todo en 3D de juguete y a pantalla completa.</p>
+          <ul class="ventajas">
+            <li style="--c:#4fa3ff"><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>Juntos sin internet</b><span>De 2 a 4, cada uno en su aparato, en la misma wifi.</span></li>
+            <li style="--c:#ffc43d"><svg aria-hidden="true"><use href="#i-copa"/></svg><b>Clasificación mundial</b><span>VECTOR RUNNER, el reto del día y los recreativos.</span></li>
+            <li style="--c:#ff6b5a"><svg aria-hidden="true"><use href="#i-calendario"/></svg><b>Tres retos cada día</b><span>Los mismos para todos, con racha y 16 logros.</span></li>
+            <li style="--c:#2fd6c6"><svg aria-hidden="true"><use href="#i-chispa"/></svg><b>Un profesor con IA</b><span>Te aconseja al acabar, sin internet. Y un copiloto.</span></li>
+            <li style="--c:#b08cff"><svg aria-hidden="true"><use href="#i-regalo"/></svg><b>Gratis para probar</b><span>24 juegos abiertos; una sola compra abre los 134.</span></li>
+            <li style="--c:#3ee08f"><svg aria-hidden="true"><use href="#i-escudo"/></svg><b>Sin anuncios ni cuentas</b><span>Ni servidores: los aparatos se hablan por la wifi.</span></li>
+          </ul>
         </div>
-      </article>
-      <article class="ayuda-juego ayuda-ma revelar" data-inclina>
-        <header>
-          <img src="img/ma-icon.png" alt="" width="64" height="64" loading="lazy">
-          <div><h3>Modo Avión y Viajes</h3><p>134 juegos sin conexión · versión 1.1</p></div>
-        </header>
-        <div class="ayuda-botones">
-          <a class="ayuda-boton principal" href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Google Play</b><small>Para Android, gratis para probar</small></span></a>
-          <a class="ayuda-boton" href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>Para Windows</small></span></a>
-          <a class="ayuda-boton" href="https://jmagesp.github.io/modoavion/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>Manual</b><small>Cómo se juega, en red y más</small></span></a>
-          <a class="ayuda-boton" href="https://jmagesp.github.io/modoavion/privacidad/"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>En diez idiomas</small></span></a>
-          <a class="ayuda-boton" href="clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación mundial</b><small>En directo</small></span></a>
+
+        <div class="subpanel" role="tabpanel" id="ma-juegos" aria-labelledby="st-juegos">
+          <div class="ruleta solo-js" id="ruleta">
+            <div class="ruleta-ventana" aria-live="polite">
+              <span class="ruleta-nombre" data-nombre>¿A qué juego?</span>
+              <span class="ruleta-seccion" data-seccion>Gira la ruleta y descúbrelos todos</span>
+              <span class="ruleta-nuevo" data-nuevo hidden>¡Nuevo!</span>
+            </div>
+            <div class="ruleta-lado">
+              <button class="boton boton-fuego boton-peq" type="button" data-girar><svg aria-hidden="true"><use href="#i-dado"/></svg>Girar</button>
+              <span class="ruleta-cuenta" data-cuenta></span>
+              <span class="barra-progreso"><i data-barra></i></span>
+            </div>
+          </div>
+          <div class="secciones solo-js" role="group" aria-label="Secciones" data-desliza>
+            <button type="button" data-sec="0" aria-pressed="true" style="--c:#ec407a">Recreativos<small>17</small></button>
+            <button type="button" data-sec="1" aria-pressed="false" style="--c:#43a047">Deportes<small>8</small></button>
+            <button type="button" data-sec="2" aria-pressed="false" style="--c:#8e5bd6">Peques<small>19</small></button>
+            <button type="button" data-sec="3" aria-pressed="false" style="--c:#f39c12">Aprender<small>4</small></button>
+            <button type="button" data-sec="4" aria-pressed="false" style="--c:#2f7fd1">Lápiz y papel<small>18</small></button>
+            <button type="button" data-sec="5" aria-pressed="false" style="--c:#e2533d">Tablero<small>13</small></button>
+            <button type="button" data-sec="6" aria-pressed="false" style="--c:#b8323a">Asiáticos<small>11</small></button>
+            <button type="button" data-sec="7" aria-pressed="false" style="--c:#1e8f5a">Solitarios<small>6</small></button>
+            <button type="button" data-sec="8" aria-pressed="false" style="--c:#c08a00">Cartas<small>16</small></button>
+            <button type="button" data-sec="9" aria-pressed="false" style="--c:#e67e22">Dados<small>6</small></button>
+            <button type="button" data-sec="10" aria-pressed="false" style="--c:#5468e0">Clásicos<small>6</small></button>
+            <button type="button" data-sec="11" aria-pressed="false" style="--c:#119c9c">Mente<small>10</small></button>
+          </div>
+          <div class="lista-juegos" id="lista-juegos">
+            <ul class="juegos-sec" data-sec="0" style="--c:#ec407a" aria-label="Recreativos"><li>Bloques</li><li>Burbujas</li><li>Serpiente</li><li>Ladrillos</li><li>Invasores</li><li>Hockey de mesa</li><li>Saltos</li><li>Carretera</li><li>Topos</li><li>Apila</li><li>Zigzag</li><li>Junta y crecen</li><li>Balanceo con gancho</li><li>Botellas de colores</li><li>Bolos</li><li>Avioneta</li><li class="destacado">VECTOR RUNNER</li></ul>
+            <ul class="juegos-sec" data-sec="1" style="--c:#43a047" aria-label="Deportes"><li>Minigolf</li><li>Billar</li><li>Futbolín</li><li>Dardos</li><li>Petanca</li><li>Curling</li><li>Penaltis</li><li>Sumo de juguete</li></ul>
+            <ul class="juegos-sec" data-sec="2" style="--c:#8e5bd6" aria-label="Peques"><li>Álbum de pegatinas</li><li>Colorear</li><li>Globos</li><li>Encaja formas</li><li>Laberinto</li><li>Une los puntos</li><li>Música</li><li>Pesca</li><li>Clasifica</li><li>Torre de aros</li><li>Rompecabezas</li><li>La granja</li><li>¿Quién hace...?</li><li>Cocinita</li><li>Contar</li><li>Tres en raya</li><li>Tren de colores</li><li>Mis piezas</li><li>¿De qué color?</li></ul>
+            <ul class="juegos-sec" data-sec="3" style="--c:#f39c12" aria-label="Aprender"><li>Tablas de multiplicar</li><li>Aprender la hora</li><li>Banderas</li><li>Preguntas en familia</li></ul>
+            <ul class="juegos-sec" data-sec="4" style="--c:#2f7fd1" aria-label="Lápiz y papel"><li>Sudoku</li><li>Nonogramas</li><li>Sopa de letras</li><li>Kakuro</li><li>Takuzu</li><li>Hitori</li><li>Apaga las luces</li><li>Tuberías</li><li>Une los colores</li><li>Puentes</li><li>Empuja cajas</li><li>Atasco</li><li>Ahorcado</li><li>Seis intentos</li><li>Anagramas</li><li>Crucigrama</li><li>Cifras</li><li>Letras</li></ul>
+            <ul class="juegos-sec" data-sec="5" style="--c:#e2533d" aria-label="Tablero"><li>Parchís</li><li>Ajedrez</li><li>Damas</li><li>La oca</li><li>Reversi</li><li>Backgammon</li><li>Cuatro en raya</li><li>Molino</li><li>Mancala</li><li>Hundir la flota</li><li>Damas chinas</li><li>Tres en raya</li><li>Dominó</li></ul>
+            <ul class="juegos-sec" data-sec="6" style="--c:#b8323a" aria-label="Asiáticos"><li>Mahjong</li><li>Enlaza</li><li>Gomoku</li><li>Go</li><li>Xiangqi</li><li>Ajedrez japonés</li><li>Cartas de flores</li><li>Selva</li><li>Serpientes y escaleras</li><li>Tangram</li><li>Yut Nori</li></ul>
+            <ul class="juegos-sec" data-sec="7" style="--c:#1e8f5a" aria-label="Solitarios"><li>Klondike</li><li>Carta Blanca</li><li>Spider</li><li>Pirámide</li><li>Golf</li><li>Tres picos</li></ul>
+            <ul class="juegos-sec" data-sec="8" style="--c:#c08a00" aria-label="Cartas"><li>Brisca</li><li>Chinchón</li><li>Tute</li><li>Escoba</li><li>Cinquillo</li><li>Mus</li><li>Texas Hold&#x27;em</li><li>Short Deck</li><li>Crazy Pineapple</li><li>Omaha</li><li>Omaha de 5 cartas</li><li>Póker de 5 cartas</li><li>Stud de 7 cartas</li><li>Stud de 5 cartas</li><li>Razz</li><li>Póker solitario</li></ul>
+            <ul class="juegos-sec" data-sec="9" style="--c:#e67e22" aria-label="Dados"><li>Generala</li><li>Póker de dados</li><li>Diez mil</li><li>Mentiroso</li><li>Cierra la caja</li><li>Cerdo</li></ul>
+            <ul class="juegos-sec" data-sec="10" style="--c:#5468e0" aria-label="Clásicos"><li>Buscaminas</li><li>2048</li><li>Bingo</li><li>Puzle deslizante</li><li>Parejas</li><li>Descifra el código</li></ul>
+            <ul class="juegos-sec" data-sec="11" style="--c:#119c9c" aria-label="Mente"><li>Flechas</li><li>Bloques en rejilla</li><li>Ordena estantes</li><li>Tornillos de colores</li><li>Construye</li><li>Memoria de casillas</li><li>¿Cuál es distinto?</li><li>Busca las diferencias</li><li>Test psicotécnico</li><li>N atrás</li></ul>
+          </div>
         </div>
-      </article>
+
+        <div class="subpanel" role="tabpanel" id="jugar-en-red" aria-labelledby="st-red">
+          <div class="red">
+            <svg class="red-dibujo" viewBox="0 0 400 290" role="img" aria-label="Un móvil comparte su zona wifi y otros dos móviles y un portátil se conectan a él">
+              <path class="enlace" d="M200 178Q120 182 62 198"/>
+              <path class="enlace" d="M200 178V212"/>
+              <path class="enlace" d="M200 178Q280 182 338 198"/>
+              <g class="ondas">
+                <path class="onda o3" d="M172.4 32.9A36 36 0 0 1 227.6 32.9"/>
+                <path class="onda o2" d="M181.6 40.6A24 24 0 0 1 218.4 40.6"/>
+                <path class="onda o1" d="M190.8 48.3A12 12 0 0 1 209.2 48.3"/>
+                <circle cx="200" cy="56" r="3.5"/>
+              </g>
+              <rect class="aparato principal" x="168" y="62" width="64" height="112" rx="13"/>
+              <rect class="pantallita" x="176" y="73" width="48" height="88" rx="5"/>
+              <rect class="aparato" x="40" y="200" width="44" height="78" rx="10"/>
+              <rect class="pantallita" x="46" y="208" width="32" height="60" rx="4"/>
+              <rect class="aparato" x="316" y="200" width="44" height="78" rx="10"/>
+              <rect class="pantallita" x="322" y="208" width="32" height="60" rx="4"/>
+              <rect class="aparato" x="158" y="214" width="84" height="54" rx="6"/>
+              <rect class="pantallita" x="165" y="221" width="70" height="40" rx="3"/>
+              <path class="aparato" d="M146 270h108l-8 9h-92Z"/>
+              <g class="numero"><circle cx="240" cy="70" r="12"/><text x="240" y="70">1</text></g>
+              <g class="numero n2"><circle cx="90" cy="204" r="11"/><text x="90" y="204">2</text></g>
+              <g class="numero n2"><circle cx="248" cy="218" r="11"/><text x="248" y="218">2</text></g>
+              <g class="numero n2"><circle cx="366" cy="204" r="11"/><text x="366" y="204">2</text></g>
+            </svg>
+            <div class="red-texto">
+              <h3>Solo hace falta un móvil.</h3>
+              <p>Para jugar juntos no hace falta internet: uno de los móviles hace de wifi y los demás se conectan a él. Sin servidores, sin cuentas y sin gastar datos.</p>
+              <ol class="pasos">
+                <li><b>Uno enciende la zona wifi de su móvil.</b> En Android, el propio juego te lleva a ese ajuste.</li>
+                <li><b>Los demás se conectan a esa wifi,</b> desde su móvil, tablet u ordenador.</li>
+                <li><b>Uno crea la partida y los demás se unen:</b> aparece sola en «Partidas cerca». De 2 a 4 jugadores.</li>
+              </ol>
+              <p class="red-nota"><svg aria-hidden="true"><use href="#i-sinred"/></svg>¿En casa? Vuestra wifi también vale, aunque no tenga internet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tiendas entra">
+        <a class="tienda" href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><small>Consíguelo en</small>Google Play</span></a>
+        <a class="tienda" href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><small>Descárgalo en</small>Microsoft Store</span></a>
+      </div>
+      <div class="atajos entra">
+        <a href="https://jmagesp.github.io/modoavion/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Manual</a>
+        <a href="https://jmagesp.github.io/modoavion/privacidad/"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Privacidad</a>
+        <a href="clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg>Clasificación mundial</a>
+      </div>
+    </div>
+
+    <div class="juego-media" data-de="media">
+      <div class="aparatos solo-js" role="group" aria-label="Ver en">
+        <button type="button" data-aparato="movil" aria-pressed="true"><svg aria-hidden="true"><use href="#i-movil"/></svg>Móvil</button>
+        <button type="button" data-aparato="pc" aria-pressed="false"><svg aria-hidden="true"><use href="#i-portatil"/></svg>Ordenador</button>
+      </div>
+      <div class="moviles" id="moviles" data-desliza tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Capturas de Modo Avión y Viajes en el móvil">
+        <a class="movil" href="img/ma-m-portada-900.webp" data-clave="portada" data-titulo="La portada: VECTOR RUNNER, los retos de hoy y las secciones"><img src="img/ma-m-portada-420.webp" alt="La portada: VECTOR RUNNER, los retos de hoy y las secciones" width="420" height="910"></a>
+        <a class="movil" href="img/ma-m-poker-900.webp" data-clave="poker" data-titulo="Texas Hold’em, uno de los nueve pókers"><img src="img/ma-m-poker-420.webp" alt="Texas Hold’em, uno de los nueve pókers" width="420" height="910"></a>
+        <a class="movil" href="img/ma-m-red-900.webp" data-clave="red" data-titulo="Avioneta en competición, por la wifi"><img src="img/ma-m-red-420.webp" alt="Avioneta en competición, por la wifi" width="420" height="910"></a>
+        <a class="movil" href="img/ma-m-carretera-900.webp" data-clave="carretera" data-titulo="Carretera, de noche por el pueblo"><img src="img/ma-m-carretera-420.webp" alt="Carretera, de noche por el pueblo" width="420" height="910"></a>
+        <a class="movil" href="img/ma-m-parchis-900.webp" data-clave="parchis" data-titulo="Parchís contra la máquina"><img src="img/ma-m-parchis-420.webp" alt="Parchís contra la máquina" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-futbolin-900.webp" data-clave="futbolin" data-titulo="Futbolín"><img src="img/ma-m-futbolin-420.webp" alt="Futbolín" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-billar-900.webp" data-clave="billar" data-titulo="Billar"><img src="img/ma-m-billar-420.webp" alt="Billar" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-mahjong-900.webp" data-clave="mahjong" data-titulo="Mahjong"><img src="img/ma-m-mahjong-420.webp" alt="Mahjong" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-sudoku-900.webp" data-clave="sudoku" data-titulo="Sudoku, también en el reto del día"><img src="img/ma-m-sudoku-420.webp" alt="Sudoku, también en el reto del día" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-hockey-900.webp" data-clave="hockey" data-titulo="Hockey de mesa"><img src="img/ma-m-hockey-420.webp" alt="Hockey de mesa" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-burbujas-900.webp" data-clave="burbujas" data-titulo="Burbujas"><img src="img/ma-m-burbujas-420.webp" alt="Burbujas" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-invasores-900.webp" data-clave="invasores" data-titulo="Invasores"><img src="img/ma-m-invasores-420.webp" alt="Invasores" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-sala-900.webp" data-clave="sala" data-titulo="La sala: cuatro jugadores conectados"><img src="img/ma-m-sala-420.webp" alt="La sala: cuatro jugadores conectados" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-bolos-900.webp" data-clave="bolos" data-titulo="Bolos"><img src="img/ma-m-bolos-420.webp" alt="Bolos" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-klondike-900.webp" data-clave="klondike" data-titulo="Solitario Klondike"><img src="img/ma-m-klondike-420.webp" alt="Solitario Klondike" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-brisca-900.webp" data-clave="brisca" data-titulo="Brisca, con la baraja española"><img src="img/ma-m-brisca-420.webp" alt="Brisca, con la baraja española" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-ajedrez-900.webp" data-clave="ajedrez" data-titulo="Ajedrez"><img src="img/ma-m-ajedrez-420.webp" alt="Ajedrez" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-minigolf-900.webp" data-clave="minigolf" data-titulo="Minigolf"><img src="img/ma-m-minigolf-420.webp" alt="Minigolf" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-curling-900.webp" data-clave="curling" data-titulo="Curling"><img src="img/ma-m-curling-420.webp" alt="Curling" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-topos-900.webp" data-clave="topos" data-titulo="Topos"><img src="img/ma-m-topos-420.webp" alt="Topos" width="420" height="910" loading="lazy"></a>
+        <a class="movil" href="img/ma-m-logros-900.webp" data-clave="logros" data-titulo="Logros, y tus récords en la clasificación mundial"><img src="img/ma-m-logros-420.webp" alt="Logros, y tus récords en la clasificación mundial" width="420" height="910" loading="lazy"></a>
+      </div>
+      <div class="moviles-pie solo-js">
+        <button class="flecha ant" type="button" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <p class="moviles-texto" aria-live="polite"></p>
+        <button class="flecha sig" type="button" aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+      </div>
+      <a class="portatil" id="portatil" href="img/ma-pc-portada-1920.webp" data-titulo="En el ordenador," data-texto="a pantalla completa y aprovechando todo el ancho.">
+        <span class="portatil-pantalla"><img src="img/ma-pc-portada-1280.webp" alt="Modo Avión y Viajes en un ordenador, a pantalla completa" width="1280" height="720" loading="lazy"></span>
+        <span class="portatil-base"></span>
+        <span class="portatil-texto"><b>En el ordenador,</b> a pantalla completa y aprovechando todo el ancho.</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ===================== EN COMÚN ===================== -->
-<section class="comun" id="comun">
-  <div class="contenedor">
-    <p class="sobretitulo revelar">Lo que tienen en común</p>
-    <h2 class="revelar">Hechos con cariño, <em class="brillo">sin trampas</em>.</h2>
-    <div class="promesas">
-      <article class="promesa revelar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
-        <h4>Sin anuncios</h4>
-        <p>Nada que interrumpa la partida. Ni banners, ni vídeos obligatorios.</p>
-      </article>
-      <article class="promesa revelar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-11.3-3.8M2 2l20 20"/></svg>
-        <h4>Sin conexión</h4>
-        <p>Se juegan en el avión, en el metro o en mitad del campo. Ni para jugar juntos hace falta internet: basta una wifi.</p>
-      </article>
-      <article class="promesa revelar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-        <h4>Hechos a mano</h4>
-        <p>Programados desde cero en C++ con raylib, con su propio motor 3D y sus sonidos sintetizados.</p>
-      </article>
-      <article class="promesa revelar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
-        <h4>Para todo el mundo</h4>
-        <p>Hasta 14 idiomas, del español al chino o al árabe, en el móvil, la tablet y el ordenador.</p>
-      </article>
+<!-- ===================== 4 · CLASIFICACIÓN MUNDIAL ===================== -->
+<section class="pantalla p-clasif" id="clasificacion" aria-labelledby="h-clasif" data-tema="clasificacion" data-vista="ma">
+  <div class="clasif-cabeza">
+    <div>
+      <p class="chip entra"><span class="punto"></span>En directo <span class="vivo-estado" id="vivo-estado"></span></p>
+      <h2 class="entra" id="h-clasif">¿Quién es el mejor <span class="degradado-oro">del mundo</span>?</h2>
+      <p class="clasif-desc entra">Jugadores de todo el mundo, cada uno con su bandera. Ponte un nombre en el juego y sal tú también.</p>
     </div>
-
-    <div class="final revelar">
-      <h3>¿Listo para despegar?</h3>
-      <p>Los dos ya están en las tiendas, para Android y Windows. Elige tu cielo.</p>
-      <div class="botones">
-        <a class="boton boton-oro" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Eaglebolt en Google Play</a>
-        <a class="boton boton-cristal" href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">Eaglebolt en Microsoft Store</a>
-      </div>
-      <div class="botones">
-        <a class="boton boton-azul" href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener">Modo Avión en Google Play</a>
-        <a class="boton boton-cristal" href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener">Modo Avión en Microsoft Store</a>
-      </div>
+    <div class="segmentos solo-js entra" id="periodos" role="group" aria-label="Periodo">
+      <button type="button" data-periodo="todo" aria-pressed="true">Siempre</button>
+      <button type="button" data-periodo="mes" aria-pressed="false">Este mes</button>
+      <button type="button" data-periodo="semana" aria-pressed="false">Esta semana</button>
     </div>
   </div>
+  <div class="vistas solo-js" role="tablist" aria-label="Juego">
+    <button type="button" role="tab" data-vista="ma" aria-selected="true">Modo Avión</button>
+    <button type="button" role="tab" data-vista="eb" aria-selected="false">Eaglebolt</button>
+  </div>
+  <div class="tablones">
+    <article class="tablon t-ma entra" data-de="ma" data-juego="ma" aria-labelledby="h-tma">
+      <header class="tablon-cabeza">
+        <img src="img/ma-icon.png" alt="" width="44" height="44" loading="lazy">
+        <h3 id="h-tma">Modo Avión y Viajes</h3>
+        <div class="tablon-pestanas solo-js" role="group" aria-label="Tabla">
+          <button type="button" data-tabla="vectorrunner" aria-pressed="true">VECTOR RUNNER</button>
+          <button type="button" data-tabla="jugadores" aria-pressed="false">Jugadores</button>
+        </div>
+      </header>
+      <div class="podio solo-js"></div>
+      <ol class="filas solo-js"></ol>
+      <p class="tablon-aviso solo-js" hidden></p>
+      <a class="tablon-mas" href="clasificacion/#l=es" data-base="clasificacion/#l=es">Ver toda la clasificación <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </article>
+    <article class="tablon t-eb entra" data-de="eb" data-juego="eb" aria-labelledby="h-teb">
+      <header class="tablon-cabeza">
+        <img src="img/eb-icon.png" alt="" width="44" height="44" loading="lazy">
+        <h3 id="h-teb">Eaglebolt</h3>
+        <div class="tablon-pestanas solo-js" role="group" aria-label="Dificultad">
+          <button type="button" data-tabla="0" aria-pressed="false">Fácil</button>
+          <button type="button" data-tabla="1" aria-pressed="true">Normal</button>
+          <button type="button" data-tabla="2" aria-pressed="false">Difícil</button>
+        </div>
+      </header>
+      <div class="podio solo-js"></div>
+      <ol class="filas solo-js"></ol>
+      <p class="tablon-aviso solo-js" hidden></p>
+      <a class="tablon-mas" href="eaglebolt/clasificacion/#l=es" data-base="eaglebolt/clasificacion/#l=es">Ver toda la clasificación <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </article>
+  </div>
+  <p class="clasif-pie entra"><svg aria-hidden="true"><use href="#i-mundo"/></svg>Es voluntario y solo sale el nombre que elijas, con tu país. Se quita desde el propio juego.</p>
+</section>
+
+<!-- ===================== 5 · TODO A MANO ===================== -->
+<section class="pantalla p-ayuda" id="ayuda" aria-labelledby="h-ayuda" data-tema="ayuda" data-vista="eb">
+  <div class="ayuda-cabeza">
+    <h2 class="entra" id="h-ayuda">Todo a mano</h2>
+    <p class="entra">Descargas, manuales y privacidad de cada juego, a un toque.</p>
+  </div>
+  <div class="vistas solo-js" role="tablist" aria-label="Juego">
+    <button type="button" role="tab" data-vista="eb" aria-selected="true">Eaglebolt</button>
+    <button type="button" role="tab" data-vista="ma" aria-selected="false">Modo Avión</button>
+  </div>
+  <div class="ayuda-juegos">
+    <article class="ayuda-juego a-eb entra" data-de="eb">
+      <header>
+        <img src="img/eb-icon.png" alt="" width="56" height="56" loading="lazy">
+        <div><h3>Eaglebolt</h3><p>Combate aéreo en 3D · versión 3.1</p></div>
+      </header>
+      <div class="ayuda-botones">
+        <a class="principal" href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>Para Android, gratis</small></span></a>
+        <a href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>Para Windows, gratis</small></span></a>
+        <a href="eaglebolt/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>Manual del jugador</b><small>Controles, jefes y aviones</small></span></a>
+        <a href="https://jmagesp.github.io/privacidad/eaglebolt.html"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>Sin cuentas ni datos personales</small></span></a>
+        <a href="eaglebolt/clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación mundial</b><small>En directo</small></span></a>
+      </div>
+    </article>
+    <article class="ayuda-juego a-ma entra" data-de="ma">
+      <header>
+        <img src="img/ma-icon.png" alt="" width="56" height="56" loading="lazy">
+        <div><h3>Modo Avión y Viajes</h3><p>134 juegos sin conexión · versión 1.1</p></div>
+      </header>
+      <div class="ayuda-botones">
+        <a class="principal" href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>Para Android, gratis para probar</small></span></a>
+        <a href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>Para Windows</small></span></a>
+        <a href="https://jmagesp.github.io/modoavion/manual/"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>Manual</b><small>Cómo se juega, en red y más</small></span></a>
+        <a href="https://jmagesp.github.io/modoavion/privacidad/"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Privacidad</b><small>En diez idiomas</small></span></a>
+        <a href="clasificacion/#l=es"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>Clasificación mundial</b><small>En directo</small></span></a>
+      </div>
+    </article>
+  </div>
+  <ul class="promesas entra">
+    <li><svg aria-hidden="true"><use href="#i-sinred"/></svg><b>Sin anuncios</b><span>Nada que interrumpa la partida.</span></li>
+    <li><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>Sin conexión</b><span>Ni para jugar juntos hace falta internet.</span></li>
+    <li><svg aria-hidden="true"><use href="#i-codigo"/></svg><b>Hechos a mano</b><span>En C++ con raylib, con su propio motor 3D.</span></li>
+    <li><svg aria-hidden="true"><use href="#i-mundo"/></svg><b>Para todo el mundo</b><span>Hasta 14 idiomas, en el móvil y el ordenador.</span></li>
+  </ul>
+  <footer class="pie entra">
+    <div class="pie-botones">
+      <button class="boton boton-cristal boton-peq solo-js" type="button" id="b-compartir"><svg aria-hidden="true"><use href="#i-compartir"/></svg>Compartir la web</button>
+      <button class="boton boton-cristal boton-peq" type="button" id="b-instalar" hidden><svg aria-hidden="true"><use href="#i-instalar"/></svg>Instalar la web</button>
+      <a class="boton boton-cristal boton-peq" href="https://github.com/jmagesp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+    <p class="pie-sin-red solo-js"><svg aria-hidden="true"><use href="#i-avion"/></svg>Como los juegos, esta web también funciona sin conexión una vez abierta.</p>
+    <p class="legal">© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation.</p>
+  </footer>
 </section>
 
 </main>
 
-<footer class="pie">
-  <div class="contenedor pie-dentro">
-    <a class="logo" href="#inicio" aria-label="Volver arriba">
-      <svg class="logo-avion" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#gLogo)" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></svg>
-      <span class="logo-texto">jmagesp<small>juegos</small></span>
-    </a>
-    <div class="pie-columnas">
-      <div>
-        <h5>Eaglebolt</h5>
-        <a href="https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2" target="_blank" rel="noopener">Google Play</a>
-        <a href="https://apps.microsoft.com/detail/9pc4sm699s08" target="_blank" rel="noopener">Microsoft Store</a>
-        <a href="eaglebolt/clasificacion/#l=es">Clasificación mundial</a>
-        <a href="eaglebolt/manual/">Manual del jugador</a>
-        <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Privacidad</a>
-      </div>
-      <div>
-        <h5>Modo Avión y Viajes</h5>
-        <a href="https://play.google.com/store/apps/details?id=com.modoavion.juegos&amp;hl=es_419" target="_blank" rel="noopener">Google Play</a>
-        <a href="https://apps.microsoft.com/detail/9pm5vqw1gzhn?hl=es-ES&amp;gl=ES" target="_blank" rel="noopener">Microsoft Store</a>
-        <a href="clasificacion/#l=es">Clasificación mundial</a>
-        <a href="https://jmagesp.github.io/modoavion/manual/">Manual</a>
-        <a href="https://jmagesp.github.io/modoavion/privacidad/">Privacidad</a>
-      </div>
-      <div>
-        <h5>Idioma</h5>
-        <a href="./" lang="es" hreflang="es" data-idioma="es">Español</a>
-        <a href="en/" lang="en" hreflang="en" data-idioma="en">English</a>
-      </div>
-      <div>
-        <h5>Más</h5>
-        <a href="https://github.com/jmagesp" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </div>
-  <p class="contenedor pie-legal">© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation.</p>
-</footer>
+<!-- ===================== LA BARRA DE ABAJO (en el móvil) ===================== -->
+<nav class="abajo" aria-label="Pantallas">
+    <a href="#inicio" data-ir="inicio"><svg aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+    <a href="#eaglebolt" data-ir="eaglebolt"><svg aria-hidden="true"><use href="#i-rayo"/></svg><span>Eaglebolt</span></a>
+    <a href="#modo-avion" data-ir="modo-avion"><svg aria-hidden="true"><use href="#i-avion"/></svg><span>Modo Avión</span></a>
+    <a href="#clasificacion" data-ir="clasificacion"><svg aria-hidden="true"><use href="#i-copa"/></svg><span>Clasificación</span></a>
+    <a href="#ayuda" data-ir="ayuda"><svg aria-hidden="true"><use href="#i-ayuda"/></svg><span>Ayuda</span></a>
+</nav>
 
-<!-- ===================== AVISO DE IDIOMA ===================== -->
-<div class="aviso-idioma" id="aviso-idioma" lang="en" hidden>
-  <span>This page is also available in English.</span>
-  <a class="boton boton-oro boton-peq" href="en/" data-idioma="en">View in English</a>
-  <button type="button" id="aviso-cerrar" aria-label="Close">✕</button>
-</div>
+<p class="pista solo-js" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> cambiar de pantalla · <kbd>1</kbd>–<kbd>5</kbd> ir directo</p>
 
-<!-- ===================== VISOR DE CAPTURAS ===================== -->
+<!-- ===================== EL VISOR DE CAPTURAS ===================== -->
 <dialog class="visor" id="visor" aria-label="Capturas">
-  <img id="visor-img" alt="">
-  <span class="visor-cuenta" id="visor-cuenta"></span>
-  <p id="visor-pie"></p>
-  <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">✕</button>
-  <button class="visor-flecha ant" id="visor-ant" aria-label="Anterior">‹</button>
-  <button class="visor-flecha sig" id="visor-sig" aria-label="Siguiente">›</button>
+  <figure class="visor-marco">
+    <img class="visor-img" alt="">
+    <figcaption class="visor-pie"></figcaption>
+  </figure>
+  <span class="visor-cuenta"></span>
+  <button class="visor-cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <button class="flecha ant" type="button" aria-label="Anterior"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+  <button class="flecha sig" type="button" aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
 </dialog>
 
-<!-- Los textos de lo que se juega en la página (juegos.js) -->
-<script type="application/json" id="textos-web">
-{"ruleta": {"cuenta": "{n} de {t} descubiertos", "otra": "Otra vez", "todos": "¡Los has descubierto todos!", "secciones": [{"n": "Recreativos", "c": "#ec407a", "j": ["Bloques", "Burbujas", "Serpiente", "Ladrillos", "Invasores", "Hockey de mesa", "Saltos", "Carretera", "Topos", "Apila", "Zigzag", "Junta y crecen", "Balanceo con gancho", "Botellas de colores", "Bolos", "Avioneta", "VECTOR RUNNER"]}, {"n": "Deportes", "c": "#43a047", "j": ["Minigolf", "Billar", "Futbolín", "Dardos", "Petanca", "Curling", "Penaltis", "Sumo de juguete"]}, {"n": "Peques", "c": "#8e5bd6", "j": ["Álbum de pegatinas", "Colorear", "Globos", "Encaja formas", "Laberinto", "Une los puntos", "Música", "Pesca", "Clasifica", "Torre de aros", "Rompecabezas", "La granja", "¿Quién hace...?", "Cocinita", "Contar", "Tres en raya", "Tren de colores", "Mis piezas", "¿De qué color?"]}, {"n": "Aprender", "c": "#f39c12", "j": ["Tablas de multiplicar", "Aprender la hora", "Banderas", "Preguntas en familia"]}, {"n": "Lápiz y papel", "c": "#2f7fd1", "j": ["Sudoku", "Nonogramas", "Sopa de letras", "Kakuro", "Takuzu", "Hitori", "Apaga las luces", "Tuberías", "Une los colores", "Puentes", "Empuja cajas", "Atasco", "Ahorcado", "Seis intentos", "Anagramas", "Crucigrama", "Cifras", "Letras"]}, {"n": "Tablero", "c": "#e2533d", "j": ["Parchís", "Ajedrez", "Damas", "La oca", "Reversi", "Backgammon", "Cuatro en raya", "Molino", "Mancala", "Hundir la flota", "Damas chinas", "Tres en raya", "Dominó"]}, {"n": "Asiáticos", "c": "#b8323a", "j": ["Mahjong", "Enlaza", "Gomoku", "Go", "Xiangqi", "Ajedrez japonés", "Cartas de flores", "Selva", "Serpientes y escaleras", "Tangram", "Yut Nori"]}, {"n": "Solitarios", "c": "#1e8f5a", "j": ["Klondike", "Carta Blanca", "Spider", "Pirámide", "Golf", "Tres picos"]}, {"n": "Cartas", "c": "#c08a00", "j": ["Brisca", "Chinchón", "Tute", "Escoba", "Cinquillo", "Mus", "Texas Hold'em", "Short Deck", "Crazy Pineapple", "Omaha", "Omaha de 5 cartas", "Póker de 5 cartas", "Stud de 7 cartas", "Stud de 5 cartas", "Razz", "Póker solitario"]}, {"n": "Dados", "c": "#e67e22", "j": ["Generala", "Póker de dados", "Diez mil", "Mentiroso", "Cierra la caja", "Cerdo"]}, {"n": "Clásicos", "c": "#5468e0", "j": ["Buscaminas", "2048", "Bingo", "Puzle deslizante", "Parejas", "Descifra el código"]}, {"n": "Mente", "c": "#119c9c", "j": ["Flechas", "Bloques en rejilla", "Ordena estantes", "Tornillos de colores", "Construye", "Memoria de casillas", "¿Cuál es distinto?", "Busca las diferencias", "Test psicotécnico", "N atrás"]}]}}
-</script>
+<!-- ===================== LOS LOGROS DE LA WEB ===================== -->
+<dialog class="hoja" id="d-logros" aria-labelledby="h-logros">
+  <header class="hoja-cabeza">
+    <svg aria-hidden="true"><use href="#i-medalla"/></svg>
+    <div><h2 id="h-logros">Tus logros en la web</h2><p>Explora la web y ve desbloqueándolos. Se guardan en este aparato.</p></div>
+    <button class="visor-cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </header>
+  <div class="logros-avance"><span class="barra-progreso"><i id="logros-barra"></i></span><span id="logros-resumen"></span></div>
+  <ul class="logros-lista" id="logros-lista"></ul>
+  <button class="boton-texto" type="button" id="logros-borrar">Empezar de cero</button>
+</dialog>
 
-<script src="script.js" defer></script>
-<script src="juegos.js" defer></script>
+<div class="tostadas" id="tostadas" aria-live="polite"></div>
+<canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
+
+<!-- Los textos que usa js/web.js -->
+<script type="application/json" id="datos-web">{"lengua": "es", "t": {"logro": "¡Logro desbloqueado!", "logrosDe": "{n} de {t} logros", "porDescubrir": "Por descubrir", "secreto": "Logro secreto", "borrarSeguro": "¿Seguro que quieres empezar los logros de cero?", "cuenta": "{i} / {n}", "ruCuenta": "{n} de {t} descubiertos", "ruTodos": "¡Los has descubierto todos!", "cargando": "Cargando…", "vacio": "Aún no hay nadie aquí: ¡sé el primero!", "error": "Ahora no se puede cargar. Prueba dentro de un rato.", "copia": "· datos de hace {m} min", "copiaH": "· datos de hace {h} h", "fase": "fase {n}", "victorias": "{n} victorias", "partidas": "{n} partidas", "sinContar": "sin contar aún", "pts": "pts", "m": "m", "tu": "¿Tú?", "cintaMa": "VECTOR RUNNER", "cintaJug": "Más victorias en Modo Avión", "cintaEb": "Eaglebolt · {d}", "lider": "va primero con", "dificultades": ["Fácil", "Normal", "Difícil"], "copiado": "Enlace copiado", "compartirTitulo": "Juegos de jmagesp", "compartirTexto": "Eaglebolt y Modo Avión y Viajes: dos juegos, un mismo cielo.", "sonidoSi": "Sonidos activados", "sonidoNo": "Sonidos desactivados", "mando": "Mando conectado: LB y RB cambian de pantalla", "sinRed": "Sin conexión: estás viendo la web guardada", "otroIdioma": "Prefer English?", "otroIdiomaEnlace": "Switch to English"}, "logros": [{"id": "despegue", "n": "Despegue", "d": "Entra en la web por primera vez."}, {"id": "vuelta", "n": "Vuelta completa", "d": "Visita las cinco pantallas."}, {"id": "piloto", "n": "Piloto curioso", "d": "Mira 5 capturas de Eaglebolt."}, {"id": "halcon", "n": "Ojo de halcón", "d": "Mira las 19 capturas de Eaglebolt."}, {"id": "cine", "n": "Palomitas", "d": "Dale al play al tráiler de Eaglebolt."}, {"id": "viajero", "n": "Viajero", "d": "Mira 10 capturas de Modo Avión y Viajes."}, {"id": "suerte", "n": "A la suerte", "d": "Gira la ruleta de los 134 juegos."}, {"id": "explorador", "n": "Explorador", "d": "Descubre 25 juegos con la ruleta."}, {"id": "coleccionista", "n": "Coleccionista", "d": "Descubre los 134 juegos con la ruleta."}, {"id": "sincables", "n": "Sin cables", "d": "Descubre cómo se juega en red sin internet."}, {"id": "podio", "n": "En el podio", "d": "Mira la clasificación mundial en directo."}, {"id": "trotamundos", "n": "Trotamundos", "d": "Visita la web en los dos idiomas."}, {"id": "mando", "n": "Mando en mano", "d": "Muévete por la web con el teclado o con un mando."}, {"id": "secreto", "n": "Código secreto", "d": "↑ ↑ ↓ ↓ ← → ← → B A"}], "secciones": [{"n": "Recreativos", "c": "#ec407a", "j": ["Bloques", "Burbujas", "Serpiente", "Ladrillos", "Invasores", "Hockey de mesa", "Saltos", "Carretera", "Topos", "Apila", "Zigzag", "Junta y crecen", "Balanceo con gancho", "Botellas de colores", "Bolos", "Avioneta", "VECTOR RUNNER"]}, {"n": "Deportes", "c": "#43a047", "j": ["Minigolf", "Billar", "Futbolín", "Dardos", "Petanca", "Curling", "Penaltis", "Sumo de juguete"]}, {"n": "Peques", "c": "#8e5bd6", "j": ["Álbum de pegatinas", "Colorear", "Globos", "Encaja formas", "Laberinto", "Une los puntos", "Música", "Pesca", "Clasifica", "Torre de aros", "Rompecabezas", "La granja", "¿Quién hace...?", "Cocinita", "Contar", "Tres en raya", "Tren de colores", "Mis piezas", "¿De qué color?"]}, {"n": "Aprender", "c": "#f39c12", "j": ["Tablas de multiplicar", "Aprender la hora", "Banderas", "Preguntas en familia"]}, {"n": "Lápiz y papel", "c": "#2f7fd1", "j": ["Sudoku", "Nonogramas", "Sopa de letras", "Kakuro", "Takuzu", "Hitori", "Apaga las luces", "Tuberías", "Une los colores", "Puentes", "Empuja cajas", "Atasco", "Ahorcado", "Seis intentos", "Anagramas", "Crucigrama", "Cifras", "Letras"]}, {"n": "Tablero", "c": "#e2533d", "j": ["Parchís", "Ajedrez", "Damas", "La oca", "Reversi", "Backgammon", "Cuatro en raya", "Molino", "Mancala", "Hundir la flota", "Damas chinas", "Tres en raya", "Dominó"]}, {"n": "Asiáticos", "c": "#b8323a", "j": ["Mahjong", "Enlaza", "Gomoku", "Go", "Xiangqi", "Ajedrez japonés", "Cartas de flores", "Selva", "Serpientes y escaleras", "Tangram", "Yut Nori"]}, {"n": "Solitarios", "c": "#1e8f5a", "j": ["Klondike", "Carta Blanca", "Spider", "Pirámide", "Golf", "Tres picos"]}, {"n": "Cartas", "c": "#c08a00", "j": ["Brisca", "Chinchón", "Tute", "Escoba", "Cinquillo", "Mus", "Texas Hold'em", "Short Deck", "Crazy Pineapple", "Omaha", "Omaha de 5 cartas", "Póker de 5 cartas", "Stud de 7 cartas", "Stud de 5 cartas", "Razz", "Póker solitario"]}, {"n": "Dados", "c": "#e67e22", "j": ["Generala", "Póker de dados", "Diez mil", "Mentiroso", "Cierra la caja", "Cerdo"]}, {"n": "Clásicos", "c": "#5468e0", "j": ["Buscaminas", "2048", "Bingo", "Puzle deslizante", "Parejas", "Descifra el código"]}, {"n": "Mente", "c": "#119c9c", "j": ["Flechas", "Bloques en rejilla", "Ordena estantes", "Tornillos de colores", "Construye", "Memoria de casillas", "¿Cuál es distinto?", "Busca las diferencias", "Test psicotécnico", "N atrás"]}], "aviones": ["Ala delta", "Avioneta", "Caza", "Furtivo", "Bombardero", "Helicóptero", "Biplano", "Espía", "Platillo", "Caza de hélice", "Avión de ataque", "Convertiplano", "Prototipo", "Autogiro", "Ala volante", "Nave estelar"], "clasifMa": "clasificacion/#l=es", "clasifEb": "eaglebolt/clasificacion/#l=es", "raiz": ""}</script>
 </body>
 </html>

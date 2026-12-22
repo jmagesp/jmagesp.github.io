@@ -1,0 +1,726 @@
+{
+"Lapiz": [
+[
+"sudoku",
+"Sudoku",
+"Sudoku"
+],
+[
+"nonograma",
+"Nonogramas",
+"Nonograms"
+],
+[
+"sopa",
+"Sopa de letras",
+"Word search"
+],
+[
+"kakuro",
+"Kakuro",
+"Kakuro"
+],
+[
+"takuzu",
+"Takuzu",
+"Takuzu"
+],
+[
+"hitori",
+"Hitori",
+"Hitori"
+],
+[
+"luces",
+"Apaga las luces",
+"Lights off"
+],
+[
+"tuberias",
+"Tuberías",
+"Pipes"
+],
+[
+"colores",
+"Une los colores",
+"Join the colours"
+],
+[
+"puentes",
+"Puentes",
+"Bridges"
+],
+[
+"cajas",
+"Empuja cajas",
+"Push the boxes"
+],
+[
+"atasco",
+"Atasco",
+"Traffic Jam"
+],
+[
+"ahorcado",
+"Ahorcado",
+"Hangman"
+],
+[
+"intentos",
+"Seis intentos",
+"Six tries"
+],
+[
+"anagramas",
+"Anagramas",
+"Anagrams"
+],
+[
+"crucigrama",
+"Crucigrama",
+"Crossword"
+],
+[
+"cifras",
+"Cifras",
+"Numbers"
+],
+[
+"letras",
+"Letras",
+"Letters"
+]
+],
+"Solitarios": [
+[
+"klondike",
+"Klondike",
+"Klondike"
+],
+[
+"cartablanca",
+"Carta Blanca",
+"FreeCell"
+],
+[
+"spider",
+"Spider",
+"Spider"
+],
+[
+"piramide",
+"Pirámide",
+"Pyramid"
+],
+[
+"golf",
+"Golf",
+"Golf"
+],
+[
+"tripeaks",
+"Tres picos",
+"Tri Peaks"
+]
+],
+"Cartas": [
+[
+"brisca",
+"Brisca",
+"Brisca"
+],
+[
+"chinchon",
+"Chinchón",
+"Chinchón"
+],
+[
+"tute",
+"Tute",
+"Tute"
+],
+[
+"escoba",
+"Escoba",
+"Escoba"
+],
+[
+"cinquillo",
+"Cinquillo",
+"Cinquillo"
+],
+[
+"sieteymedia",
+"Siete y media",
+"Seven and a Half"
+],
+[
+"mus",
+"Mus",
+"Mus"
+],
+[
+"holdem",
+"Texas Hold'em",
+"Texas Hold'em"
+],
+[
+"pokercorto",
+"Short Deck",
+"Short Deck"
+],
+[
+"pineapple",
+"Crazy Pineapple",
+"Crazy Pineapple"
+],
+[
+"omaha",
+"Omaha",
+"Omaha"
+],
+[
+"omaha5",
+"Omaha de 5 cartas",
+"Five-card Omaha"
+],
+[
+"poker5",
+"Póker de 5 cartas",
+"Five-card draw"
+],
+[
+"stud7",
+"Stud de 7 cartas",
+"Seven-card stud"
+],
+[
+"stud5",
+"Stud de 5 cartas",
+"Five-card stud"
+],
+[
+"razz",
+"Razz",
+"Razz"
+],
+[
+"videopoker",
+"Videopóker",
+"Video poker"
+],
+[
+"pokersolitario",
+"Póker solitario",
+"Poker solitaire"
+],
+[
+"blackjack",
+"Blackjack",
+"Blackjack"
+],
+[
+"puntobanca",
+"Punto y banca",
+"Punto banco"
+]
+],
+"Dados": [
+[
+"craps",
+"Dados de casino",
+"Craps"
+],
+[
+"generala",
+"Generala",
+"Generala"
+],
+[
+"pokerdados",
+"Póker de dados",
+"Poker dice"
+],
+[
+"diezmil",
+"Diez mil",
+"Ten Thousand"
+],
+[
+"mentiroso",
+"Mentiroso",
+"Liar's Dice"
+],
+[
+"cierracaja",
+"Cierra la caja",
+"Shut the Box"
+],
+[
+"cerdo",
+"Cerdo",
+"Pig"
+]
+],
+"Clasicos": [
+[
+"buscaminas",
+"Buscaminas",
+"Minesweeper"
+],
+[
+"2048",
+"2048",
+"2048"
+],
+[
+"bingo",
+"Bingo",
+"Bingo"
+],
+[
+"puzle",
+"Puzle deslizante",
+"Sliding puzzle"
+],
+[
+"parejas",
+"Parejas",
+"Pairs"
+],
+[
+"codigo",
+"Descifra el código",
+"Crack the code"
+]
+],
+"Tablero": [
+[
+"parchis",
+"Parchís",
+"Ludo"
+],
+[
+"ajedrez",
+"Ajedrez",
+"Chess"
+],
+[
+"damas",
+"Damas",
+"Checkers"
+],
+[
+"oca",
+"La oca",
+"Game of the goose"
+],
+[
+"reversi",
+"Reversi",
+"Reversi"
+],
+[
+"backgammon",
+"Backgammon",
+"Backgammon"
+],
+[
+"cuatroraya",
+"Cuatro en raya",
+"Four in a row"
+],
+[
+"molino",
+"Molino",
+"Nine men's morris"
+],
+[
+"mancala",
+"Mancala",
+"Mancala"
+],
+[
+"flota",
+"Hundir la flota",
+"Sink the Fleet"
+],
+[
+"damaschinas",
+"Damas chinas",
+"Chinese Checkers"
+],
+[
+"tresenraya",
+"Tres en raya",
+"Tic-tac-toe"
+],
+[
+"domino",
+"Dominó",
+"Dominoes"
+]
+],
+"Asiaticos": [
+[
+"mahjong",
+"Mahjong",
+"Mahjong"
+],
+[
+"enlaza",
+"Enlaza",
+"Tile Link"
+],
+[
+"gomoku",
+"Gomoku",
+"Gomoku"
+],
+[
+"go",
+"Go",
+"Go"
+],
+[
+"xiangqi",
+"Xiangqi",
+"Xiangqi"
+],
+[
+"shogi",
+"Ajedrez japonés",
+"Japanese chess"
+],
+[
+"hanafuda",
+"Cartas de flores",
+"Flower cards"
+],
+[
+"selva",
+"Selva",
+"Jungle"
+],
+[
+"serpientes",
+"Serpientes y escaleras",
+"Snakes and ladders"
+],
+[
+"tangram",
+"Tangram",
+"Tangram"
+],
+[
+"yut",
+"Yut Nori",
+"Yut Nori"
+]
+],
+"Deportes": [
+[
+"minigolf",
+"Minigolf",
+"Mini golf"
+],
+[
+"billar",
+"Billar",
+"Billiards"
+],
+[
+"futbolin",
+"Futbolín",
+"Table football"
+],
+[
+"dardos",
+"Dardos",
+"Darts"
+],
+[
+"petanca",
+"Petanca",
+"Boules"
+],
+[
+"curling",
+"Curling",
+"Curling"
+],
+[
+"penaltis",
+"Penaltis",
+"Penalty Shootout"
+],
+[
+"sumo",
+"Sumo de juguete",
+"Toy Sumo"
+]
+],
+"Aprender": [
+[
+"tablas",
+"Tablas de multiplicar",
+"Times tables"
+],
+[
+"hora",
+"Aprender la hora",
+"Telling the time"
+],
+[
+"banderas",
+"Banderas",
+"Flags"
+],
+[
+"preguntas",
+"Preguntas en familia",
+"Family quiz"
+]
+],
+"Recreativos": [
+[
+"bloques",
+"Bloques",
+"Blocks"
+],
+[
+"burbujas",
+"Burbujas",
+"Bubbles"
+],
+[
+"serpiente",
+"Serpiente",
+"Snake"
+],
+[
+"ladrillos",
+"Ladrillos",
+"Bricks"
+],
+[
+"invasores",
+"Invasores",
+"Invaders"
+],
+[
+"hockey",
+"Hockey de mesa",
+"Air hockey"
+],
+[
+"saltos",
+"Saltos",
+"Hop Up"
+],
+[
+"carretera",
+"Carretera",
+"Highway"
+],
+[
+"topos",
+"Topos",
+"Mole Bash"
+],
+[
+"apila",
+"Apila",
+"Stack Up"
+],
+[
+"zigzag",
+"Zigzag",
+"Zigzag"
+],
+[
+"junta",
+"Junta y crecen",
+"Merge & Grow"
+],
+[
+"gancho",
+"Balanceo con gancho",
+"Hook Swing"
+],
+[
+"botellas",
+"Botellas de colores",
+"Colour bottles"
+],
+[
+"bolos",
+"Bolos",
+"Bowling"
+],
+[
+"avioneta",
+"Avioneta",
+"Little Plane"
+],
+[
+"vectorrunner",
+"VECTOR RUNNER",
+"VECTOR RUNNER"
+]
+],
+"Peques": [
+[
+"album",
+"Álbum de pegatinas",
+"Sticker album"
+],
+[
+"colorear",
+"Colorear",
+"Colouring"
+],
+[
+"globos",
+"Globos",
+"Balloons"
+],
+[
+"formas",
+"Encaja formas",
+"Shape sorter"
+],
+[
+"laberinto",
+"Laberinto",
+"Maze"
+],
+[
+"puntos",
+"Une los puntos",
+"Dot to dot"
+],
+[
+"musica",
+"Música",
+"Music"
+],
+[
+"pesca",
+"Pesca",
+"Fishing"
+],
+[
+"clasifica",
+"Clasifica",
+"Sort it out"
+],
+[
+"aros",
+"Torre de aros",
+"Ring tower"
+],
+[
+"rompecabezas",
+"Rompecabezas",
+"Jigsaw"
+],
+[
+"granja",
+"La granja",
+"The farm"
+],
+[
+"sonidos",
+"¿Quién hace...?",
+"Who says...?"
+],
+[
+"cocina",
+"Cocinita",
+"Little kitchen"
+],
+[
+"contar",
+"Contar",
+"Counting"
+],
+[
+"tresraya",
+"Tres en raya",
+"Tic-tac-toe"
+],
+[
+"tren",
+"Tren de colores",
+"Colour train"
+],
+[
+"piezas",
+"Mis piezas",
+"My bricks"
+],
+[
+"quecolor",
+"¿De qué color?",
+"What colour?"
+]
+],
+"Mente": [
+[
+"flechas",
+"Flechas",
+"Arrows"
+],
+[
+"rejilla",
+"Bloques en rejilla",
+"Block Grid"
+],
+[
+"estantes",
+"Ordena estantes",
+"Shelf Sort"
+],
+[
+"tornillos",
+"Tornillos de colores",
+"Colored Screws"
+],
+[
+"construye",
+"Construye",
+"Build it"
+],
+[
+"numeros",
+"Números en orden",
+"Numbers in order"
+],
+[
+"memoria",
+"Memoria de casillas",
+"Memory grid"
+],
+[
+"distinto",
+"¿Cuál es distinto?",
+"Odd one out"
+],
+[
+"diferencias",
+"Busca las diferencias",
+"Spot the difference"
+],
+[
+"psicotecnico",
+"Test psicotécnico",
+"Aptitude test"
+],
+[
+"atras",
+"N atrás",
+"N-back"
+]
+]
+}
