@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
   <!-- (?v=: al cambiar la página, el navegador pide los archivos nuevos y no mezcla los de antes) -->
-  <link rel="stylesheet" href="clasificacion.css?v=20261226a">
-  <script src="clasificacion.js?v=20261226a" defer></script>
+  <link rel="stylesheet" href="clasificacion.css?v=20261226b">
+  <script src="clasificacion.js?v=20261226b" defer></script>
 </head>
 <body>
 
@@ -43,6 +43,9 @@
 </header>
 
 <main>
+  <!-- (El aviso que se pone desde el panel de administración, si hay.) -->
+  <p class="aviso-panel contenedor" id="aviso-panel" role="status" dir="auto" hidden></p>
+
   <!-- ===================== PORTADA ===================== -->
   <section class="portada contenedor">
     <p class="en-vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></p>

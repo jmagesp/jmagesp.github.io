@@ -133,8 +133,10 @@ const T = {
         vacioComo: 'Ponte un nombre en el juego, juega con internet y sé el primero.',
         error: 'Ahora mismo no se puede cargar la clasificación. Prueba dentro de un rato.', reintentar: 'Reintentar',
         sinRetos: 'Estos días aún no hay récords del reto del día.', sinRecreativos: 'Aún no hay récords de los recreativos.',
-        avisar: 'Avisar de este nombre',
-        confirmar: '¿Avisar de que «%s» no es un nombre apropiado? Si avisan varias personas, deja de salir.',
+        avisar: 'Avisar de este jugador',
+        porque: '¿Por qué avisas de «%s»?',
+        motivos: { nombre: 'Su nombre es ofensivo', trampas: 'Hace trampas', suplanta: 'Se hace pasar por otra persona' },
+        explica: 'Si avisan varias personas, deja de salir hasta que se revise.', cancelar: 'Cancelar', enviar: 'Avisar',
         gracias: 'Gracias por avisar.', puesto: 'Puesto %d',
         comoTitulo: '¿Cómo salgo aquí?',
         comoTexto: 'La clasificación viene encendida en el juego: la primera vez que lo abres, pon tu nombre, elige tu país y pulsa «Empezar»; ya sales en «Jugadores». Cada partida que acabas suma a tu puntuación general, y tus récords de VECTOR RUNNER, del reto del día y de los recreativos se mandan solos (sin internet, más tarde). Se quita en Ajustes, en «Clasificación mundial».',
@@ -150,8 +152,10 @@ const T = {
         vacioComo: 'Set a name in the game, play with internet on and be the first.',
         error: 'The leaderboard can’t be loaded right now. Try again in a while.', reintentar: 'Try again',
         sinRetos: 'No daily challenge records these days yet.', sinRecreativos: 'No arcade records yet.',
-        avisar: 'Report this name',
-        confirmar: 'Report that “%s” is not an appropriate name? If several people report it, it stops showing.',
+        avisar: 'Report this player',
+        porque: 'Why are you reporting “%s”?',
+        motivos: { nombre: 'Offensive name', trampas: 'Cheating', suplanta: 'Pretending to be someone else' },
+        explica: 'If several people report them, they stop showing until it is reviewed.', cancelar: 'Cancel', enviar: 'Report',
         gracias: 'Thanks for letting us know.', puesto: 'Position %d',
         comoTitulo: 'How do I get on here?',
         comoTexto: 'The leaderboard is on by default in the game: the first time you open it, enter your name, choose your country and tap “Start”; you’re now listed under “Players”. Every game you finish adds to your overall score, and your records in VECTOR RUNNER, the daily challenge and the arcade games are sent automatically (without internet, later). You can turn it off in Settings, under “World leaderboard”.',
@@ -167,8 +171,10 @@ const T = {
         vacioComo: '在游戏中起个名字，联网游玩，成为第一名吧。',
         error: '现在无法加载排行榜，请稍后再试。', reintentar: '重试',
         sinRetos: '这几天还没有每日挑战的纪录。', sinRecreativos: '还没有街机游戏的纪录。',
-        avisar: '举报这个名字',
-        confirmar: '举报“%s”不是合适的名字吗？如果有多人举报，它将不再显示。',
+        avisar: '举报这位玩家',
+        porque: '为什么举报“%s”？',
+        motivos: { nombre: '名字不雅', trampas: '作弊', suplanta: '冒充他人' },
+        explica: '如果有多人举报，该玩家将暂不显示，直到审核完成。', cancelar: '取消', enviar: '举报',
         gracias: '谢谢你的举报。', puesto: '第 %d 名',
         comoTitulo: '怎样才能上榜？',
         comoTexto: '游戏中的全球排行榜默认开启：第一次打开游戏时，填写名字、选择国家并点击“开始”，你就会出现在“玩家”榜上。每完成一局都会计入你的总成绩，你在 VECTOR RUNNER、每日挑战和街机游戏中的纪录也会自动发送（没有网络时稍后发送）。可以在“设置”的“全球排行榜”中关闭。',
@@ -184,8 +190,10 @@ const T = {
         vacioComo: 'खेल में अपना नाम रखें, इंटरनेट के साथ खेलें और पहले बनें।',
         error: 'अभी लीडरबोर्ड लोड नहीं हो पा रहा। थोड़ी देर बाद फिर कोशिश करें।', reintentar: 'फिर कोशिश करें',
         sinRetos: 'इन दिनों आज की चुनौती के अभी कोई रिकॉर्ड नहीं हैं।', sinRecreativos: 'आर्केड खेलों के अभी कोई रिकॉर्ड नहीं हैं।',
-        avisar: 'इस नाम की शिकायत करें',
-        confirmar: 'क्या शिकायत करें कि «%s» उचित नाम नहीं है? कई लोग शिकायत करें तो यह दिखना बंद हो जाता है।',
+        avisar: 'इस खिलाड़ी की शिकायत करें',
+        porque: '«%s» की शिकायत क्यों कर रहे हैं?',
+        motivos: { nombre: 'नाम आपत्तिजनक है', trampas: 'धोखा देकर खेलता है', suplanta: 'किसी और के नाम से खेलता है' },
+        explica: 'कई लोग शिकायत करें तो जाँच होने तक यह नाम नहीं दिखता।', cancelar: 'रद्द करें', enviar: 'शिकायत करें',
         gracias: 'बताने के लिए धन्यवाद।', puesto: 'स्थान %d',
         comoTitulo: 'मैं यहाँ कैसे आऊँ?',
         comoTexto: 'खेल में विश्व लीडरबोर्ड शुरू से चालू रहता है: खेल पहली बार खोलने पर अपना नाम लिखें, अपना देश चुनें और «शुरू करें» छुएँ; आप «खिलाड़ी» में दिखने लगेंगे। हर पूरा किया गया खेल आपके कुल स्कोर में जुड़ता है, और VECTOR RUNNER, आज की चुनौती और आर्केड खेलों में आपके रिकॉर्ड अपने-आप भेजे जाते हैं (इंटरनेट न हो तो बाद में)। इसे सेटिंग्स में «विश्व लीडरबोर्ड» से बंद कर सकते हैं।',
@@ -201,8 +209,10 @@ const T = {
         vacioComo: 'اختر اسمًا في اللعبة، والعب مع الإنترنت، وكن الأول.',
         error: 'لا يمكن تحميل الترتيب الآن. حاول بعد قليل.', reintentar: 'أعد المحاولة',
         sinRetos: 'لا توجد أرقام قياسية لتحدي اليوم في هذه الأيام بعد.', sinRecreativos: 'لا توجد أرقام قياسية لألعاب الأركيد بعد.',
-        avisar: 'الإبلاغ عن هذا الاسم',
-        confirmar: 'هل تريد الإبلاغ عن أن «%s» ليس اسمًا لائقًا؟ إذا أبلغ عنه عدة أشخاص يتوقف ظهوره.',
+        avisar: 'الإبلاغ عن هذا اللاعب',
+        porque: 'لماذا تبلّغ عن «%s»؟',
+        motivos: { nombre: 'اسمه مسيء', trampas: 'يغش', suplanta: 'ينتحل شخصية غيره' },
+        explica: 'إذا أبلغ عنه عدة أشخاص يتوقف ظهوره حتى تتم المراجعة.', cancelar: 'إلغاء', enviar: 'إبلاغ',
         gracias: 'شكرًا على الإبلاغ.', puesto: 'المركز %d',
         comoTitulo: 'كيف أظهر هنا؟',
         comoTexto: 'الترتيب العالمي مُفعّل في اللعبة من البداية: أول مرة تفتحها، اكتب اسمك واختر بلدك والمس «ابدأ»، فتظهر في «اللاعبون». كل مباراة تنهيها تُضاف إلى نتيجتك العامة، وتُرسل أرقامك القياسية في VECTOR RUNNER وتحدي اليوم وألعاب الأركيد تلقائيًا (ودون إنترنت، لاحقًا). ويمكنك إيقافه من الإعدادات، في «الترتيب العالمي».',
@@ -218,8 +228,10 @@ const T = {
         vacioComo: 'Choisissez un nom dans le jeu, jouez avec Internet et soyez le premier.',
         error: 'Impossible de charger le classement pour le moment. Réessayez un peu plus tard.', reintentar: 'Réessayer',
         sinRetos: 'Pas encore de records du défi du jour ces jours-ci.', sinRecreativos: 'Pas encore de records des jeux d’arcade.',
-        avisar: 'Signaler ce nom',
-        confirmar: 'Signaler que «\u00a0%s\u00a0» n’est pas un nom approprié\u00a0? Si plusieurs personnes le signalent, il n’apparaît plus.',
+        avisar: 'Signaler ce joueur',
+        porque: 'Pourquoi signaler «\u00a0%s\u00a0»\u00a0?',
+        motivos: { nombre: 'Nom offensant', trampas: 'Triche', suplanta: 'Usurpation d’identité' },
+        explica: 'Si plusieurs personnes le signalent, il n’apparaît plus jusqu’à vérification.', cancelar: 'Annuler', enviar: 'Signaler',
         gracias: 'Merci de nous l’avoir signalé.', puesto: 'Place %d',
         comoTitulo: 'Comment apparaître ici\u00a0?',
         comoTexto: 'Dans le jeu, le classement est activé au départ\u00a0: la première fois que vous l’ouvrez, choisissez un nom et votre pays, puis touchez «\u00a0Commencer\u00a0»\u00a0; vous apparaissez alors dans «\u00a0Joueurs\u00a0». Chaque partie terminée s’ajoute à votre score général, et vos records de VECTOR RUNNER, du défi du jour et des jeux d’arcade sont envoyés tout seuls (sans Internet, plus tard). On peut le désactiver dans les Réglages, à «\u00a0Classement mondial\u00a0».',
@@ -235,8 +247,10 @@ const T = {
         vacioComo: 'গেমে একটি নাম দিন, ইন্টারনেটসহ খেলুন আর প্রথম হোন।',
         error: 'এখন লিডারবোর্ড লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।', reintentar: 'আবার চেষ্টা করুন',
         sinRetos: 'এই কদিনে আজকের চ্যালেঞ্জের এখনো কোনো রেকর্ড নেই।', sinRecreativos: 'আর্কেড গেমের এখনো কোনো রেকর্ড নেই।',
-        avisar: 'এই নামটি রিপোর্ট করুন',
-        confirmar: '«%s» উপযুক্ত নাম নয় বলে রিপোর্ট করবেন? কয়েকজন রিপোর্ট করলে এটি আর দেখা যায় না।',
+        avisar: 'এই খেলোয়াড়কে রিপোর্ট করুন',
+        porque: '«%s»-কে কেন রিপোর্ট করছেন?',
+        motivos: { nombre: 'নামটি আপত্তিকর', trampas: 'প্রতারণা করে', suplanta: 'অন্যের পরিচয় ব্যবহার করে' },
+        explica: 'কয়েকজন রিপোর্ট করলে যাচাই না হওয়া পর্যন্ত এটি দেখা যায় না।', cancelar: 'বাতিল', enviar: 'রিপোর্ট করুন',
         gracias: 'জানানোর জন্য ধন্যবাদ।', puesto: 'স্থান %d',
         comoTitulo: 'আমি এখানে কীভাবে আসব?',
         comoTexto: 'গেমে বিশ্ব লিডারবোর্ড শুরু থেকেই চালু থাকে: গেমটি প্রথমবার খুললে একটি নাম দিন, আপনার দেশ বাছুন আর «শুরু করুন» চাপুন; তখনই আপনাকে «খেলোয়াড়»-এ দেখা যাবে। প্রতিটি শেষ করা খেলা আপনার মোট স্কোরে যোগ হয়, আর VECTOR RUNNER, আজকের চ্যালেঞ্জ ও আর্কেড গেমে আপনার রেকর্ড নিজে থেকেই পাঠানো হয় (ইন্টারনেট না থাকলে পরে)। সেটিংসে «বিশ্ব লিডারবোর্ড»-এ গিয়ে এটি বন্ধ করা যায়।',
@@ -252,8 +266,10 @@ const T = {
         vacioComo: 'Escolha um nome no jogo, jogue com internet e seja o primeiro.',
         error: 'Agora não é possível carregar a classificação. Tente daqui a pouco.', reintentar: 'Tentar de novo',
         sinRetos: 'Ainda não há recordes do desafio do dia nestes dias.', sinRecreativos: 'Ainda não há recordes dos fliperamas.',
-        avisar: 'Denunciar este nome',
-        confirmar: 'Denunciar que «%s» não é um nome apropriado? Se várias pessoas denunciarem, ele deixa de aparecer.',
+        avisar: 'Denunciar este jogador',
+        porque: 'Por que denunciar «%s»?',
+        motivos: { nombre: 'Nome ofensivo', trampas: 'Trapaça', suplanta: 'Finge ser outra pessoa' },
+        explica: 'Se várias pessoas denunciarem, deixa de aparecer até ser revisto.', cancelar: 'Cancelar', enviar: 'Denunciar',
         gracias: 'Obrigado por avisar.', puesto: '%dº lugar',
         comoTitulo: 'Como apareço aqui?',
         comoTexto: 'No jogo, a classificação vem ligada: na primeira vez que você o abre, escolha um nome e o seu país e toque em «Começar»; pronto, você aparece em «Jogadores». Cada partida que você termina soma à sua pontuação geral, e seus recordes de VECTOR RUNNER, do desafio do dia e dos fliperamas são enviados sozinhos (sem internet, depois). Dá para desligá-la nas Configurações, em «Classificação mundial».',
@@ -269,8 +285,10 @@ const T = {
         vacioComo: 'Впишите имя в игре, играйте с интернетом и станьте первым.',
         error: 'Сейчас не удаётся загрузить рейтинг. Попробуйте чуть позже.', reintentar: 'Повторить',
         sinRetos: 'В эти дни рекордов задания дня пока нет.', sinRecreativos: 'Рекордов в аркадах пока нет.',
-        avisar: 'Пожаловаться на это имя',
-        confirmar: 'Сообщить, что «%s» — неподходящее имя? Если пожалуются несколько человек, оно перестанет показываться.',
+        avisar: 'Пожаловаться на этого игрока',
+        porque: 'Почему вы жалуетесь на «%s»?',
+        motivos: { nombre: 'Оскорбительное имя', trampas: 'Жульничает', suplanta: 'Выдаёт себя за другого' },
+        explica: 'Если пожалуются несколько человек, игрок не показывается до проверки.', cancelar: 'Отмена', enviar: 'Пожаловаться',
         gracias: 'Спасибо, что сообщили.', puesto: '%d-е место',
         comoTitulo: 'Как сюда попасть?',
         comoTexto: 'В игре мировой рейтинг включён по умолчанию: при первом запуске впишите имя, выберите страну и нажмите «Начать» — и вы уже в таблице «Игроки». Каждая законченная партия добавляется к общему счёту, а ваши рекорды в VECTOR RUNNER, задании дня и аркадах отправляются сами (без интернета — позже). Выключить его можно в настройках, в разделе «Мировой рейтинг».',
@@ -286,8 +304,10 @@ const T = {
         vacioComo: 'Isi nama di game, main dengan internet, dan jadilah yang pertama.',
         error: 'Papan peringkat tidak bisa dimuat sekarang. Coba lagi nanti.', reintentar: 'Coba lagi',
         sinRetos: 'Belum ada rekor tantangan harian beberapa hari ini.', sinRecreativos: 'Belum ada rekor game arkade.',
-        avisar: 'Laporkan nama ini',
-        confirmar: 'Laporkan bahwa «%s» bukan nama yang pantas? Jika beberapa orang melaporkannya, nama itu tidak ditampilkan lagi.',
+        avisar: 'Laporkan pemain ini',
+        porque: 'Mengapa Anda melaporkan «%s»?',
+        motivos: { nombre: 'Nama tidak pantas', trampas: 'Curang', suplanta: 'Menyamar sebagai orang lain' },
+        explica: 'Jika beberapa orang melaporkannya, pemain ini tidak ditampilkan sampai diperiksa.', cancelar: 'Batal', enviar: 'Laporkan',
         gracias: 'Terima kasih sudah memberi tahu.', puesto: 'Peringkat %d',
         comoTitulo: 'Bagaimana caranya muncul di sini?',
         comoTexto: 'Di game, papan peringkat dunia aktif sejak awal: saat pertama kali dibuka, isi nama, pilih negaramu, lalu ketuk «Mulai»; kamu langsung muncul di «Pemain». Setiap permainan yang selesai menambah skor keseluruhanmu, dan rekormu di VECTOR RUNNER, tantangan harian, dan game arkade terkirim sendiri (tanpa internet, nanti). Kamu bisa menonaktifkannya di Pengaturan, di «Papan peringkat dunia».',
@@ -997,12 +1017,50 @@ async function pintarTabla(silencioso) {
     }
 }
 
+// Por qué se avisa: un cuadro con los tres motivos. Da el elegido, o '' si se cierra.
+function pedirMotivo(f) {
+    return new Promise(resolver => {
+        const cuadro = crear('dialog', 'motivo'), form = crear('form');
+        const acabar = motivo => { cuadro.close(); cuadro.remove(); resolver(motivo); };
+        const titulo = crear('h2');
+        titulo.id = 'motivo-titulo';
+        titulo.textContent = t('porque', f.nick);
+        cuadro.setAttribute('aria-labelledby', titulo.id);
+        form.append(titulo);
+        for (const [id, texto] of Object.entries(T[estado.idioma].motivos)) {
+            const fila = crear('label'), punto = crear('input');
+            punto.type = 'radio';
+            punto.name = 'motivo';
+            punto.value = id;
+            punto.required = true;
+            fila.append(punto, texto);
+            form.append(fila);
+        }
+        const explica = crear('p'), botones = crear('div', 'motivo-botones');
+        explica.textContent = t('explica');
+        const no = crear('button', 'boton boton-cristal'), si = crear('button', 'boton');
+        no.type = 'button';
+        no.textContent = t('cancelar');
+        no.addEventListener('click', () => acabar(''));
+        si.textContent = t('enviar');
+        botones.append(no, si);
+        form.append(explica, botones);
+        cuadro.append(form);
+        form.addEventListener('submit', e => { e.preventDefault(); acabar(new FormData(form).get('motivo') || ''); });
+        cuadro.addEventListener('click', e => { if (e.target === cuadro) acabar(''); });        // Fuera del cuadro
+        cuadro.addEventListener('close', () => acabar(''));                                     // Con Escape
+        document.body.append(cuadro);
+        cuadro.showModal();
+    });
+}
+
 async function avisar(f, boton) {
-    if (!confirm(t('confirmar', f.nick))) return;
+    const motivo = await pedirMotivo(f);
+    if (!motivo) return;
     boton.disabled = true;
     try {
         await fetch(`${servidor()}/v1/denuncia`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: f.ref }),
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: f.ref, motivo }),
         });
     } catch { /* (Da igual: se da las gracias igual) */ }
     nota(t('gracias'));
@@ -1028,10 +1086,21 @@ async function compartir() {
 }
 
 // --- Los textos fijos, el idioma y los filtros ----------------------------------
+// El aviso que se pone desde el panel de administración (va en /v1/tablas): en
+// español, o en inglés para los demás idiomas.
+let AVISO = null;
+function pintarAvisoPanel() {
+    const texto = AVISO && AVISO[estado.idioma === 'es' ? 'es' : 'en'], caja = $('aviso-panel');
+    caja.hidden = typeof texto !== 'string' || !texto;
+    caja.textContent = caja.hidden ? '' : texto;
+    caja.classList.toggle('problema', !!AVISO && AVISO.tipo === 'aviso');
+}
+
 function pintarTextos() {
     const l = estado.idioma;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    pintarAvisoPanel();
     document.title = `${t('titulo')} · Modo Avión y Viajes`;
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
     $('p-retos-texto').textContent = DATOS.textos.reto[iIdioma()];
@@ -1112,6 +1181,8 @@ async function empezar(silencioso) {
     const antes = JSON.stringify(TABLAS) + JUGADORES;
     try {
         const j = await pedir('/v1/tablas');
+        AVISO = j.aviso && typeof j.aviso === 'object' ? j.aviso : null;
+        pintarAvisoPanel();
         TABLAS = j.tablas || [];
         JUGADORES = Number.isSafeInteger(j.jugadores) ? j.jugadores : 0;
         HOY = typeof j.hoy === 'string' ? j.hoy : '';

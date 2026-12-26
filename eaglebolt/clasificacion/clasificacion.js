@@ -31,13 +31,15 @@ const T = {
         copia: 'El servidor en directo no responde desde tu conexión: son los datos de hace %s min.',
         copiaCorta: 'Hace %s min',
         actualizar: 'Actualizar',
-        avisar: 'Avisar de este nombre',
+        avisar: 'Avisar de este jugador',
         buscar: 'Busca un nombre…',
         cargando: 'Cargando…',
         comoTextoEb: 'En Eaglebolt, pulsa el globo «Mundial» del menú principal (o la tecla G), pon tu nombre de piloto y tu país y pulsa «Darme de alta». Desde entonces, cada partida de un jugador que acabes manda sus puntos (sin internet, en cuanto lo haya) y aquí sale tu mejor partida de cada dificultad. Las misiones y las partidas a dos no cuentan.',
         comoTitulo: '¿Cómo salgo aquí?',
         compartir: 'Copiar el enlace de esta tabla',
-        confirmar: '¿Avisar de que «%s» no es un nombre apropiado? Si avisan varias personas, deja de salir.',
+        porque: '¿Por qué avisas de «%s»?',
+        motivos: { nombre: 'Su nombre es ofensivo', trampas: 'Hace trampas', suplanta: 'Se hace pasar por otra persona' },
+        explica: 'Si avisan varias personas, deja de salir hasta que se revise.', cancelar: 'Cancelar', enviar: 'Avisar',
         copiado: 'Enlace copiado. ¡Reta a tus amigos!',
         descubreEb: 'Descubre Eaglebolt',
         dificil: 'Difícil',
@@ -86,13 +88,15 @@ const T = {
         copia: 'The live server isn’t answering from your connection: this is the data from %s min ago.',
         copiaCorta: '%s min ago',
         actualizar: 'Refresh',
-        avisar: 'Report this name',
+        avisar: 'Report this player',
         buscar: 'Search a name…',
         cargando: 'Loading…',
         comoTextoEb: 'In Eaglebolt, tap the “World” globe on the main menu (or press G), enter your pilot name and your country and tap “Join”. From then on, every single-player game you finish sends its score (without internet, as soon as you’re back online) and your best game on each difficulty shows up here. Missions and two-player games don’t count.',
         comoTitulo: 'How do I get on here?',
         compartir: 'Copy the link to this board',
-        confirmar: 'Report that “%s” is not an appropriate name? If several people report it, it stops showing.',
+        porque: 'Why are you reporting “%s”?',
+        motivos: { nombre: 'Offensive name', trampas: 'Cheating', suplanta: 'Pretending to be someone else' },
+        explica: 'If several people report them, they stop showing until it is reviewed.', cancelar: 'Cancel', enviar: 'Report',
         copiado: 'Link copied. Challenge your friends!',
         descubreEb: 'Discover Eaglebolt',
         dificil: 'Hard',
@@ -141,13 +145,15 @@ const T = {
         copia: '实时服务器在你的网络下没有响应：以下是 %s 分钟前的数据。',
         copiaCorta: '%s 分钟前',
         actualizar: '刷新',
-        avisar: '举报这个名字',
+        avisar: '举报这位玩家',
         buscar: '搜索名字…',
         cargando: '加载中…',
         comoTextoEb: '在 Eaglebolt 中，点主菜单上的“世界”地球（或按 G 键），输入飞行员名字和国家，然后点“加入”。之后，你打完的每一局单人游戏都会发送分数（没网时，等有网再发），这里会显示你在每个难度下的最佳一局。任务和双人游戏不计入。',
         comoTitulo: '怎样才能上榜？',
         compartir: '复制这个榜单的链接',
-        confirmar: '举报“%s”不是合适的名字吗？如果有多人举报，它将不再显示。',
+        porque: '为什么举报“%s”？',
+        motivos: { nombre: '名字不雅', trampas: '作弊', suplanta: '冒充他人' },
+        explica: '如果有多人举报，该玩家将暂不显示，直到审核完成。', cancelar: '取消', enviar: '举报',
         copiado: '链接已复制。去挑战你的朋友吧！',
         descubreEb: '了解 Eaglebolt',
         dificil: '困难',
@@ -196,13 +202,15 @@ const T = {
         copia: 'आपके कनेक्शन से लाइव सर्वर जवाब नहीं दे रहा: ये %s मिनट पहले के आँकड़े हैं।',
         copiaCorta: '%s मिनट पहले',
         actualizar: 'ताज़ा करें',
-        avisar: 'इस नाम की शिकायत करें',
+        avisar: 'इस खिलाड़ी की शिकायत करें',
         buscar: 'कोई नाम खोजें…',
         cargando: 'लोड हो रहा है…',
         comoTextoEb: 'Eaglebolt में मुख्य मेनू पर “World” ग्लोब दबाएँ (या G कुंजी), अपना पायलट नाम और देश डालें और “Join” दबाएँ। उसके बाद, आपका हर पूरा किया गया एक-खिलाड़ी खेल अपना स्कोर भेजता है (इंटरनेट न हो तो, मिलते ही) और यहाँ हर कठिनाई में आपका सबसे अच्छा खेल दिखता है। मिशन और दो खिलाड़ियों वाले खेल नहीं गिने जाते।',
         comoTitulo: 'मैं यहाँ कैसे आऊँ?',
         compartir: 'इस तालिका का लिंक कॉपी करें',
-        confirmar: 'क्या शिकायत करें कि «%s» उचित नाम नहीं है? कई लोग शिकायत करें तो यह दिखना बंद हो जाता है।',
+        porque: '«%s» की शिकायत क्यों कर रहे हैं?',
+        motivos: { nombre: 'नाम आपत्तिजनक है', trampas: 'धोखा देकर खेलता है', suplanta: 'किसी और के नाम से खेलता है' },
+        explica: 'कई लोग शिकायत करें तो जाँच होने तक यह नाम नहीं दिखता।', cancelar: 'रद्द करें', enviar: 'शिकायत करें',
         copiado: 'लिंक कॉपी हो गया। अपने दोस्तों को चुनौती दें!',
         descubreEb: 'Eaglebolt देखें',
         dificil: 'कठिन',
@@ -251,13 +259,15 @@ const T = {
         copia: 'الخادم المباشر لا يستجيب من اتصالك: هذه بيانات قبل %s دقيقة.',
         copiaCorta: 'قبل %s دقيقة',
         actualizar: 'تحديث',
-        avisar: 'الإبلاغ عن هذا الاسم',
+        avisar: 'الإبلاغ عن هذا اللاعب',
         buscar: 'ابحث عن اسم…',
         cargando: 'جارٍ التحميل…',
         comoTextoEb: 'في Eaglebolt، اضغط على الكرة الأرضية «World» في القائمة الرئيسية (أو المفتاح G)، واكتب اسمك كطيار وبلدك، ثم اضغط «Join». بعد ذلك، كل مباراة فردية تنهيها ترسل نقاطها (من دون إنترنت، فور توفره) ويظهر هنا أفضل مباراة لك في كل مستوى صعوبة. المهمات والمباريات الثنائية لا تُحتسب.',
         comoTitulo: 'كيف أظهر هنا؟',
         compartir: 'انسخ رابط هذا الجدول',
-        confirmar: 'هل تريد الإبلاغ عن أن «%s» ليس اسمًا لائقًا؟ إذا أبلغ عنه عدة أشخاص يتوقف ظهوره.',
+        porque: 'لماذا تبلّغ عن «%s»؟',
+        motivos: { nombre: 'اسمه مسيء', trampas: 'يغش', suplanta: 'ينتحل شخصية غيره' },
+        explica: 'إذا أبلغ عنه عدة أشخاص يتوقف ظهوره حتى تتم المراجعة.', cancelar: 'إلغاء', enviar: 'إبلاغ',
         copiado: 'تم نسخ الرابط. تحدَّ أصدقاءك!',
         descubreEb: 'اكتشف Eaglebolt',
         dificil: 'صعب',
@@ -306,13 +316,15 @@ const T = {
         copia: 'Le serveur en direct ne répond pas depuis votre connexion\u00a0: voici les données d’il y a %s\u00a0min.',
         copiaCorta: 'Il y a %s\u00a0min',
         actualizar: 'Actualiser',
-        avisar: 'Signaler ce nom',
+        avisar: 'Signaler ce joueur',
         buscar: 'Chercher un nom…',
         cargando: 'Chargement…',
         comoTextoEb: 'Dans Eaglebolt, touchez le globe « Mondial » du menu principal (ou la touche G), indiquez votre nom de pilote et votre pays, puis touchez « M’inscrire ». Ensuite, chaque partie en solo que vous terminez envoie son score (sans internet, dès que la connexion revient) et votre meilleure partie de chaque difficulté apparaît ici. Les missions et les parties à deux ne comptent pas.',
         comoTitulo: 'Comment apparaître ici ?',
         compartir: 'Copier le lien de ce classement',
-        confirmar: 'Signaler que « %s » n’est pas un nom approprié ? Si plusieurs personnes le signalent, il n’apparaît plus.',
+        porque: 'Pourquoi signaler «\u00a0%s\u00a0»\u00a0?',
+        motivos: { nombre: 'Nom offensant', trampas: 'Triche', suplanta: 'Usurpation d’identité' },
+        explica: 'Si plusieurs personnes le signalent, il n’apparaît plus jusqu’à vérification.', cancelar: 'Annuler', enviar: 'Signaler',
         copiado: 'Lien copié. Défiez vos amis !',
         descubreEb: 'Découvrir Eaglebolt',
         dificil: 'Difficile',
@@ -361,13 +373,15 @@ const T = {
         copia: 'আপনার সংযোগ থেকে লাইভ সার্ভার সাড়া দিচ্ছে না: এগুলো %s মিনিট আগের তথ্য।',
         copiaCorta: '%s মিনিট আগে',
         actualizar: 'রিফ্রেশ করুন',
-        avisar: 'এই নামটি রিপোর্ট করুন',
+        avisar: 'এই খেলোয়াড়কে রিপোর্ট করুন',
         buscar: 'একটি নাম খুঁজুন…',
         cargando: 'লোড হচ্ছে…',
         comoTextoEb: 'Eaglebolt-এ মূল মেনুর “World” গ্লোবে চাপুন (বা G কী), আপনার পাইলট নাম আর দেশ দিন, তারপর “Join” চাপুন। এরপর আপনার শেষ করা প্রতিটি একক খেলা তার পয়েন্ট পাঠায় (ইন্টারনেট না থাকলে, পাওয়া মাত্র) আর এখানে প্রতিটি কাঠিন্যে আপনার সেরা খেলা দেখা যায়। মিশন আর দুজনের খেলা গোনা হয় না।',
         comoTitulo: 'আমি এখানে কীভাবে আসব?',
         compartir: 'এই তালিকার লিংক কপি করুন',
-        confirmar: '«%s» উপযুক্ত নাম নয় বলে রিপোর্ট করবেন? কয়েকজন রিপোর্ট করলে এটি আর দেখা যায় না।',
+        porque: '«%s»-কে কেন রিপোর্ট করছেন?',
+        motivos: { nombre: 'নামটি আপত্তিকর', trampas: 'প্রতারণা করে', suplanta: 'অন্যের পরিচয় ব্যবহার করে' },
+        explica: 'কয়েকজন রিপোর্ট করলে যাচাই না হওয়া পর্যন্ত এটি দেখা যায় না।', cancelar: 'বাতিল', enviar: 'রিপোর্ট করুন',
         copiado: 'লিংক কপি হয়েছে। বন্ধুদের চ্যালেঞ্জ করুন!',
         descubreEb: 'Eaglebolt দেখুন',
         dificil: 'কঠিন',
@@ -416,13 +430,15 @@ const T = {
         copia: 'O servidor ao vivo não está respondendo na sua conexão: estes são os dados de %s min atrás.',
         copiaCorta: 'Há %s min',
         actualizar: 'Atualizar',
-        avisar: 'Denunciar este nome',
+        avisar: 'Denunciar este jogador',
         buscar: 'Procure um nome…',
         cargando: 'Carregando…',
         comoTextoEb: 'No Eaglebolt, toque no globo “Mundial” do menu principal (ou na tecla G), coloque seu nome de piloto e seu país e toque em “Entrar”. A partir daí, cada partida de um jogador que você terminar envia a pontuação (sem internet, assim que houver conexão) e aqui aparece sua melhor partida em cada dificuldade. As missões e as partidas a dois não contam.',
         comoTitulo: 'Como apareço aqui?',
         compartir: 'Copiar o link desta tabela',
-        confirmar: 'Denunciar que «%s» não é um nome apropriado? Se várias pessoas denunciarem, ele deixa de aparecer.',
+        porque: 'Por que denunciar «%s»?',
+        motivos: { nombre: 'Nome ofensivo', trampas: 'Trapaça', suplanta: 'Finge ser outra pessoa' },
+        explica: 'Se várias pessoas denunciarem, deixa de aparecer até ser revisto.', cancelar: 'Cancelar', enviar: 'Denunciar',
         copiado: 'Link copiado. Desafie seus amigos!',
         descubreEb: 'Conheça Eaglebolt',
         dificil: 'Difícil',
@@ -471,13 +487,15 @@ const T = {
         copia: 'Сервер не отвечает с вашего подключения: это данные %s мин назад.',
         copiaCorta: '%s мин назад',
         actualizar: 'Обновить',
-        avisar: 'Пожаловаться на это имя',
+        avisar: 'Пожаловаться на этого игрока',
         buscar: 'Найти имя…',
         cargando: 'Загрузка…',
         comoTextoEb: 'В Eaglebolt нажмите на глобус «Мир» в главном меню (или клавишу G), введите имя пилота и страну и нажмите «Участвовать». После этого каждая законченная одиночная игра отправляет свои очки (без интернета — как только он появится), а здесь показывается ваша лучшая игра на каждом уровне сложности. Миссии и игры вдвоём не считаются.',
         comoTitulo: 'Как сюда попасть?',
         compartir: 'Скопировать ссылку на эту таблицу',
-        confirmar: 'Сообщить, что «%s» — неподходящее имя? Если пожалуются несколько человек, оно перестанет показываться.',
+        porque: 'Почему вы жалуетесь на «%s»?',
+        motivos: { nombre: 'Оскорбительное имя', trampas: 'Жульничает', suplanta: 'Выдаёт себя за другого' },
+        explica: 'Если пожалуются несколько человек, игрок не показывается до проверки.', cancelar: 'Отмена', enviar: 'Пожаловаться',
         copiado: 'Ссылка скопирована. Бросьте вызов друзьям!',
         descubreEb: 'Узнать об Eaglebolt',
         dificil: 'Сложный',
@@ -526,13 +544,15 @@ const T = {
         copia: 'Server langsung tidak merespons dari koneksimu: ini data %s menit yang lalu.',
         copiaCorta: '%s menit lalu',
         actualizar: 'Muat ulang',
-        avisar: 'Laporkan nama ini',
+        avisar: 'Laporkan pemain ini',
         buscar: 'Cari nama…',
         cargando: 'Memuat…',
         comoTextoEb: 'Di Eaglebolt, ketuk bola dunia “World” di menu utama (atau tombol G), masukkan nama pilot dan negaramu, lalu ketuk “Join”. Sejak itu, setiap permainan satu pemain yang kamu selesaikan mengirim skornya (tanpa internet, begitu ada koneksi) dan permainan terbaikmu di setiap tingkat kesulitan muncul di sini. Misi dan permainan berdua tidak dihitung.',
         comoTitulo: 'Bagaimana caranya muncul di sini?',
         compartir: 'Salin tautan papan ini',
-        confirmar: 'Laporkan bahwa «%s» bukan nama yang pantas? Jika beberapa orang melaporkannya, nama itu tidak ditampilkan lagi.',
+        porque: 'Mengapa Anda melaporkan «%s»?',
+        motivos: { nombre: 'Nama tidak pantas', trampas: 'Curang', suplanta: 'Menyamar sebagai orang lain' },
+        explica: 'Jika beberapa orang melaporkannya, pemain ini tidak ditampilkan sampai diperiksa.', cancelar: 'Batal', enviar: 'Laporkan',
         copiado: 'Tautan disalin. Tantang teman-temanmu!',
         descubreEb: 'Kenali Eaglebolt',
         dificil: 'Sulit',
@@ -1181,12 +1201,50 @@ function marcarYoEb() {
     pintarBarraYo();
 }
 
+// Por qué se avisa: un cuadro con los tres motivos. Da el elegido, o '' si se cierra.
+function pedirMotivo(f) {
+    return new Promise(resolver => {
+        const cuadro = crear('dialog', 'motivo'), form = crear('form');
+        const acabar = motivo => { cuadro.close(); cuadro.remove(); resolver(motivo); };
+        const titulo = crear('h2');
+        titulo.id = 'motivo-titulo';
+        titulo.textContent = t('porque', f.nick);
+        cuadro.setAttribute('aria-labelledby', titulo.id);
+        form.append(titulo);
+        for (const [id, texto] of Object.entries(T[estado.idioma].motivos)) {
+            const fila = crear('label'), punto = crear('input');
+            punto.type = 'radio';
+            punto.name = 'motivo';
+            punto.value = id;
+            punto.required = true;
+            fila.append(punto, texto);
+            form.append(fila);
+        }
+        const explica = crear('p'), botones = crear('div', 'motivo-botones');
+        explica.textContent = t('explica');
+        const no = crear('button', 'boton boton-cristal'), si = crear('button', 'boton');
+        no.type = 'button';
+        no.textContent = t('cancelar');
+        no.addEventListener('click', () => acabar(''));
+        si.textContent = t('enviar');
+        botones.append(no, si);
+        form.append(explica, botones);
+        cuadro.append(form);
+        form.addEventListener('submit', e => { e.preventDefault(); acabar(new FormData(form).get('motivo') || ''); });
+        cuadro.addEventListener('click', e => { if (e.target === cuadro) acabar(''); });        // Fuera del cuadro
+        cuadro.addEventListener('close', () => acabar(''));                                     // Con Escape
+        document.body.append(cuadro);
+        cuadro.showModal();
+    });
+}
+
 async function avisarEb(f, boton) {
-    if (!confirm(t('confirmar', f.nick))) return;
+    const motivo = await pedirMotivo(f);
+    if (!motivo) return;
     boton.disabled = true;
     try {
         await fetch(`${servidorEb()}/v1/denuncia`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: f.ref }),
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: f.ref, motivo }),
         });
     } catch { /* (Da igual: se da las gracias igual) */ }
     nota(t('gracias'));
@@ -1246,6 +1304,8 @@ async function empezarEb(silencioso) {
     eb.empezado = true;
     try {
         const j = await pedir('/v1/tablas');
+        AVISO = j.aviso && typeof j.aviso === 'object' ? j.aviso : null;
+        pintarAvisoPanel();
         const n = v => Number.isSafeInteger(v) && v > 0 ? v : 0;
         const tablas = Array.isArray(j.tablas) ? j.tablas : [];
         eb.tablas = [0, 1, 2].map(i => n((tablas.find(x => x && x.tabla === 'puntos-' + i) || {}).jugadores));
@@ -1307,10 +1367,21 @@ async function compartir() {
 }
 
 // --- Los textos fijos, el idioma y la dirección ---------------------------------
+// El aviso que se pone desde el panel de administración (va en /v1/tablas): en
+// español, o en inglés para los demás idiomas.
+let AVISO = null;
+function pintarAvisoPanel() {
+    const texto = AVISO && AVISO[estado.idioma === 'es' ? 'es' : 'en'], caja = $('aviso-panel');
+    caja.hidden = typeof texto !== 'string' || !texto;
+    caja.textContent = caja.hidden ? '' : texto;
+    caja.classList.toggle('problema', !!AVISO && AVISO.tipo === 'aviso');
+}
+
 function pintarTextos() {
     const l = estado.idioma;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    pintarAvisoPanel();
     document.title = `${t('titulo')} · Eaglebolt`;
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
     $('sub').textContent = t('subEb');
