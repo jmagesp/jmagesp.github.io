@@ -2,12 +2,12 @@
 // menú, las flechas del teclado, los números 1–6, la rueda del ratón, el
 // dedo (deslizando) o un mando (LB/RB). Une el resto de módulos.
 
-import { iniciarFondo } from './fondo.js?v=20261226g';
-import { suena, sonidoActivo, ponerSonido } from './sonido.js?v=20261226g';
-import { iniciarLogros, conseguir, anotar, tostada, confeti } from './logros.js?v=20261226g';
-import { crearVisor, iniciarEscena, iniciarMoviles } from './capturas.js?v=20261226g';
-import { iniciarRuleta } from './ruleta.js?v=20261226g';
-import { iniciarVivo } from './vivo.js?v=20261226g';
+import { iniciarFondo } from './fondo.js?v=20261226h';
+import { suena, sonidoActivo, ponerSonido } from './sonido.js?v=20261226h';
+import { iniciarLogros, conseguir, anotar, tostada, confeti } from './logros.js?v=20261226h';
+import { crearVisor, iniciarEscena, iniciarMoviles } from './capturas.js?v=20261226h';
+import { iniciarRuleta } from './ruleta.js?v=20261226h';
+import { iniciarVivo } from './vivo.js?v=20261226h';
 
 const html = document.documentElement;
 html.classList.add('js');

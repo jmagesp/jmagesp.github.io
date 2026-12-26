@@ -1,7 +1,7 @@
 // Los logros de la web: catorce medallas por explorarla, como en los juegos.
 // Se guardan en este aparato (localStorage), sin cuentas ni servidores.
 
-import { suena } from './sonido.js?v=20261226g';
+import { suena } from './sonido.js?v=20261226h';
 
 const CLAVE = 'jmagesp-web';
 const vacio = () => ({ logros: {}, eb: [], ma: [], pantallas: [], idiomas: [] });
