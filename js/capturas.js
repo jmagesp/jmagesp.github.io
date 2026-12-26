@@ -3,8 +3,8 @@
 // abanico de Modo Avión y Viajes y de ChatMule (se arrastran, se giran con la
 // rueda o las flechas).
 
-import { suena } from './sonido.js?v=20261226f';
-import { anotar } from './logros.js?v=20261226f';
+import { suena } from './sonido.js?v=20261226g';
+import { anotar } from './logros.js?v=20261226g';
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const visible = (el) => !!(el && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');

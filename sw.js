@@ -5,7 +5,7 @@
 // Todo lo demás (la clasificación, los manuales, el vídeo, otros dominios…)
 // va directo a la red, como si este archivo no existiera.
 
-const V = '20261226f';
+const V = '20261226g';
 const CAJA = `jmagesp-${V}`;
 const MODULOS = ['web', 'fondo', 'sonido', 'logros', 'capturas', 'ruleta', 'vivo'];
 const PRECARGA = [
