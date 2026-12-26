@@ -5,13 +5,13 @@
 // Todo lo demás (la clasificación, los manuales, el vídeo, otros dominios…)
 // va directo a la red, como si este archivo no existiera.
 
-const V = '20261222d';
+const V = '20261226f';
 const CAJA = `jmagesp-${V}`;
 const MODULOS = ['web', 'fondo', 'sonido', 'logros', 'capturas', 'ruleta', 'vivo'];
 const PRECARGA = [
   './', './en/', `./css/web.css?v=${V}`, ...MODULOS.map((m) => `./js/${m}.js?v=${V}`),
   './favicon.svg', './img/app-180.png', './img/app-192.png', './manifest.webmanifest', './en/manifest.webmanifest',
-  './img/eb-icon.png', './img/ma-icon.png', './img/eb-arte-cerezos-960.webp', './img/ma-key-960.webp', './img/eb-video-poster.webp',
+  './img/eb-icon.png', './img/ma-icon.png', './img/cm-icon.png', './img/eb-arte-cerezos-960.webp', './img/ma-key-960.webp', './img/eb-video-poster.webp',
 ];
 const NUESTRO = /^\/(?:(?:en\/)?(?:index\.html)?|(?:css|js|img)\/.+|(?:en\/)?manifest\.webmanifest|favicon\.svg)$/;
 

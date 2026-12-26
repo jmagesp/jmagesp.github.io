@@ -1,6 +1,6 @@
 /* =====================================================================
    jmagesp · la web de los juegos
-   Cinco pantallas que caben enteras (sin desplazarse hacia abajo en el
+   Seis pantallas que caben enteras (sin desplazarse hacia abajo en el
    ordenador), un cielo en WebGL detrás y el color de cada pantalla.
    Sin JavaScript, las pantallas van una debajo de otra, como una web normal.
    ===================================================================== */
@@ -35,6 +35,7 @@
 }
 body[data-pantalla="eaglebolt"] { --a1: #ff7a3d; --a2: #ffd23f; --sx: -.42; }
 body[data-pantalla="modo-avion"] { --a1: #38b6ff; --a2: #7cf2c9; --sx: .42; }
+body[data-pantalla="apps"] { --a1: #35d6a6; --a2: #b6ffd8; --sx: -.42; }
 body[data-pantalla="clasificacion"] { --a1: #ffb21f; --a2: #fff1a6; --sx: 0; }
 body[data-pantalla="ayuda"] { --a1: #a78bfa; --a2: #4fe3ff; --sx: 0; }
 
@@ -154,7 +155,7 @@ html.gl .fondo-css { opacity: 0; transition: opacity 1.2s ease; }
 .abajo {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: var(--abajo);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   background: rgba(10, 5, 28, .9); border-top: 1px solid var(--linea);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -590,7 +591,28 @@ html.js .movil.centro { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 30px 70
 html:not(.js) .portatil { margin-top: 18px; }
 
 /* ---------------------------------------------------------------------
-   4 · La clasificación mundial
+   4 · Apps (ChatMule, próximamente): el vídeo y el ordenador, o el móvil
+   --------------------------------------------------------------------- */
+.sello-pronto { color: #241400; background: var(--oro); border-color: transparent; font-weight: 800; }
+.sello-pronto svg { width: 15px; height: 15px; stroke-width: 2.4; }
+.p-ap .filtros { align-self: center; max-width: 100%; }
+.p-ap .filtros button svg { width: 15px; height: 15px; }
+.ap-caja { display: grid; min-width: 0; }
+.ap-caja > div { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+html:not(.js) .ap-caja { display: flex; flex-direction: column; gap: 18px; }
+html.js #media-ap[data-cat="movil"] .ap-escena, html.js #media-ap:not([data-cat="movil"]) .ap-moviles { display: none; }
+.p-ap .movil { aspect-ratio: 9 / 16; border-width: 3px; border-radius: 22px; background: #5c200b; }
+.p-ap .movil img { border-radius: 19px; }
+.p-ap .escena-marco { background: #2a0e05; }
+/* (La portada del vídeo lleva el nombre a la izquierda: que la flecha no lo tape) */
+.p-ap .escena.es-video .flecha.ant { display: none; }
+.ap-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tienda-pronto { border-style: dashed; background: rgba(5, 3, 12, .55); cursor: default; }
+.tienda-pronto:hover { transform: none; border-color: rgba(255, 255, 255, .28); box-shadow: none; }
+.tienda-pronto small { color: #ffd66b; }
+
+/* ---------------------------------------------------------------------
+   5 · La clasificación mundial
    --------------------------------------------------------------------- */
 .clasif-cabeza { display: flex; flex-direction: column; gap: 12px; }
 .clasif-cabeza > div:first-child { display: flex; flex-direction: column; gap: 8px; }
@@ -676,7 +698,7 @@ html.js .pantalla.activa .peana { animation: crece .9s var(--muelle) both; trans
 html:not(.js) .tablon-mas { align-self: flex-start; }
 
 /* ---------------------------------------------------------------------
-   5 · Todo a mano
+   6 · Todo a mano
    --------------------------------------------------------------------- */
 .ayuda-cabeza { display: flex; flex-direction: column; gap: 6px; }
 .ayuda-cabeza p { color: var(--suave); font-size: .92rem; }
@@ -805,6 +827,15 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   .promesas li { padding: 8px 10px; }
   .promesas span { display: none; }
 }
+@media (max-width: 599px) {
+  .abajo a { font-size: .6rem; letter-spacing: -.01em; }
+  .abajo a span { padding: 0; }
+  .p-ap .juego-info { gap: 10px; }
+  .p-ap .escena.es-video .escena-pie { display: none; }
+  .p-ap .escena-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .p-ap .escena-play svg { width: 24px; height: 24px; }
+  html.js .p-ap .moviles { height: clamp(280px, calc(100dvh - 366px), 470px); }
+}
 @media (max-width: 359px) {
   .botones { flex-wrap: wrap; }
 }
@@ -916,6 +947,11 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   html.js .moviles { height: clamp(320px, calc(100dvh - var(--arriba) - 190px), 600px); }
   .portatil { max-width: min(100%, calc((100dvh - var(--arriba) - 230px) * 1.62)); }
 
+  /* Las apps: las dos vistas ocupan lo mismo, y al cambiar no se mueve nada */
+  html.js #media-ap[data-cat="movil"] .ap-escena, html.js #media-ap:not([data-cat="movil"]) .ap-moviles { display: flex; visibility: hidden; pointer-events: none; }
+  html.js .p-ap .moviles { height: clamp(300px, calc(100dvh - var(--arriba) - 260px), 500px); }
+  .ap-acciones .boton { display: none; } /* (el vídeo ya está al lado) */
+
   /* La clasificación */
   .tablones { grid-template-columns: 1fr 1fr; flex: 1 1 auto; max-height: 660px; gap: clamp(16px, 2vw, 28px); }
   .tablon { padding: 16px 20px; }
@@ -939,6 +975,15 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   .tostadas { top: calc(var(--arriba) + 14px); }
 }
 
+/* Ordenador estrecho: el menú, sin iconos, para que quepan las seis pestañas */
+@media (min-width: 960px) and (max-width: 1140px) {
+  .marca, .barra-der { min-width: 0; }
+  .menu a { padding: 9px 11px; white-space: nowrap; }
+  .menu a svg { display: none; }
+}
+@media (min-width: 960px) and (max-width: 1140px), (min-width: 960px) and (max-width: 1240px) and (max-height: 820px), (min-width: 960px) and (max-height: 700px) {
+  .p-ap .ventajas span { display: none; }
+}
 @media (min-width: 960px) and (max-height: 800px) {
   .p-ma .juego-info { gap: 8px; }
 }

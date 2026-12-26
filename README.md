@@ -1,19 +1,21 @@
 # Juegos de jmagesp
 
-Página web de **Eaglebolt** y **Modo Avión y Viajes**, publicada en
-<https://jmagesp.github.io/> (en inglés, en <https://jmagesp.github.io/en/>).
+Página web de **Eaglebolt**, **Modo Avión y Viajes** y, próximamente,
+**ChatMule**, publicada en <https://jmagesp.github.io/> (en inglés, en
+<https://jmagesp.github.io/en/>).
 
-Cinco pantallas a pantalla completa, sin apenas desplazarse hacia abajo:
-Inicio, Eaglebolt, Modo Avión, Clasificación (en directo) y Ayuda. Se pasa de
-una a otra con el menú, las flechas del teclado, los números 1–5, la rueda del
-ratón, deslizando el dedo o con un mando.
+Seis pantallas a pantalla completa, sin apenas desplazarse hacia abajo:
+Inicio, Eaglebolt, Modo Avión, Apps (ChatMule), Clasificación (en directo) y
+Ayuda. Se pasa de una a otra con el menú, las flechas del teclado, los números
+1–6, la rueda del ratón, deslizando el dedo o con un mando.
 
 - `index.html` y `en/index.html`: las dos páginas, **generadas** (no se editan
   a mano).
 - `fuente/`: de donde salen.
   - `plantilla.html`: la página, con `[[huecos]]` para los textos y enlaces.
   - `construir_web.py`: los textos en español e inglés, los enlaces de las
-    tiendas y los manuales, y el generador.
+    tiendas y los manuales, las capturas de Modo Avión y de ChatMule, y el
+    generador.
   - `galeria_eb.json` (capturas de Eaglebolt) y `catalogo.json` (los 134
     juegos de Modo Avión y Viajes).
 - `css/web.css`: el diseño (colores por pantalla, móvil y ordenador).
@@ -31,7 +33,8 @@ ratón, deslizando el dedo o con un mando.
 - `404.html`: la página de «no encontrada».
 - `clasificacion/` y `eaglebolt/`: la clasificación completa y el manual de
   Eaglebolt.
-- `img/` y `video/`: capturas, iconos y el tráiler.
+- `img/` y `video/`: capturas, iconos y los vídeos (las de ChatMule empiezan
+  por `cm-`).
 
 ## Cambiar algo
 
@@ -41,7 +44,7 @@ ratón, deslizando el dedo o con un mando.
    y una letra):
 
    ```
-   python fuente/construir_web.py . 20261222a
+   python fuente/construir_web.py . 20261226a
    ```
 
 3. Sube los cambios a `main`: GitHub Pages lo publica solo en un par de

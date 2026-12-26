@@ -107,22 +107,27 @@ h1 { display: flex; align-items: center; justify-content: center; gap: .3em; fle
   background: var(--noche-2); box-shadow: 0 24px 60px -30px rgba(0,0,0,.9), inset 0 0 0 1px var(--borde);
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, filter .35s, opacity .35s;
 }
-.juego-carta[aria-pressed="false"] { filter: saturate(.55) brightness(.75); opacity: .85; }
-.juego-carta:hover { transform: translateY(-4px); filter: none; opacity: 1; }
-.juego-carta[aria-pressed="true"] { box-shadow: 0 30px 70px -30px rgba(255,160,40,.6), 0 0 0 3px var(--oro), 0 0 40px -6px rgba(255,196,61,.6); }
+/* (La de esta página, Eaglebolt, resaltada; la de Modo Avión y Viajes, un enlace a la suya.) */
+.juego-carta[aria-current="page"] { cursor: default; box-shadow: 0 30px 70px -30px rgba(255,160,40,.6), 0 0 0 3px var(--oro), 0 0 40px -6px rgba(255,196,61,.6); }
+a.juego-carta { color: inherit; text-decoration: none; filter: saturate(.8) brightness(.88); }
+a.juego-carta:hover, a.juego-carta:focus-visible { transform: translateY(-4px); filter: none; }
 .juego-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 6s ease; }
-.juego-carta:hover .juego-fondo, .juego-carta[aria-pressed="true"] .juego-fondo { transform: scale(1.06); }
+a.juego-carta:hover .juego-fondo, .juego-carta[aria-current="page"] .juego-fondo { transform: scale(1.06); }
 .juego-carta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,10,31,0) 25%, rgba(7,10,31,.92) 100%); }
 .juego-pie { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 14px; }
 .juego-icono { width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.5); flex: none; }
 .juego-nombre { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.juego-ir { flex: none; margin-inline-start: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); backdrop-filter: blur(6px); transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+.juego-ir svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+[dir="rtl"] .juego-ir svg { transform: scaleX(-1); }
+a.juego-carta:hover .juego-ir, a.juego-carta:focus-visible .juego-ir { background: var(--oro); transform: translateX(4px); }
+[dir="rtl"] a.juego-carta:hover .juego-ir, [dir="rtl"] a.juego-carta:focus-visible .juego-ir { transform: translateX(-4px); }
+a.juego-carta:hover .juego-ir svg, a.juego-carta:focus-visible .juego-ir svg { stroke: #1a0b10; }
 .juego-nombre strong { font-family: var(--display); font-weight: 800; font-size: clamp(17px, 2.2vw, 23px); letter-spacing: -.02em; line-height: 1.1; }
 .estado { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .estado.vivo { background: rgba(62,224,143,.16); color: #8ff5c0; box-shadow: inset 0 0 0 1px rgba(62,224,143,.4); }
 .estado.vivo .latido { width: 7px; height: 7px; background: var(--verde); animation-name: latido-verde; }
 @keyframes latido-verde { 70% { box-shadow: 0 0 0 8px rgba(62,224,143,0); } 100% { box-shadow: 0 0 0 0 rgba(62,224,143,0); } }
-.estado.pronto { background: var(--degradado-fuego); color: #1a0b10; }
-.estado.grande { font-size: 14px; padding: 6px 16px; }
 
 /* ---------- Pestañas ---------- */
 .pestanas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
@@ -177,7 +182,9 @@ body.cargando #actualizar svg { animation: gira .9s linear infinite; }
    El «En directo» pasa a ámbar y quieto, con cuándo es la copia. */
 .copia { max-width: 640px; margin: 10px auto 0; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; text-align: center; color: #ffe3a3; background: rgba(255,196,61,.10); box-shadow: inset 0 0 0 1px rgba(255,196,61,.32); }
 .en-copia .en-vivo { background: rgba(255,196,61,.12); color: #ffe3a3; box-shadow: inset 0 0 0 1px rgba(255,196,61,.38); }
-.en-copia .latido { background: #ffc43d; animation: none; box-shadow: none; }
+/* (La tarjeta de Modo Avión y Viajes, no: su página tiene su propio servidor.) */
+.en-copia .latido:not(#ir-ma *) { background: #ffc43d; animation: none; box-shadow: none; }
+.en-copia .estado.vivo:not(#ir-ma *) { background: rgba(255,196,61,.14); color: #ffe3a3; box-shadow: inset 0 0 0 1px rgba(255,196,61,.4); }
 
 /* ---------- Podio ---------- */
 .podio {
@@ -368,6 +375,8 @@ body.cargando-eb #eb-actualizar svg { animation: gira .9s linear infinite; }
   .juego-pie { left: 10px; right: 10px; bottom: 10px; gap: 8px; flex-direction: column; align-items: flex-start; }
   .juego-icono { width: 40px; height: 40px; border-radius: 11px; }
   .juego-nombre strong { font-size: 14px; }
+  .juego-ir { position: absolute; inset-inline-end: 0; bottom: 0; width: 36px; height: 36px; }
+  .juego-ir svg { width: 17px; height: 17px; }
   .estado { font-size: 10px; padding: 2px 8px; }
   .pestanas { gap: 6px; }
   .pestanas button { padding: 10px 14px; font-size: 13.5px; gap: 7px; }

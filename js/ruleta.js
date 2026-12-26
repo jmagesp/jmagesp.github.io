@@ -2,8 +2,8 @@
 // siempre en uno que aún no has descubierto) y lo marca en su sección. Lo
 // descubierto se guarda en este aparato; descubrirlos todos tiene premio.
 
-import { suena } from './sonido.js?v=20261222d';
-import { conseguir } from './logros.js?v=20261222d';
+import { suena } from './sonido.js?v=20261226f';
+import { conseguir } from './logros.js?v=20261226f';
 
 const CLAVE = 'ruleta-vistos';
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;

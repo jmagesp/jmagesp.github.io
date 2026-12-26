@@ -133,11 +133,26 @@ T = {
         "compartir": "Compartir la web", "instalar": "Instalar la web",
         "sin_conexion": "Como los juegos, esta web también funciona sin conexión una vez abierta.",
         "legal": "© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation.",
-        "pista": "<kbd>←</kbd><kbd>→</kbd> cambiar de pantalla · <kbd>1</kbd>–<kbd>5</kbd> ir directo",
+        "v_app": "La app", "v_capturas_ap": "Vídeo y capturas", "ap_f_pc": "Vídeo y ordenador", "ap_f_movil": "Móvil",
+        "ap_escena_aria": "Vídeo y capturas de ChatMule en el ordenador", "ap_moviles_aria": "Capturas de ChatMule en el móvil",
+        "ap_video": "chatmule.mp4", "ap_vid_t": "ChatMule en menos de un minuto",
+        "ap_vid_x": "Añadir a alguien, hablar, enviar archivos y compartir carpetas.",
+        "ap_sello": "Próximamente · Android y Windows", "ap_lema": "Mensajes y archivos, de equipo a equipo.",
+        "ap_desc": "Una app para hablar y pasar archivos con quien tú aceptas. Los dos equipos se conectan directamente siempre que pueden, y tus chats se guardan cifrados en tu dispositivo, no en la nube.",
+        "ap_v1t": "Cifrado de extremo a extremo", "ap_v1x": "Solo puede leerlo quien habla contigo.",
+        "ap_v2t": "Sin teléfono ni correo", "ap_v2x": "Tienes tu propio número y decides quién te escribe.",
+        "ap_v3t": "Archivos sin rodeos", "ap_v3x": "Fotos, vídeos y documentos en su calidad original.",
+        "ap_v4t": "Carpetas compartidas", "ap_v4x": "Enteras, con los contactos o grupos que elijas.",
+        "ap_v5t": "Grupos y notas", "ap_v5x": "Hasta 20 personas, con notas de voz y de vídeo.",
+        "ap_v6t": "A tu gusto", "ap_v6x": "Siete colores, modo oscuro y 46 idiomas.",
+        "ap_ver_video": "Ver el vídeo", "ap_pronto_en": "Próximamente en",
+        "ap_nota": "Sin anuncios. Las personas y los mensajes del vídeo y de las capturas son inventados.",
+        "pista": "<kbd>←</kbd><kbd>→</kbd> cambiar de pantalla · <kbd>1</kbd>–<kbd>6</kbd> ir directo",
         "visor_aria": "Capturas", "cerrar": "Cerrar",
         "lg_titulo": "Tus logros en la web", "lg_sub": "Explora la web y ve desbloqueándolos. Se guardan en este aparato.",
         "lg_borrar": "Empezar de cero",
-        "menu": ["Inicio", "Eaglebolt", "Modo Avión", "Clasificación", "Ayuda"],
+        "menu": ["Inicio", "Eaglebolt", "Modo Avión", "Apps", "Clasificación", "Ayuda"],
+        "abajo": ["Inicio", "Eaglebolt", "Modo Avión", "Apps", "Ranking", "Ayuda"],  # (en el móvil, más cortos)
         "og_locale": "es_ES", "og_locale_alt": "en_US",
     },
     "en": {
@@ -218,11 +233,26 @@ T = {
         "compartir": "Share the site", "instalar": "Install the site",
         "sin_conexion": "Just like the games, this site also works offline once you’ve opened it.",
         "legal": "© 2026 jmagesp · Google Play is a trademark of Google LLC. Microsoft Store is a trademark of Microsoft Corporation.",
-        "pista": "<kbd>←</kbd><kbd>→</kbd> change screen · <kbd>1</kbd>–<kbd>5</kbd> jump to one",
+        "v_app": "The app", "v_capturas_ap": "Video & screenshots", "ap_f_pc": "Video & computer", "ap_f_movil": "Phone",
+        "ap_escena_aria": "ChatMule video and computer screenshots", "ap_moviles_aria": "ChatMule screenshots on a phone",
+        "ap_video": "chatmule-en.mp4", "ap_vid_t": "ChatMule in under a minute",
+        "ap_vid_x": "Adding someone, chatting, sending files and sharing folders.",
+        "ap_sello": "Coming soon · Android and Windows", "ap_lema": "Messages and files, device to device.",
+        "ap_desc": "An app for talking and passing files with the people you accept. The two devices connect directly whenever they can, and your chats are stored encrypted on your device, not in the cloud.",
+        "ap_v1t": "End-to-end encrypted", "ap_v1x": "Only the person you’re talking to can read it.",
+        "ap_v2t": "No phone number, no email", "ap_v2x": "You get your own number and decide who can write to you.",
+        "ap_v3t": "Files, straight there", "ap_v3x": "Photos, videos and documents in their original quality.",
+        "ap_v4t": "Shared folders", "ap_v4x": "Whole ones, with the contacts or groups you choose.",
+        "ap_v5t": "Groups and notes", "ap_v5x": "Up to 20 people, with voice and video notes.",
+        "ap_v6t": "Your way", "ap_v6x": "Seven colors, dark mode and 46 languages.",
+        "ap_ver_video": "Watch the video", "ap_pronto_en": "Coming soon to",
+        "ap_nota": "No ads. The people and messages in the video and screenshots are made up.",
+        "pista": "<kbd>←</kbd><kbd>→</kbd> change screen · <kbd>1</kbd>–<kbd>6</kbd> jump to one",
         "visor_aria": "Screenshots", "cerrar": "Close",
         "lg_titulo": "Your achievements on the site", "lg_sub": "Explore the site to unlock them. They’re saved on this device.",
         "lg_borrar": "Start over",
-        "menu": ["Home", "Eaglebolt", "Airplane Mode", "Leaderboard", "Help"],
+        "menu": ["Home", "Eaglebolt", "Airplane Mode", "Apps", "Leaderboard", "Help"],
+        "abajo": ["Home", "Eaglebolt", "Airplane", "Apps", "Ranking", "Help"],
         "og_locale": "en_US", "og_locale_alt": "es_ES",
     },
 }
@@ -270,7 +300,7 @@ JS = {
 LOGROS = {
     "es": [
         ("despegue", "Despegue", "Entra en la web por primera vez."),
-        ("vuelta", "Vuelta completa", "Visita las cinco pantallas."),
+        ("vuelta", "Vuelta completa", "Visita las seis pantallas."),
         ("piloto", "Piloto curioso", "Mira 5 capturas de Eaglebolt."),
         ("halcon", "Ojo de halcón", "Mira las 19 capturas de Eaglebolt."),
         ("cine", "Palomitas", "Dale al play al tráiler de Eaglebolt."),
@@ -286,7 +316,7 @@ LOGROS = {
     ],
     "en": [
         ("despegue", "Take-off", "Visit the site for the first time."),
-        ("vuelta", "Full lap", "Visit all five screens."),
+        ("vuelta", "Full lap", "Visit all six screens."),
         ("piloto", "Curious pilot", "View 5 Eaglebolt screenshots."),
         ("halcon", "Hawk eye", "View all 19 Eaglebolt screenshots."),
         ("cine", "Popcorn", "Press play on the Eaglebolt trailer."),
@@ -335,6 +365,24 @@ MA_MOVIL = [
     ("logros", "Logros, y tus récords en la clasificación mundial", "Achievements, and your records on the world leaderboard"),
 ]
 
+# Las capturas de ChatMule en el móvil (clave, pie es, pie en)
+CM_MOVIL = [
+    ("1-chats", "Tus chats y tus grupos, con su buscador", "Your chats and groups, with search"),
+    ("2-chat", "Fotos, archivos y notas de voz, en la misma conversación", "Photos, files and voice notes, in the same conversation"),
+    ("3-carpetas", "Una carpeta compartida: se descarga entera o archivo a archivo", "A shared folder: download it whole or file by file"),
+    ("4-grupo", "Un grupo, con el modo oscuro", "A group, in dark mode"),
+    ("5-contactos", "Tu número de ChatMule: se lo das a quien quieras", "Your ChatMule number: give it to whoever you like"),
+    ("6-aspecto", "Siete colores, claro u oscuro, y fondos", "Seven colors, light or dark, and backgrounds"),
+]
+# …y en el ordenador (clave, título es, texto es, título en, texto en)
+CM_PC = [
+    ("1-chat", "Chats", "Tus chats y los archivos, en la misma conversación.", "Chats", "Your chats and files, in the same conversation."),
+    ("2-carpetas", "Carpetas compartidas", "Se descargan enteras o archivo a archivo.", "Shared folders", "Download them whole or file by file."),
+    ("3-grupo", "Grupos", "Para organizarse, aquí con el modo oscuro.", "Groups", "To get organized, here in dark mode."),
+    ("4-contactos", "Tu número y tus contactos", "Nadie te escribe sin que lo aceptes.", "Your number and your contacts", "Nobody can write to you unless you accept."),
+    ("5-aspecto", "A tu gusto", "Colores, burbujas, fondos y tamaño del texto.", "Your way", "Colors, bubbles, backgrounds and text size."),
+]
+
 EB = json.load(open(os.path.join(AQUI, "galeria_eb.json"), encoding="utf-8"))
 assert len(EB["galeria"]) == 19, "La galería de Eaglebolt no tiene 19 capturas"
 
@@ -360,12 +408,12 @@ assert sum(len(s["j"]) for s in SECCIONES["es"]) == 134, "No salen 134 juegos"
 # ---------------------------------------------------------------------------
 #  Los bloques
 # ---------------------------------------------------------------------------
-MENU = [("inicio", "i-casa"), ("eaglebolt", "i-rayo"), ("modo-avion", "i-avion"), ("clasificacion", "i-copa"), ("ayuda", "i-ayuda")]
+MENU = [("inicio", "i-casa"), ("eaglebolt", "i-rayo"), ("modo-avion", "i-avion"), ("apps", "i-apps"), ("clasificacion", "i-copa"), ("ayuda", "i-ayuda")]
 
 
-def b_menu(l):
+def b_menu(l, cual="menu"):
     filas = []
-    for (pid, icono), nombre in zip(MENU, T[l]["menu"]):
+    for (pid, icono), nombre in zip(MENU, T[l][cual], strict=True):
         filas.append(f'    <a href="#{pid}" data-ir="{pid}"><svg aria-hidden="true"><use href="#{icono}"/></svg><span>{e(nombre)}</span></a>')
     return "\n".join(filas)
 
@@ -388,6 +436,30 @@ def b_tira_eb(l):
         perezosa = ' loading="lazy"' if i > 5 else ""
         filas.append(f'        <a class="tira-item" href="{base}eb-g-{g["clave"]}-1600.webp" data-cat="{g["cat"]}" data-clave="{g["clave"]}" '
                      f'data-titulo="{e(tit)}" data-texto="{e(tex)}"><img src="{base}eb-g-{g["clave"]}-800.webp" alt="{e(tit)}" width="800" height="450"{perezosa}></a>')
+    return "\n".join(filas)
+
+
+def b_tira_ap(l):
+    r, ri, _ = rutas(l)
+    t = T[l]
+    filas = [f'            <a class="tira-item tira-video" href="{r}video/{t["ap_video"]}" data-cat="video" data-video data-cartel="{ri}cm-video-1600.webp" '
+             f'data-titulo="{e(t["ap_vid_t"])}" data-texto="{e(t["ap_vid_x"])}">'
+             f'<img src="{ri}cm-video-480.webp" alt="{e(t["ap_vid_t"])}" width="480" height="270" loading="lazy">'
+             f'<span class="tira-play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></a>']
+    for k, tes, xes, ten, xen in CM_PC:
+        tit, tex = (tes, xes) if l == "es" else (ten, xen)
+        filas.append(f'            <a class="tira-item" href="{ri}cm-pc-{k}-1920.webp" data-cat="pc" data-titulo="{e(tit)}" data-texto="{e(tex)}">'
+                     f'<img src="{ri}cm-pc-{k}-960.webp" alt="{e(tit)}" width="960" height="540" loading="lazy"></a>')
+    return "\n".join(filas)
+
+
+def b_moviles_ap(l):
+    _, ri, _ = rutas(l)
+    filas = []
+    for k, pes, pen in CM_MOVIL:
+        pie = pes if l == "es" else pen
+        filas.append(f'            <a class="movil" href="{ri}cm-movil-{k}-1080.webp" data-titulo="{e(pie)}">'
+                     f'<img src="{ri}cm-movil-{k}-540.webp" alt="{e(pie)}" width="540" height="960" loading="lazy"></a>')
     return "\n".join(filas)
 
 
@@ -441,6 +513,10 @@ def jsonld(l):
              "genre": ["Casual", "Board", "Puzzle", "Arcade"], "gamePlatform": ["Android", "Windows"],
              "applicationCategory": "GameApplication", "operatingSystem": "Android, Windows", "author": autor,
              "sameAs": [k["ma_play"], k["ma_ms"]]},
+            {"@type": "SoftwareApplication", "name": "ChatMule", "url": url + "#apps", "inLanguage": l,
+             "description": t["ap_lema"] + " " + t["ap_desc"], "image": "https://jmagesp.github.io/img/cm-icon.png",
+             "applicationCategory": "CommunicationApplication", "operatingSystem": "Android, Windows", "author": autor,
+             "creativeWorkStatus": t["ap_sello"].split(" · ")[0]},
         ],
     }
     return json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
@@ -477,8 +553,9 @@ def generar(l):
         "og_img": "https://jmagesp.github.io/img/" + ("og.jpg" if l == "es" else "en/og.jpg"),
         "cur_es": ' aria-current="page"' if l == "es" else "", "cur_en": ' aria-current="page"' if l == "en" else "",
         "jsonld": jsonld(l),
-        "B_MENU": b_menu(l), "B_ABAJO": b_menu(l),
+        "B_MENU": b_menu(l), "B_ABAJO": b_menu(l, "abajo"),
         "B_TIRA_EB": b_tira_eb(l), "B_TIENDAS_EB": b_tiendas(l, "eb"), "B_TIENDAS_MA": b_tiendas(l, "ma"),
+        "B_TIRA_AP": b_tira_ap(l), "B_MOVILES_AP": b_moviles_ap(l),
         "B_MOVILES": b_moviles(l), "B_SECCIONES_BOTONES": secb, "B_SECCIONES_LISTAS": secl,
         "B_DATOS": datos_js(l),
     })

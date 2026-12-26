@@ -7,6 +7,7 @@ const TEMAS = {
   inicio:          { a: '#0a0420', b: '#62186f', s1: '#ffd84a', s2: '#ff3d77', r: '#ff3dbb', x: 0.36 },
   eaglebolt:       { a: '#05081c', b: '#7c2e12', s1: '#ffe98a', s2: '#ff5a1f', r: '#ff7a3d', x: -0.42 },
   'modo-avion':    { a: '#041029', b: '#155f8f', s1: '#fff2a8', s2: '#ff9f43', r: '#38c8ff', x: 0.42 },
+  apps:            { a: '#03131a', b: '#0b5a4d', s1: '#ffe6cf', s2: '#ef6a33', r: '#3ee0b0', x: -0.42 },
   clasificacion:   { a: '#0c0720', b: '#5e3a08', s1: '#fff6c4', s2: '#ffb000', r: '#ffc43d', x: 0.0 },
   ayuda:           { a: '#060a20', b: '#33197c', s1: '#b9f6ff', s2: '#9b6bff', r: '#8b5cf6', x: 0.0 },
 };

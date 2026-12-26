@@ -1,13 +1,13 @@
-// La web de los juegos de jmagesp: cinco pantallas que se cambian con el
-// menú, las flechas del teclado, los números 1–5, la rueda del ratón, el
+// La web de los juegos de jmagesp: seis pantallas que se cambian con el
+// menú, las flechas del teclado, los números 1–6, la rueda del ratón, el
 // dedo (deslizando) o un mando (LB/RB). Une el resto de módulos.
 
-import { iniciarFondo } from './fondo.js?v=20261222d';
-import { suena, sonidoActivo, ponerSonido } from './sonido.js?v=20261222d';
-import { iniciarLogros, conseguir, anotar, tostada, confeti } from './logros.js?v=20261222d';
-import { crearVisor, iniciarEscena, iniciarMoviles } from './capturas.js?v=20261222d';
-import { iniciarRuleta } from './ruleta.js?v=20261222d';
-import { iniciarVivo } from './vivo.js?v=20261222d';
+import { iniciarFondo } from './fondo.js?v=20261226f';
+import { suena, sonidoActivo, ponerSonido } from './sonido.js?v=20261226f';
+import { iniciarLogros, conseguir, anotar, tostada, confeti } from './logros.js?v=20261226f';
+import { crearVisor, iniciarEscena, iniciarMoviles } from './capturas.js?v=20261226f';
+import { iniciarRuleta } from './ruleta.js?v=20261226f';
+import { iniciarVivo } from './vivo.js?v=20261226f';
 
 const html = document.documentElement;
 html.classList.add('js');
@@ -20,7 +20,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
 const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
-const ORDEN = ['inicio', 'eaglebolt', 'modo-avion', 'clasificacion', 'ayuda'];
+const ORDEN = ['inicio', 'eaglebolt', 'modo-avion', 'apps', 'clasificacion', 'ayuda'];
 const PANTALLAS = Object.fromEntries(ORDEN.map((id) => [id, document.getElementById(id)]));
 const escenario = document.getElementById('contenido');
 let actual = null;
@@ -31,8 +31,14 @@ escenario.addEventListener('scroll', () => { if (escenario.scrollLeft || escenar
 const fondo = iniciarFondo(document.getElementById('fondo-gl'), { quieto: reducido });
 iniciarLogros(DATOS);
 const visor = crearVisor();
-const escena = iniciarEscena({ visor, T, activa: () => actual === 'eaglebolt' });
-const moviles = iniciarMoviles({ visor, activa: () => actual === 'modo-avion' });
+const escena = iniciarEscena({
+  raiz: $('#escena-eb'), tira: $('#tira-eb'), visor, T, activa: () => actual === 'eaglebolt',
+  anota: 'eb', inicio: 1, alReproducir: () => conseguir('cine'),
+});
+const moviles = iniciarMoviles({ cont: $('#moviles'), visor, activa: () => actual === 'modo-avion', anota: 'ma' });
+const escenaApps = iniciarEscena({ raiz: $('#escena-ap'), tira: $('#tira-ap'), visor, T, activa: () => actual === 'apps' });
+const movilesApps = iniciarMoviles({ cont: $('#moviles-ap'), visor, activa: () => actual === 'apps', inicio: 1 });
+const refrescarCapturas = () => { for (const x of [escena, moviles, escenaApps, movilesApps]) x.refrescar(); };
 const ruleta = iniciarRuleta({ secciones: DATOS.secciones, T });
 const vivo = iniciarVivo({ T, lengua: DATOS.lengua, raiz: DATOS.raiz, aviones: DATOS.aviones });
 
@@ -45,7 +51,7 @@ for (const p of Object.values(PANTALLAS)) {
 //  Las pantallas
 // ---------------------------------------------------------------------
 const ALIAS = {
-  juega: ['inicio'], comun: ['ayuda'],
+  juega: ['inicio'], comun: ['ayuda'], app: ['apps'], chatmule: ['apps'],
   'jugar-en-red': ['modo-avion', 'st-red'], 'ma-juegos': ['modo-avion', 'st-juegos'], 'ma-resumen': ['modo-avion', 'st-resumen'],
 };
 function destino(hash) {
@@ -99,10 +105,11 @@ function mover(n, origen) {
 
 function alEntrar(id, antes) {
   contar(PANTALLAS[id]);
+  // (Sus capturas, de una vez: así el abanico no aparece vacío)
+  if (id === 'apps') for (const i of $$('img[loading="lazy"]', PANTALLAS[id])) i.loading = 'eager';
   if (id === 'clasificacion') vivo.entrar();
   else if (antes === 'clasificacion') vivo.salir();
-  escena.refrescar();
-  moviles.refrescar();
+  refrescarCapturas();
 }
 
 // El menú de arriba (con su pastilla que se desliza) y la barra de abajo
@@ -145,8 +152,7 @@ function ponerVista(p, vista) {
   p.dataset.vista = vista;
   for (const b of $$('.vistas button', p)) b.setAttribute('aria-selected', b.dataset.vista === vista ? 'true' : 'false');
   p.scrollTop = 0;
-  escena.refrescar();
-  moviles.refrescar();
+  refrescarCapturas();
 }
 for (const v of $$('.vistas')) {
   const p = v.closest('.pantalla');
@@ -227,7 +233,7 @@ document.addEventListener('keydown', (e) => {
   if (t && t.closest && t.closest('[data-teclas]') && e.key.startsWith('Arrow')) return;
   if (e.key === 'ArrowRight') mover(1, 'tecla');
   else if (e.key === 'ArrowLeft') mover(-1, 'tecla');
-  else if (/^[1-5]$/.test(e.key)) ir(ORDEN[Number(e.key) - 1], { origen: 'tecla' });
+  else if (/^[1-6]$/.test(e.key)) ir(ORDEN[Number(e.key) - 1], { origen: 'tecla' });
   else return;
   e.preventDefault();
   usarTeclas();
@@ -273,6 +279,9 @@ function accionMando(q) {
     if (q === 'a') escena.accion(); else escena.mover(q === 'izq' ? -1 : 1);
   } else if (actual === 'modo-avion') {
     if (q === 'a') { if (subActual === 'st-juegos') ruleta.girar(); else moviles.accion(); } else moviles.mover(q === 'izq' ? -1 : 1);
+  } else if (actual === 'apps') {
+    const x = $('#media-ap').dataset.cat === 'movil' ? movilesApps : escenaApps;
+    if (q === 'a') x.accion(); else x.mover(q === 'izq' ? -1 : 1);
   } else if (actual === 'inicio' && q === 'a') ir('eaglebolt', { origen: 'mando' });
 }
 
@@ -363,12 +372,15 @@ if (!reducido && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 }
 
-// «Ver el tráiler»: a Eaglebolt, y el vídeo empieza
-$('[data-trailer]').addEventListener('click', () => {
-  ir('eaglebolt');
-  ponerVista(PANTALLAS.eaglebolt, 'media');
-  escena.irAlVideo();
-});
+// «Ver el tráiler» (o el vídeo de la app): a su pantalla, y el vídeo empieza
+for (const b of $$('[data-trailer]')) {
+  b.addEventListener('click', () => {
+    const id = b.dataset.trailer;
+    ir(id);
+    ponerVista(PANTALLAS[id], 'media');
+    (id === 'apps' ? escenaApps : escena).irAlVideo();
+  });
+}
 
 // Los sonidos
 const bSonido = $('#b-sonido');
@@ -462,7 +474,7 @@ if (escritorio.matches && matchMedia('(hover: hover)').matches && !leer('jmagesp
   setTimeout(() => pista.classList.add('visible'), 2600);
   setTimeout(() => pista.classList.remove('visible'), 12000);
 }
-escritorio.addEventListener('change', () => { marcarMenu(); escena.refrescar(); moviles.refrescar(); });
+escritorio.addEventListener('change', () => { marcarMenu(); refrescarCapturas(); });
 
 // ---- ¡A volar! ----
 for (const p of Object.values(PANTALLAS)) p.inert = true;

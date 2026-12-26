@@ -1,7 +1,7 @@
 // Los logros de la web: catorce medallas por explorarla, como en los juegos.
 // Se guardan en este aparato (localStorage), sin cuentas ni servidores.
 
-import { suena } from './sonido.js?v=20261222d';
+import { suena } from './sonido.js?v=20261226f';
 
 const CLAVE = 'jmagesp-web';
 const vacio = () => ({ logros: {}, eb: [], ma: [], pantallas: [], idiomas: [] });
@@ -21,7 +21,7 @@ function guardar() {
 
 // Lo que hace falta para cada logro que se gana sumando
 const UMBRALES = {
-  pantallas: [[5, 'vuelta']],
+  pantallas: [[6, 'vuelta']],
   eb: [[5, 'piloto'], [19, 'halcon']],
   ma: [[10, 'viajero']],
   idiomas: [[2, 'trotamundos']],

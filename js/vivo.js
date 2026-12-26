@@ -4,7 +4,7 @@
 // direcciones de Cloudflare), sale de la copia de las tablas en GitHub, que
 // se hace cada 15 minutos. Lo del servidor se pone siempre como texto.
 
-import { conseguir } from './logros.js?v=20261222d';
+import { conseguir } from './logros.js?v=20261226f';
 
 const SERVIDOR = {
   ma: 'https://modoavion-clasificacion.testerjuegos1.workers.dev',

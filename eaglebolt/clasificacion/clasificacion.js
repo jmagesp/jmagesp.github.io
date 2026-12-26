@@ -889,7 +889,7 @@ function ponerCopia(si) {
     document.body.classList.toggle('en-copia', si);
     const min = si ? Math.round((Date.now() - Date.parse(COPIA.generado)) / 60000) : 0;
     const hace = numero(Number.isFinite(min) ? Math.max(1, min) : 1);
-    for (const e of document.querySelectorAll('[data-t="enDirecto"]')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
+    for (const e of document.querySelectorAll('[data-t="enDirecto"]:not(#ir-ma *)')) e.textContent = si ? t('copiaCorta', hace) : t('enDirecto');
     const p = $('copia');
     p.hidden = !si;
     p.textContent = si ? t('copia', hace) : '';
@@ -1320,7 +1320,7 @@ function pintarTextos() {
     $('volver').href = web;
     $('descubre-eb').href = web + '#eaglebolt';
     // La otra clasificación, la de Modo Avión y Viajes (su página, en su idioma).
-    $('clasif-ma').href = `../../clasificacion/#l=${l}`;
+    $('ir-ma').href = $('clasif-ma').href = `../../clasificacion/#l=${l}`;
     $('clasif-ma').textContent = `${t('titulo')} · Modo Avión y Viajes`;
     pintarTextosEb();
     // (Si se ve la copia, su aviso también en el idioma nuevo.)

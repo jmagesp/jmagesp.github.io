@@ -1,12 +1,13 @@
-// Las capturas: el visor a pantalla completa, el escenario de Eaglebolt
-// (capturas y vídeo, con filtros y pase automático) y los móviles en abanico
-// de Modo Avión y Viajes (se arrastran, se giran con la rueda o las flechas).
+// Las capturas: el visor a pantalla completa, el escenario de Eaglebolt y de
+// ChatMule (capturas y vídeo, con filtros y pase automático) y los móviles en
+// abanico de Modo Avión y Viajes y de ChatMule (se arrastran, se giran con la
+// rueda o las flechas).
 
-import { suena } from './sonido.js?v=20261222d';
-import { anotar, conseguir } from './logros.js?v=20261222d';
+import { suena } from './sonido.js?v=20261226f';
+import { anotar } from './logros.js?v=20261226f';
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const visible = (el) => !!(el && el.offsetParent !== null);
+const visible = (el) => !!(el && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
 
 // Un deslizamiento con el dedo sobre «el»: llama a alDeslizar(-1 | 1)
 function deslizable(el, alDeslizar) {
@@ -82,12 +83,12 @@ export function crearVisor() {
 }
 
 // ---------------------------------------------------------------------
-//  Eaglebolt: el escenario de capturas y vídeo
+//  El escenario de capturas y vídeo (Eaglebolt y ChatMule)
+//  anota: la lista de js/logros.js donde se apuntan las vistas (si cuentan)
 // ---------------------------------------------------------------------
-export function iniciarEscena({ visor, T, activa }) {
-  const raiz = document.getElementById('escena-eb');
-  const tira = document.getElementById('tira-eb');
-  const filtros = raiz.parentElement.querySelector('.filtros');
+export function iniciarEscena({ raiz, tira, visor, T, activa, anota = '', inicio = 0, alReproducir = () => {} }) {
+  const media = raiz.closest('.juego-media');
+  const filtros = media.querySelector('.filtros');
   const img = raiz.querySelector('.escena-img');
   const video = raiz.querySelector('.escena-video');
   const play = raiz.querySelector('.escena-play');
@@ -103,6 +104,7 @@ export function iniciarEscena({ visor, T, activa }) {
     el,
     grande: el.href,
     mini: el.querySelector('img').src,
+    cartel: el.dataset.cartel || '',
     titulo: el.dataset.titulo,
     texto: el.dataset.texto,
     cat: el.dataset.cat,
@@ -112,7 +114,7 @@ export function iniciarEscena({ visor, T, activa }) {
   let visibles = items, actual = 0, temporizador = 0, encima = false, dentro = false, reproduciendo = false;
 
   function poner(n, anim = true) {
-    if (!visibles.length) return;
+    if (!visibles.length) { pararVideo(); programar(); return; }
     actual = (n + visibles.length) % visibles.length;
     const it = visibles[actual];
     for (const x of items) {
@@ -125,7 +127,7 @@ export function iniciarEscena({ visor, T, activa }) {
     img.alt = it.titulo;
     if (it.video) {
       raiz.style.setProperty('--fondo-escena', `url("${it.mini}")`);
-      img.src = it.mini;
+      img.src = it.cartel || it.mini;
     } else {
       img.src = it.mini;
       if (raiz.clientWidth * (window.devicePixelRatio || 1) > 860) {
@@ -134,7 +136,7 @@ export function iniciarEscena({ visor, T, activa }) {
         pre.src = it.grande;
       }
       it.el.classList.add('visto');
-      if (it.clave) anotar('eb', it.clave);
+      if (anota && it.clave) anotar(anota, it.clave);
     }
     if (anim && !reducido) {
       img.classList.remove('vivo');
@@ -175,7 +177,7 @@ export function iniciarEscena({ visor, T, activa }) {
     reproduciendo = true;
     const p = video.play();
     if (p && p.catch) p.catch(() => {});
-    conseguir('cine');
+    alReproducir();
     programar();
   }
   function pararVideo() {
@@ -196,7 +198,7 @@ export function iniciarEscena({ visor, T, activa }) {
     visor.abrir(fotos.map((x) => ({ src: x.grande, titulo: x.titulo, texto: x.texto })), k, (i) => {
       const x = fotos[i];
       x.el.classList.add('visto');
-      if (x.clave) anotar('eb', x.clave);
+      if (anota && x.clave) anotar(anota, x.clave);
       const n = visibles.indexOf(x);
       if (n >= 0 && n !== actual) poner(n, false);
     });
@@ -212,6 +214,7 @@ export function iniciarEscena({ visor, T, activa }) {
     suena.toque();
   });
   function elegirFiltro(cat) {
+    media.dataset.cat = cat;
     for (const b of filtros.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false');
     visibles = cat === 'todo' ? items : items.filter((x) => x.cat === cat);
     for (const x of items) x.el.hidden = !visibles.includes(x);
@@ -245,11 +248,15 @@ export function iniciarEscena({ visor, T, activa }) {
   document.addEventListener('visibilitychange', programar);
   document.addEventListener('visor-cerrado', programar);
 
-  poner(1, false);
+  poner(inicio, false);
   return {
     mover: (n) => poner(actual + n),
     accion,
-    refrescar: programar,
+    // (Al cambiar de pantalla, el vídeo se para)
+    refrescar() {
+      if (reproduciendo && !(activa() && visible(raiz))) { pararVideo(); play.hidden = false; }
+      programar();
+    },
     irAlVideo() {
       elegirFiltro('todo');
       poner(0, false);
@@ -259,17 +266,18 @@ export function iniciarEscena({ visor, T, activa }) {
 }
 
 // ---------------------------------------------------------------------
-//  Modo Avión y Viajes: los móviles en abanico (y el ordenador)
+//  Los móviles en abanico (Modo Avión y Viajes, que además tiene el
+//  ordenador, y ChatMule)
 // ---------------------------------------------------------------------
-export function iniciarMoviles({ visor, activa }) {
-  const cont = document.getElementById('moviles');
+export function iniciarMoviles({ cont, visor, activa, anota = '', inicio = 0 }) {
   const media = cont.closest('.juego-media');
   const pie = media.querySelector('.moviles-pie');
   const textoPie = pie.querySelector('.moviles-texto');
   const portatil = media.querySelector('.portatil');
   const items = [...cont.querySelectorAll('.movil')];
   const ESPERA = 4200, CALMA = 12000;
-  let actual = 0, arrastre = null, sinClick = false, temporizador = 0, tocado = 0, encima = false;
+  const apuntar = (el) => { if (anota) anotar(anota, el.dataset.clave); };
+  let actual = inicio, arrastre = null, sinClick = false, temporizador = 0, tocado = 0, encima = false;
   cont.dataset.teclas = '';
 
   function colocar(desplaza = 0) {
@@ -289,7 +297,7 @@ export function iniciarMoviles({ visor, activa }) {
     colocar();
     const el = items[actual];
     textoPie.textContent = el.dataset.titulo;
-    anotar('ma', el.dataset.clave);
+    apuntar(el);
     if (usuario) { tocado = Date.now(); suena.tic(); }
     programar();
   }
@@ -301,7 +309,7 @@ export function iniciarMoviles({ visor, activa }) {
   }
   function abrirVisor() {
     visor.abrir(items.map((el) => ({ src: el.href, titulo: el.dataset.titulo })), actual, (i) => {
-      if (i !== actual) { actual = i; colocar(); textoPie.textContent = items[i].dataset.titulo; anotar('ma', items[i].dataset.clave); }
+      if (i !== actual) { actual = i; colocar(); textoPie.textContent = items[i].dataset.titulo; apuntar(items[i]); }
     });
   }
 
@@ -367,7 +375,7 @@ export function iniciarMoviles({ visor, activa }) {
 
   // El móvil o el ordenador
   const aparatos = media.querySelector('.aparatos');
-  aparatos.addEventListener('click', (e) => {
+  if (aparatos) aparatos.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     media.dataset.aparato = b.dataset.aparato;
@@ -375,14 +383,14 @@ export function iniciarMoviles({ visor, activa }) {
     suena.toque();
     programar();
   });
-  portatil.addEventListener('click', (e) => {
+  if (portatil) portatil.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     visor.abrir([{ src: portatil.href, titulo: portatil.dataset.titulo, texto: portatil.dataset.texto }], 0);
   });
 
   colocar();
-  textoPie.textContent = items[0].dataset.titulo;
+  textoPie.textContent = items[actual].dataset.titulo;
   return {
     mover: (n) => ir(actual + n),
     accion: abrirVisor,

@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
   <!-- (?v=: al cambiar la página, el navegador pide los archivos nuevos y no mezcla los de antes) -->
-  <link rel="stylesheet" href="clasificacion.css?v=20261219b">
-  <script src="clasificacion.js?v=20261219b" defer></script>
+  <link rel="stylesheet" href="clasificacion.css?v=20261226a">
+  <script src="clasificacion.js?v=20261226a" defer></script>
 </head>
 <body>
 
@@ -62,6 +62,27 @@
       <li><b id="c-retos">–</b><span data-t="statHoyEb">Pilotos hoy</span></li>
     </ul>
   </section>
+
+  <!-- ===================== LOS DOS JUEGOS ===================== -->
+  <!-- (Esta página es la de Eaglebolt; la de Modo Avión y Viajes, en su propia
+       página: /clasificacion/. El enlace lleva el idioma: clasificacion.js.) -->
+  <nav class="juegos contenedor" id="juegos">
+    <a class="juego-carta" id="ir-ma" href="../../clasificacion/#l=es">
+      <img class="juego-fondo" src="../../img/ma-key-960.webp" alt="" width="960" height="540">
+      <span class="juego-pie">
+        <img class="juego-icono" src="../../img/ma-icon.png" alt="" width="56" height="56">
+        <span class="juego-nombre"><strong>Modo Avión y Viajes</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
+        <span class="juego-ir" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+    <div class="juego-carta" aria-current="page">
+      <img class="juego-fondo" src="../../img/eb-key-960.webp" alt="" width="960" height="365">
+      <span class="juego-pie">
+        <img class="juego-icono" src="../../img/eb-icon.png" alt="" width="56" height="56">
+        <span class="juego-nombre"><strong>Eaglebolt</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
+      </span>
+    </div>
+  </nav>
 
   <!-- ===================== EAGLEBOLT ===================== -->
   <!-- (La mejor partida de cada piloto en cada dificultad.) -->
