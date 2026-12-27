@@ -33,6 +33,9 @@ Ayuda. Se pasa de una a otra con el menú, las flechas del teclado, los números
 - `404.html`: la página de «no encontrada».
 - `clasificacion/` y `eaglebolt/`: la clasificación completa y el manual de
   Eaglebolt.
+- `chatmule/privacidad/`: la política de privacidad de ChatMule, en español y en
+  inglés (`#es`, `#en`; para borrar los datos, `#borrar` y `#delete`). Tiene
+  que decir lo mismo que la que enseña el servidor de ChatMule.
 - `img/` y `video/`: capturas, iconos y los vídeos (las de ChatMule empiezan
   por `cm-`).
 

@@ -375,6 +375,27 @@ html.js .p-juego[data-vista="media"] [data-de="info"] { display: none; }
 .tienda svg { width: 24px; height: 24px; }
 .tienda span { display: flex; flex-direction: column; font: 700 1rem/1.1 var(--texto); }
 .tienda small { font: 500 .62rem/1.2 var(--texto); letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+/* Columna estrecha (móvil o portátil pequeño): las tres tiendas en una fila, con el icono en la esquina */
+.juego-info { container-type: inline-size; }
+@container (max-width: 559px) {
+  .tiendas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tienda { position: relative; padding: 8px 9px 9px 10px; border-radius: 12px; }
+  .tienda svg { position: absolute; top: 7px; right: 8px; width: 15px; height: 15px; }
+  .tienda span { gap: 3px; font-size: .9rem; white-space: nowrap; }
+  .tienda small { font-size: .64rem; letter-spacing: 0; text-transform: none; }
+}
+@container (max-width: 430px) {
+  .tiendas { gap: 6px; }
+  .tienda { padding-inline: 8px 6px; }
+  .tienda svg { top: 7px; right: 6px; width: 13px; height: 13px; }
+  .tienda span { font-size: .78rem; }
+  .tienda small { font-size: .6rem; }
+}
+@container (max-width: 325px) {
+  .tienda svg { display: none; }
+  .tienda { padding-inline: 7px 4px; }
+  .tienda span { font-size: .65rem; }
+}
 .atajos { display: flex; flex-wrap: wrap; gap: 8px; }
 .atajos a {
   display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; text-decoration: none;
@@ -613,6 +634,7 @@ html.js #media-ap[data-cat="movil"] .ap-escena, html.js #media-ap:not([data-cat=
 /* (La portada del vídeo lleva el nombre a la izquierda: que la flecha no lo tape) */
 .p-ap .escena.es-video .flecha.ant { display: none; }
 .ap-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ap-acciones .tiendas { flex: 1 1 100%; }
 .tienda-pronto { border-style: dashed; background: rgba(5, 3, 12, .55); cursor: default; }
 .tienda-pronto:hover { transform: none; border-color: rgba(255, 255, 255, .28); box-shadow: none; }
 .tienda-pronto small { color: #ffd66b; }
@@ -720,12 +742,14 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: 14px; text-decoration: none;
   background: rgba(255, 255, 255, .05); border: 1px solid var(--linea); transition: background .25s, border-color .25s, transform .25s var(--muelle);
 }
+.ayuda-botones .pronto { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, .28); }
+.ayuda-botones .pronto small { color: #ffd66b; }
 .ayuda-botones a:hover { background: rgba(255, 255, 255, .1); border-color: color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-2px); }
 .ayuda-botones svg { width: 22px; height: 22px; color: var(--c); }
 .ayuda-botones span { display: flex; flex-direction: column; min-width: 0; }
 .ayuda-botones b { font-size: .86rem; line-height: 1.2; }
 .ayuda-botones small { font-size: .7rem; line-height: 1.25; color: var(--tenue); }
-.ayuda-botones .principal { grid-column: span 2; background: linear-gradient(100deg, var(--c), color-mix(in srgb, var(--c) 55%, #ffd23f)); border-color: transparent; color: #12081a; }
+.ayuda-botones .principal { background: linear-gradient(100deg, var(--c), color-mix(in srgb, var(--c) 55%, #ffd23f)); border-color: transparent; color: #12081a; }
 .ayuda-botones .principal svg { color: #12081a; }
 .ayuda-botones .principal small { color: rgba(18, 8, 26, .72); }
 .promesas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -829,7 +853,8 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   .ventajas span { display: none; }
   .ayuda-juego { padding: 12px; gap: 10px; }
   .ayuda-botones a { padding-block: 9px; }
-  .ayuda-botones a:not(.principal) small { display: none; }
+  .ayuda-botones .pronto { padding-block: 3px; }
+  .ayuda-botones a small, .pie-ap { display: none; } /* (la privacidad de ChatMule está en su pantalla) */
   .promesas li { padding: 8px 10px; }
   .promesas span { display: none; }
 }
@@ -962,6 +987,7 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   html.js #media-ap[data-cat="movil"] .ap-escena, html.js #media-ap:not([data-cat="movil"]) .ap-moviles { display: flex; visibility: hidden; pointer-events: none; }
   html.js .p-ap .moviles { height: clamp(300px, calc(100dvh - var(--arriba) - 260px), 500px); }
   .ap-acciones .boton { display: none; } /* (el vídeo ya está al lado) */
+  .ap-acciones .atajos { order: 1; }
 
   /* La clasificación */
   .tablones { grid-template-columns: 1fr 1fr; flex: 1 1 auto; max-height: 660px; gap: clamp(16px, 2vw, 28px); }
@@ -976,7 +1002,7 @@ html:not(.js) .tablon-mas { align-self: flex-start; }
   .ayuda-cabeza { text-align: center; align-items: center; }
   .ayuda-juegos { grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
   .ayuda-juego { padding: clamp(14px, 2.2vh, 22px); }
-  .ayuda-botones a { padding: clamp(8px, 1.4vh, 12px) 14px; }
+  .ayuda-botones a, .ayuda-botones .pronto { padding: clamp(8px, 1.4vh, 12px) 14px; }
 
   .pista {
     position: fixed; right: 18px; bottom: 14px; z-index: 40; display: block; font-size: .74rem; color: var(--tenue);

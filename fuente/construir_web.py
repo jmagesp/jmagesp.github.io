@@ -34,6 +34,7 @@ ENLACES = {
         "ma_manual": "https://jmagesp.github.io/modoavion/manual/",
         "ma_priv": "https://jmagesp.github.io/modoavion/privacidad/",
         "ma_clasif": "clasificacion/#l=es",
+        "ap_priv": "chatmule/privacidad/#es",
         "url_es": "./", "url_en": "en/",
     },
     "en": {
@@ -47,6 +48,7 @@ ENLACES = {
         "ma_manual": "https://jmagesp.github.io/modoavion/manual/#en",
         "ma_priv": "https://jmagesp.github.io/modoavion/privacidad/#en",
         "ma_clasif": "../clasificacion/#l=en",
+        "ap_priv": "../chatmule/privacidad/#en",
         "url_es": "../", "url_en": "./",
     },
 }
@@ -87,7 +89,7 @@ T = {
         "eb_r2": "Tras cada jefe, una mejora a elegir entre tres cartas",
         "eb_r3": "Una IA que aprende cómo juegas, con lluvia, niebla y tormentas",
         "eb_r4": "Dos jugadores en el mismo aparato o por la wifi, sin internet",
-        "t_conseguir": "Consíguelo en", "t_descargar": "Descárgalo en",
+        "t_conseguir": "Consíguelo en", "t_descargar": "Descárgalo en", "t_pronto": "Próximamente en",
         "manual_jugador": "Manual del jugador", "privacidad": "Privacidad", "clasif_mundial": "Clasificación mundial", "manual": "Manual",
         "eb_nota": "Gratis y sin anuncios. Se juega entero sin pagar: todo se gana jugando.",
         "ma_version": "Versión 1.1 · Android y Windows",
@@ -121,6 +123,7 @@ T = {
         "cl_facil": "Fácil", "cl_normal": "Normal", "cl_dificil": "Difícil",
         "cl_pie": "Es voluntario y solo sale el nombre que elijas, con tu país. Se quita desde el propio juego.",
         "ay_h2": "Todo a mano", "ay_sub": "Descargas, manuales y privacidad de cada juego, a un toque.",
+        "ay_pronto": "Próximamente", "ay_ap_priv": "Privacidad de ChatMule",
         "ay_eb_sub": "Combate aéreo en 3D · versión 3.1", "ay_android_gratis": "Para Android, gratis",
         "ay_windows_gratis": "Para Windows, gratis", "ay_eb_manual": "Controles, jefes y aviones",
         "ay_eb_priv": "Sin cuentas ni datos personales", "ay_ma_sub": "134 juegos sin conexión · versión 1.1",
@@ -132,12 +135,12 @@ T = {
         "pr_4t": "Para todo el mundo", "pr_4x": "Hasta 14 idiomas, en el móvil y el ordenador.",
         "compartir": "Compartir la web", "instalar": "Instalar la web",
         "sin_conexion": "Como los juegos, esta web también funciona sin conexión una vez abierta.",
-        "legal": "© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation.",
+        "legal": "© 2026 jmagesp · Google Play es una marca de Google LLC. Microsoft Store es una marca de Microsoft Corporation. App Store y iPhone son marcas de Apple Inc.",
         "v_app": "La app", "v_capturas_ap": "Vídeo y capturas", "ap_f_pc": "Vídeo y ordenador", "ap_f_movil": "Móvil",
         "ap_escena_aria": "Vídeo y capturas de ChatMule en el ordenador", "ap_moviles_aria": "Capturas de ChatMule en el móvil",
         "ap_video": "chatmule.mp4", "ap_vid_t": "ChatMule en menos de un minuto",
         "ap_vid_x": "Hablar, compartir, descargar y manejar tu PC desde el móvil.",
-        "ap_sello": "Próximamente · Android, Windows y Linux", "ap_lema": "Mensajes y archivos, de equipo a equipo.",
+        "ap_sello": "Próximamente · Android, iPhone, Windows y Linux", "ap_lema": "Mensajes y archivos, de equipo a equipo.",
         "ap_desc": "Una app para hablar y pasar archivos con quien tú aceptas.",
         "ap_desc2": "Los dos equipos se conectan directamente siempre que pueden, y tus chats se guardan cifrados en tu dispositivo, no en la nube.",
         "ap_v1t": "Cifrado de extremo a extremo", "ap_v1x": "Solo puede leerlo quien habla contigo.",
@@ -149,7 +152,7 @@ T = {
         "ap_v7t": "Descargas P2P", "ap_v7x": "De varias fuentes, y solo si te conectas.",
         "ap_v8t": "Tu PC, desde el móvil", "ap_v8x": "Maneja sus descargas y cópialas en el móvil.",
         "ap_v9t": "A tu gusto", "ap_v9x": "Siete colores, modo oscuro y 46 idiomas.",
-        "ap_ver_video": "Ver el vídeo", "ap_pronto_en": "Próximamente en",
+        "ap_ver_video": "Ver el vídeo",
         "ap_nota": "Sin anuncios. Las personas, los mensajes y los archivos del vídeo y de las capturas son inventados.",
         "pista": "<kbd>←</kbd><kbd>→</kbd> cambiar de pantalla · <kbd>1</kbd>–<kbd>6</kbd> ir directo",
         "visor_aria": "Capturas", "cerrar": "Cerrar",
@@ -191,7 +194,7 @@ T = {
         "eb_r2": "After every boss, pick an upgrade from three cards",
         "eb_r3": "An AI that learns how you play, plus rain, fog and storms",
         "eb_r4": "Two players on the same device or over Wi-Fi, no internet",
-        "t_conseguir": "Get it on", "t_descargar": "Get it from",
+        "t_conseguir": "Get it on", "t_descargar": "Get it from", "t_pronto": "Coming soon to",
         "manual_jugador": "Player’s manual", "privacidad": "Privacy", "clasif_mundial": "World leaderboard", "manual": "Manual",
         "eb_nota": "Free and with no ads. You can play all of it without paying: everything is earned by playing.",
         "ma_version": "Version 1.1 · Android and Windows",
@@ -225,6 +228,7 @@ T = {
         "cl_facil": "Easy", "cl_normal": "Normal", "cl_dificil": "Hard",
         "cl_pie": "It’s optional and only shows the name you choose, with your country. You can remove it from the game itself.",
         "ay_h2": "Everything at hand", "ay_sub": "Downloads, manuals and privacy for each game, one tap away.",
+        "ay_pronto": "Coming soon", "ay_ap_priv": "ChatMule privacy",
         "ay_eb_sub": "3D aerial combat · version 3.1", "ay_android_gratis": "For Android, free",
         "ay_windows_gratis": "For Windows, free", "ay_eb_manual": "Controls, bosses and planes",
         "ay_eb_priv": "No accounts or personal data", "ay_ma_sub": "134 offline games · version 1.1",
@@ -236,12 +240,12 @@ T = {
         "pr_4t": "For everyone", "pr_4x": "Up to 14 languages, on phone and computer.",
         "compartir": "Share the site", "instalar": "Install the site",
         "sin_conexion": "Just like the games, this site also works offline once you’ve opened it.",
-        "legal": "© 2026 jmagesp · Google Play is a trademark of Google LLC. Microsoft Store is a trademark of Microsoft Corporation.",
+        "legal": "© 2026 jmagesp · Google Play is a trademark of Google LLC. Microsoft Store is a trademark of Microsoft Corporation. App Store and iPhone are trademarks of Apple Inc.",
         "v_app": "The app", "v_capturas_ap": "Video & screenshots", "ap_f_pc": "Video & computer", "ap_f_movil": "Phone",
         "ap_escena_aria": "ChatMule video and computer screenshots", "ap_moviles_aria": "ChatMule screenshots on a phone",
         "ap_video": "chatmule-en.mp4", "ap_vid_t": "ChatMule in under a minute",
         "ap_vid_x": "Chat, share, download and control your PC from your phone.",
-        "ap_sello": "Coming soon · Android, Windows and Linux", "ap_lema": "Messages and files, device to device.",
+        "ap_sello": "Coming soon · Android, iPhone, Windows and Linux", "ap_lema": "Messages and files, device to device.",
         "ap_desc": "An app for talking and passing files with the people you accept.",
         "ap_desc2": "The two devices connect directly whenever they can, and your chats are stored encrypted on your device, not in the cloud.",
         "ap_v1t": "End-to-end encrypted", "ap_v1x": "Only the person you’re talking to can read it.",
@@ -253,7 +257,7 @@ T = {
         "ap_v7t": "P2P downloads", "ap_v7x": "Several sources, and only if you connect.",
         "ap_v8t": "Your PC, from your phone", "ap_v8x": "Manage its downloads and copy them over.",
         "ap_v9t": "Your way", "ap_v9x": "Seven colors, dark mode and 46 languages.",
-        "ap_ver_video": "Watch the video", "ap_pronto_en": "Coming soon to",
+        "ap_ver_video": "Watch the video",
         "ap_nota": "No ads. The people, messages and files in the video and screenshots are made up.",
         "pista": "<kbd>←</kbd><kbd>→</kbd> change screen · <kbd>1</kbd>–<kbd>6</kbd> jump to one",
         "visor_aria": "Screenshots", "cerrar": "Close",
@@ -475,13 +479,20 @@ def b_moviles_ap(l):
     return "\n".join(filas)
 
 
+def b_pronto(l, icono, tienda):
+    # Una tienda anunciada: aún no hay página a la que ir, así que no es un enlace
+    return (f'        <p class="tienda tienda-pronto"><svg aria-hidden="true"><use href="#{icono}"/></svg>'
+            f'<span><small>{e(T[l]["t_pronto"])}</small>{tienda}</span></p>\n')
+
+
 def b_tiendas(l, juego):
     k = ENLACES[l]
     t = T[l]
     return (f'      <div class="tiendas entra">\n'
             f'        <a class="tienda" href="{e(k[juego + "_play"])}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><small>{e(t["t_conseguir"])}</small>Google Play</span></a>\n'
             f'        <a class="tienda" href="{e(k[juego + "_ms"])}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><small>{e(t["t_descargar"])}</small>Microsoft Store</span></a>\n'
-            f'      </div>')
+            + b_pronto(l, "i-manzana", "App Store")
+            + '      </div>')
 
 
 def b_moviles(l):
@@ -567,6 +578,7 @@ def generar(l):
         "jsonld": jsonld(l),
         "B_MENU": b_menu(l), "B_ABAJO": b_menu(l, "abajo"),
         "B_TIRA_EB": b_tira_eb(l), "B_TIENDAS_EB": b_tiendas(l, "eb"), "B_TIENDAS_MA": b_tiendas(l, "ma"),
+        "B_TIENDAS_AP": (b_pronto(l, "i-gplay", "Google Play") + b_pronto(l, "i-ventanas", "Microsoft Store") + b_pronto(l, "i-manzana", "App Store")).rstrip("\n"),
         "B_TIRA_AP": b_tira_ap(l), "B_MOVILES_AP": b_moviles_ap(l),
         "B_MOVILES": b_moviles(l), "B_SECCIONES_BOTONES": secb, "B_SECCIONES_LISTAS": secl,
         "B_DATOS": datos_js(l),

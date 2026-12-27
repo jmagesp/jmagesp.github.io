@@ -48,6 +48,7 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a.8.8 0 0 0 1.2.7l12.3-7.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5Z"/></symbol>
   <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7Zm10.9 8.5 2.9-2.9-11.3-6.5c-.4-.2-.8-.3-1.1-.2Zm0 2.4-9.5 9.6c.3.1.7 0 1.1-.2l11.3-6.5Zm4.2-4.1-3.1-1.8-3.1 3.1 3.1 3.1 3.1-1.8c.9-.5.9-2.1 0-2.6Z"/></symbol>
   <symbol id="i-ventanas" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></symbol>
+  <symbol id="i-manzana" viewBox="0 0 24 24"><path d="M12 8.2C10.3 6.9 8.6 6.6 7.1 7.4 5 8.5 4.1 11 4.6 13.9 5.2 17.6 7.6 21 9.8 21c.9 0 1.4-.5 2.2-.5s1.3.5 2.2.5c2.2 0 4.6-3.4 5.2-7.1.5-2.9-.4-5.4-2.5-6.5-1.5-.8-3.2-.5-4.9.8Z"/><path d="M12 8.2C12 5.3 13.5 3.3 16.2 2.8c0 2.9-1.5 4.9-4.2 5.4Z"/></symbol>
   <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
   <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -419,8 +420,12 @@
       </ul>
       <div class="ap-acciones entra">
         <button class="boton boton-fuego solo-js" type="button" data-trailer="apps"><svg aria-hidden="true"><use href="#i-play"/></svg>[[ap_ver_video]]</button>
-        <p class="tienda tienda-pronto"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><small>[[ap_pronto_en]]</small>Google Play</span></p>
-        <p class="tienda tienda-pronto"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><small>[[ap_pronto_en]]</small>Microsoft Store</span></p>
+        <div class="atajos">
+          <a href="[[ap_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg>[[privacidad]]</a>
+        </div>
+        <div class="tiendas">
+[[B_TIENDAS_AP]]
+        </div>
       </div>
       <p class="juego-nota entra">[[ap_nota]]</p>
     </div>
@@ -498,6 +503,7 @@
       <div class="ayuda-botones">
         <a class="principal" href="[[eb_play]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>[[ay_android_gratis]]</small></span></a>
         <a href="[[eb_ms]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>[[ay_windows_gratis]]</small></span></a>
+        <p class="pronto"><svg aria-hidden="true"><use href="#i-manzana"/></svg><span><b>App Store</b><small>[[ay_pronto]]</small></span></p>
         <a href="[[eb_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>[[manual_jugador]]</b><small>[[ay_eb_manual]]</small></span></a>
         <a href="[[eb_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>[[privacidad]]</b><small>[[ay_eb_priv]]</small></span></a>
         <a href="[[eb_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>[[clasif_mundial]]</b><small>[[en_directo]]</small></span></a>
@@ -511,6 +517,7 @@
       <div class="ayuda-botones">
         <a class="principal" href="[[ma_play]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><b>Google Play</b><small>[[ay_android_probar]]</small></span></a>
         <a href="[[ma_ms]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ventanas"/></svg><span><b>Microsoft Store</b><small>[[ay_windows]]</small></span></a>
+        <p class="pronto"><svg aria-hidden="true"><use href="#i-manzana"/></svg><span><b>App Store</b><small>[[ay_pronto]]</small></span></p>
         <a href="[[ma_manual]]"><svg aria-hidden="true"><use href="#i-libro"/></svg><span><b>[[manual]]</b><small>[[ay_ma_manual]]</small></span></a>
         <a href="[[ma_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span><b>[[privacidad]]</b><small>[[ay_ma_priv]]</small></span></a>
         <a href="[[ma_clasif]]"><svg aria-hidden="true"><use href="#i-copa"/></svg><span><b>[[clasif_mundial]]</b><small>[[en_directo]]</small></span></a>
@@ -527,6 +534,7 @@
     <div class="pie-botones">
       <button class="boton boton-cristal boton-peq solo-js" type="button" id="b-compartir"><svg aria-hidden="true"><use href="#i-compartir"/></svg>[[compartir]]</button>
       <button class="boton boton-cristal boton-peq" type="button" id="b-instalar" hidden><svg aria-hidden="true"><use href="#i-instalar"/></svg>[[instalar]]</button>
+      <a class="boton boton-cristal boton-peq pie-ap" href="[[ap_priv]]"><svg aria-hidden="true"><use href="#i-escudo"/></svg>[[ay_ap_priv]]</a>
       <a class="boton boton-cristal boton-peq" href="https://github.com/jmagesp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </div>
     <p class="pie-sin-red solo-js"><svg aria-hidden="true"><use href="#i-avion"/></svg>[[sin_conexion]]</p>

@@ -1,0 +1,266 @@
+<!doctype html>
+<!--
+  La política de privacidad de ChatMule, en español y en inglés.
+  Dice lo mismo que la que enseña el servidor de ChatMule (codigo/relay/src/pages.js
+  del repositorio ChatMule, en /privacy). Si cambia lo que guarda la app, o los días
+  que se eligen en su panel (hoy, 90 las IP y 365 las huellas), hay que cambiar las dos.
+  Direcciones directas: #es, #en, #borrar y #delete (borrar los datos).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatMule — Política de privacidad · Privacy policy</title>
+<meta name="description" content="Qué datos usa ChatMule, qué guarda su servidor, durante cuánto tiempo y cómo verlos y borrarlos. What data ChatMule uses, what its server stores, for how long, and how to see and delete it.">
+<meta name="theme-color" content="#0b0620">
+<link rel="canonical" href="https://jmagesp.github.io/chatmule/privacidad/">
+<link rel="icon" href="../../img/cm-icon.png">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root { --noche: #0b0620; --panel: #17103a; --linea: #302857; --papel: #f3f0ff; --suave: #b9b1d6; --verde: #35d6a6; --menta: #b6ffd8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: radial-gradient(1100px 520px at 50% -160px, rgba(53, 214, 166, .26), transparent 70%) no-repeat var(--noche); color: var(--papel); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+  a { color: var(--menta); }
+  a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+  .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px max(18px, env(safe-area-inset-left)); background: rgba(11, 6, 32, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  .marca { display: flex; align-items: center; gap: 12px; margin-right: auto; color: inherit; text-decoration: none; font-weight: 700; }
+  .marca img { width: 34px; height: 34px; border-radius: 9px; }
+  .barra .lengua { padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linea); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .barra .lengua:hover { box-shadow: inset 0 0 0 1px var(--verde); }
+  .barra .lengua[aria-current] { background: linear-gradient(100deg, var(--verde), var(--menta)); color: #06251b; box-shadow: none; }
+  main { max-width: 800px; margin: 0 auto; padding: 0 18px 40px; }
+  .idioma { padding-top: 34px; scroll-margin-top: 60px; }
+  .idioma + .idioma { margin-top: 60px; border-top: 1px solid var(--linea); }
+  html.js .idioma:not(.visible) { display: none; }
+  html.js .idioma.visible { margin-top: 0; border-top: 0; }
+  h1 { margin: 0; font-size: clamp(28px, 6vw, 42px); line-height: 1.1; letter-spacing: -.02em; }
+  h1 span { color: var(--verde); }
+  .fecha { margin: 8px 0 0; color: var(--suave); font-size: 15px; }
+  h2 { margin: 40px 0 8px; font-size: 1.28em; line-height: 1.3; scroll-margin-top: 76px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: .95em; margin-right: 11px; border-radius: 3px; vertical-align: -.1em; background: linear-gradient(var(--menta), var(--verde)); }
+  p, li { margin: 8px 0; }
+  ul { padding-left: 22px; }
+  li::marker { color: var(--verde); }
+  .resumen { margin: 22px 0 0; padding: 16px 20px; border-radius: 16px; background: var(--panel); border-left: 4px solid var(--verde); }
+  .resumen p { margin: 0; }
+  .resumen p + p { margin-top: 10px; }
+  .scroll { margin: 14px 0; overflow-x: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linea); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+  thead th { background: var(--panel); color: var(--menta); }
+  tbody th { width: 44%; font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  footer { max-width: 800px; margin: 0 auto; padding: 24px 18px 50px; text-align: center; color: var(--suave); font-size: 14px; border-top: 1px solid var(--linea); }
+  @media (max-width: 640px) {
+    /* En el móvil, cada fila de la tabla es una ficha: nada que desplazar a los lados */
+    .barra b { font-size: 15px; }
+    table, tbody, tr, tbody th, td { display: block; width: auto; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { padding: 12px 14px; border-bottom: 1px solid var(--linea); }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody th, td { padding: 0; border: 0; }
+    td { margin-top: 5px; color: var(--suave); }
+    td::before { content: attr(data-t) ": "; color: var(--papel); font-weight: 600; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { :root { --noche: #fff; --panel: #f3f3f6; --linea: #ccc; --papel: #111; --suave: #444; --verde: #0b7a5b; --menta: #0b7a5b; color-scheme: light; } body { background: #fff; } .barra { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" id="volver" href="../../#apps"><img src="../../img/cm-icon.png" alt="" width="34" height="34"><b>ChatMule</b></a>
+  <a class="lengua" href="#es" lang="es" hreflang="es" aria-label="Español">ES</a>
+  <a class="lengua" href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
+</header>
+
+<main>
+
+<!-- ============================== ESPAÑOL ============================== -->
+<section class="idioma" id="es" lang="es">
+  <h1>ChatMule: <span>política de privacidad</span></h1>
+  <p class="fecha">Última actualización: 27 de diciembre de 2026</p>
+
+  <div class="resumen">
+    <p><b>En resumen:</b> ChatMule es una app de jmagesp para hablar y pasar archivos con quien tú aceptas. No pide tu teléfono ni tu correo, no lleva publicidad, no mide lo que haces y no vende datos a nadie.</p>
+    <p>Lo que escribes y envías va cifrado de un dispositivo a otro. Los dos se conectan directamente siempre que pueden. Cuando no pueden, los une el servidor de ChatMule, que no puede leer nada de eso pero sí <a href="#guarda">guarda algunos datos</a>. Puedes verlos y <a href="#borrar">borrarlos</a>.</p>
+  </div>
+
+  <h2>Lo que el servidor no puede ver</h2>
+  <ul>
+    <li><b>Lo que escribes, tus archivos, cómo se llaman y tus videollamadas.</b> Van cifrados, y el servidor no tiene las claves. Solo se puede leer lo que alguien adjunte a una denuncia.</li>
+    <li><b>Con quién hablas.</b> El servidor no lo guarda.</li>
+    <li><b>Tu teléfono, tu correo, tu agenda o la ubicación del GPS.</b> ChatMule no los pide.</li>
+  </ul>
+
+  <h2>Lo que se queda en tu dispositivo</h2>
+  <ul>
+    <li>Tus chats, tus contactos y las claves que los protegen. No se guardan en la nube. La persona con la que hablas tiene, claro, su propia copia de vuestra conversación.</li>
+    <li>Tus copias de seguridad. Van cifradas con la contraseña que elijas y se guardan donde tú digas.</li>
+    <li>Las carpetas y los archivos que eliges compartir. ChatMule no mira los demás.</li>
+  </ul>
+
+  <h2>El micrófono y la cámara</h2>
+  <p>Solo se usan mientras grabas una nota de voz o de vídeo o haces una videollamada. En Android, el móvil te pide permiso la primera vez. Las notas van solo a quien se las mandas, y las videollamadas no se graban.</p>
+
+  <h2>Quién ve tu dirección IP</h2>
+  <ul>
+    <li><b>Tus contactos,</b> cuando os conectáis directamente. Es lo que permite hablar sin nadie en medio.</li>
+    <li><b>La red Kad.</b> ChatMule la usa para encontrar a tus contactos por internet. Es una red pública formada por muchos ordenadores: ven tu dirección IP, pero no lo que escribes. Se quita en Ajustes → Conexión directa → «Encontrar a mis contactos por internet».</li>
+    <li><b>La red P2P de descargas,</b> solo si te conectas a ella. Los demás participantes ven tu dirección IP, lo que descargas y lo que compartes allí, como en cualquier programa de este tipo. No pasa por el servidor de ChatMule.</li>
+    <li><b>La web de la que salen las listas de esas dos redes,</b> que es de terceros, cuando ChatMule las descarga.</li>
+    <li><b>El servidor de ChatMule,</b> como se explica abajo.</li>
+  </ul>
+
+  <h2>Manejar tu PC desde el móvil</h2>
+  <p>Solo funciona si lo activas en el PC. El móvil puede ver y manejar las descargas de ese equipo, pero no tus chats ni tus contactos. Si lo permites también por internet, pasa cifrado por el servidor de ChatMule.</p>
+
+  <h2 id="guarda">Lo que guarda el servidor</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Lo que guarda el servidor">
+    <table>
+      <thead><tr><th scope="col">Qué</th><th scope="col">Para qué</th><th scope="col">Cuánto tiempo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tu nombre en ChatMule, la versión de la app y un identificador calculado a partir de tu número</th><td data-t="Para qué">Hacerte llegar las llamadas y los mensajes, saber quién usa el servidor y atender problemas</td><td data-t="Cuánto tiempo">Hasta 90 días sin usarlo</td></tr>
+        <tr><th scope="row">Las direcciones IP desde las que te conectas, su país y su operador, y la primera y la última vez</th><td data-t="Para qué">Seguridad: parar abusos y ataques</td><td data-t="Cuánto tiempo">90 días desde la última vez</td></tr>
+        <tr><th scope="row">De cada archivo que compartes en un chat o desde una carpeta, su huella (SHA-256), su tamaño y cuándo. También si va directamente al otro dispositivo</th><td data-t="Para qué">Poder comprobar más tarde que un archivo es ese mismo, y retirar los ilegales</td><td data-t="Cuánto tiempo">365 días desde la última vez</td></tr>
+        <tr><th scope="row">Cuántas llamadas y mensajes recibes al día y cuánto ocupan</th><td data-t="Para qué">Que el servidor no se sature</td><td data-t="Cuánto tiempo">30 días</td></tr>
+        <tr><th scope="row">Los mensajes que te esperan, cifrados</th><td data-t="Para qué">Entregártelos</td><td data-t="Cuánto tiempo">Hasta que los recoges, 30 días como mucho</td></tr>
+        <tr><th scope="row">Las denuncias: el número denunciado, el motivo y lo que adjunte quien las manda</th><td data-t="Para qué">Atenderlas</td><td data-t="Cuánto tiempo">180 días desde que se cierran</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>De la huella de un archivo no se puede sacar el archivo. Pero quien ya lo tenga puede calcularla y saber que lo compartiste.</p>
+  <p>En los ajustes puedes poner otro servidor. En ese caso, estos datos los guarda quien lo administre.</p>
+
+  <h2>Con quién se comparten</h2>
+  <p>Con nadie más, salvo en dos casos:</p>
+  <ul>
+    <li><b>Cloudflare</b> aloja el servidor y trata los datos por encargo. Puede hacerlo fuera de la Unión Europea, con las garantías que exige la ley. Todo viaja cifrado entre tu dispositivo y el servidor.</li>
+    <li><b>Un juez, la fiscalía o la policía,</b> si lo piden como manda la ley. Entonces los datos de ese usuario se conservan mientras dure el procedimiento. También se apunta cuándo se conecta y desde qué direcciones IP lo llaman o le escriben.</li>
+  </ul>
+
+  <h2 id="borrar">Ver y borrar tus datos</h2>
+  <p>En ChatMule, en Ajustes → Conexión directa → <b>«Lo que guarda de mí»</b>, puedes ver tus datos y borrarlos.</p>
+  <ul>
+    <li>Si sigues usando el servidor, volverá a guardarlos. Si no quieres, apágalo ahí mismo: ChatMule seguirá funcionando con quien pueda conectarse directamente contigo.</li>
+    <li>Si ya no tienes la app, pídelo en el <a href="#contacto">contacto de abajo</a> diciendo tu número de ChatMule.</li>
+    <li>Lo borrado se puede recuperar de las copias de Cloudflare durante 30 días más.</li>
+    <li>Si un número está bloqueado por incumplir las condiciones de uso, sigue bloqueado aunque se borren sus datos.</li>
+  </ul>
+  <p>También puedes reclamar ante la autoridad de protección de datos de tu país. En España es la <a href="https://www.aepd.es/" rel="noopener">AEPD</a>.</p>
+
+  <h2>Cambios</h2>
+  <p>Si esta política cambia, la versión nueva estará en esta página con su fecha.</p>
+
+  <h2 id="contacto">Responsable y contacto</h2>
+  <p>El responsable de estos datos es <b>jmagesp</b>, autor de ChatMule. Para cualquier duda o para pedir que se borren tus datos, usa la misma dirección de contacto que en <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">la política de privacidad de Eaglebolt</a>, otro de sus programas.</p>
+</section>
+
+<!-- ============================== ENGLISH ============================== -->
+<section class="idioma" id="en" lang="en">
+  <h1>ChatMule: <span>privacy policy</span></h1>
+  <p class="fecha">Last updated: 27 December 2026</p>
+
+  <div class="resumen">
+    <p><b>In short:</b> ChatMule is an app by jmagesp for talking and passing files with the people you accept. It does not ask for your phone number or email, has no ads, does not measure what you do and sells no data to anyone.</p>
+    <p>What you write and send travels encrypted from one device to the other. The two connect directly whenever they can. When they cannot, the ChatMule server joins them. It cannot read any of that, but it does <a href="#stored">store some data</a>. You can see it and <a href="#delete">delete it</a>.</p>
+  </div>
+
+  <h2>What the server cannot see</h2>
+  <ul>
+    <li><b>What you write, your files, what they are called and your video calls.</b> They are encrypted, and the server does not have the keys. Only what someone attaches to a report can be read.</li>
+    <li><b>Who you talk to.</b> The server does not store it.</li>
+    <li><b>Your phone number, email, address book or GPS location.</b> ChatMule does not ask for them.</li>
+  </ul>
+
+  <h2>What stays on your device</h2>
+  <ul>
+    <li>Your chats, your contacts and the keys that protect them. They are not stored in the cloud. The person you talk to has, of course, their own copy of your conversation.</li>
+    <li>Your backups. They are encrypted with the password you choose and stored wherever you say.</li>
+    <li>The folders and files you choose to share. ChatMule does not look at the rest.</li>
+  </ul>
+
+  <h2>The microphone and the camera</h2>
+  <p>They are only used while you record a voice or video note or make a video call. On Android, your phone asks for permission the first time. Notes only go to whoever you send them to, and video calls are not recorded.</p>
+
+  <h2>Who sees your IP address</h2>
+  <ul>
+    <li><b>Your contacts,</b> when you connect directly. That is what lets you talk with nobody in between.</li>
+    <li><b>The Kad network.</b> ChatMule uses it to find your contacts over the internet. It is a public network made up of many computers: they see your IP address, but not what you write. You can turn it off in Settings → Direct connection → “Find my contacts over the internet”.</li>
+    <li><b>The P2P download network,</b> only if you connect to it. The other participants see your IP address, what you download and what you share there, as in any program of this kind. It does not go through the ChatMule server.</li>
+    <li><b>The website that provides the lists for those two networks,</b> run by a third party, when ChatMule downloads them.</li>
+    <li><b>The ChatMule server,</b> as explained below.</li>
+  </ul>
+
+  <h2>Controlling your PC from your phone</h2>
+  <p>It only works if you turn it on in the PC. The phone can see and manage that computer’s downloads, but not your chats or contacts. If you also allow it over the internet, it goes encrypted through the ChatMule server.</p>
+
+  <h2 id="stored">What the server stores</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What the server stores">
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">What for</th><th scope="col">How long</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your name in ChatMule, the version of the app and an identifier calculated from your number</th><td data-t="What for">Getting calls and messages to you, knowing who uses the server and solving problems</td><td data-t="How long">Up to 90 days without using it</td></tr>
+        <tr><th scope="row">The IP addresses you connect from, their country and operator, and the first and last time</th><td data-t="What for">Security: stopping abuse and attacks</td><td data-t="How long">90 days since the last time</td></tr>
+        <tr><th scope="row">For each file you share in a chat or from a folder, its fingerprint (SHA-256), its size and when. Also when it goes straight to the other device</th><td data-t="What for">Being able to check later that a file is that same one, and withdrawing illegal ones</td><td data-t="How long">365 days since the last time</td></tr>
+        <tr><th scope="row">How many calls and messages you receive a day and their size</th><td data-t="What for">Keeping the server from being overloaded</td><td data-t="How long">30 days</td></tr>
+        <tr><th scope="row">The messages waiting for you, encrypted</th><td data-t="What for">Delivering them</td><td data-t="How long">Until you collect them, 30 days at most</td></tr>
+        <tr><th scope="row">Reports: the number reported, the reason and whatever the sender attaches</th><td data-t="What for">Dealing with them</td><td data-t="How long">180 days after they are closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A file cannot be recovered from its fingerprint. But whoever already has the file can calculate it and know that you shared it.</p>
+  <p>You can set a different server in the settings. In that case, this data is stored by whoever runs it.</p>
+
+  <h2>Who it is shared with</h2>
+  <p>Nobody else, except in two cases:</p>
+  <ul>
+    <li><b>Cloudflare</b> hosts the server and processes the data on our behalf. It may do so outside the European Union, with the safeguards the law requires. Everything travels encrypted between your device and the server.</li>
+    <li><b>A judge, a prosecutor or the police,</b> if they request it as the law requires. That user’s data is then kept while the case lasts. The times they connect, and the IP addresses that call or write to them, are recorded too.</li>
+  </ul>
+
+  <h2 id="delete">Seeing and deleting your data</h2>
+  <p>In ChatMule, under Settings → Direct connection → <b>“What it stores about me”</b>, you can see your data and delete it.</p>
+  <ul>
+    <li>If you keep using the server, it will be stored again. If you do not want that, turn it off right there: ChatMule will go on working with whoever can connect directly with you.</li>
+    <li>If you no longer have the app, ask for it at the <a href="#contact">contact below</a>, giving your ChatMule number.</li>
+    <li>What is deleted can be recovered from Cloudflare’s copies for 30 more days.</li>
+    <li>If a number is blocked for breaking the terms of use, it stays blocked even if its data is deleted.</li>
+  </ul>
+  <p>You can also complain to the data protection authority of your country.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be on this page with its date.</p>
+
+  <h2 id="contact">Controller and contact</h2>
+  <p>The controller of this data is <b>jmagesp</b>, the author of ChatMule. For any question, or to ask for your data to be deleted, use the same contact address as in <a href="https://jmagesp.github.io/privacidad/eaglebolt.html#en">Eaglebolt’s privacy policy</a>, another of their programs.</p>
+</section>
+
+</main>
+
+<footer id="pie">© 2026 jmagesp</footer>
+
+<script>
+  // Se ve un idioma cada vez: el de la dirección (#es, #en o un apartado suyo) o, si no lo dice, el del navegador.
+  // Sin JavaScript salen los dos, uno debajo del otro.
+  (function () {
+    var partes = document.querySelectorAll(".idioma"), lenguas = document.querySelectorAll(".lengua");
+    function destino() { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; } }
+    function poner(saltar) {
+      var a = destino(), parte = a && a.closest(".idioma");
+      var l = parte ? parte.id : document.querySelector(".idioma.visible") ? document.querySelector(".idioma.visible").id
+        : /^(es|ca|gl|eu)\b/i.test(navigator.language || "es") ? "es" : "en";
+      partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
+      lenguas.forEach(function (b) { if (b.hreflang === l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      document.documentElement.lang = l;
+      document.title = l === "es" ? "ChatMule — Política de privacidad" : "ChatMule — Privacy policy";
+      document.getElementById("volver").href = l === "es" ? "../../#apps" : "../../en/#apps";
+      if (saltar && parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView(); }
+    }
+    addEventListener("hashchange", function () { poner(true); });
+    poner(true);
+  })();
+</script>
+</body>
+</html>
