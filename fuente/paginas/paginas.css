@@ -3,8 +3,9 @@
 @font-face { font-family: Inter; src: url(RAIZ/letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url(RAIZ/letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 :root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
-[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
-[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+[data-de=ma], .de-ma { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm], .de-cm { --acento: #a84518; --hondo: #7f3110; }
+[data-de=web] { --acento: #231f20; --hondo: #453d3f; } .de-eb { --acento: #b3261e; --hondo: #8c1a14; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
@@ -51,6 +52,10 @@ h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
 .indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
 ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
 .indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Soporte: a qué producto se salta */
+.saltos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.saltos li { margin: 0; } .saltos a { display: grid; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: .45rem; background: var(--niebla); color: var(--tinta); font-weight: 600; text-decoration: none; } .saltos a:hover { background: #ebe4e1; }
 
 /* Cabecera del manual, con una escena del juego */
 .cabeza { margin-bottom: 1.6rem; }

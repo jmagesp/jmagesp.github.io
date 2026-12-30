@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-de="eb">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clasificación mundial · Eaglebolt</title>
   <meta name="description" content="Los mejores pilotos del mundo en Eaglebolt: la mejor partida de cada uno en Fácil, Normal y Difícil, con su fase y su avión. En directo.">
-  <meta name="theme-color" content="#070a1f">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#231f20">
+  <link rel="icon" href="../../img/marca.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../img/eb-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Clasificación mundial · Eaglebolt">
@@ -14,23 +14,16 @@
   <meta property="og:image" content="https://jmagesp.github.io/img/og.jpg">
   <meta property="og:url" content="https://jmagesp.github.io/eaglebolt/clasificacion/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="../../letras/inter.woff2" as="font" type="font/woff2" crossorigin>
   <!-- (?v=: al cambiar la página, el navegador pide los archivos nuevos y no mezcla los de antes) -->
-  <link rel="stylesheet" href="clasificacion.css?v=20261226b">
-  <script src="clasificacion.js?v=20261226b" defer></script>
+  <link rel="stylesheet" href="../../clasificacion/clasificacion.css?v=20261230">
+  <script src="clasificacion.js?v=20261230" defer></script>
 </head>
 <body>
 
-<canvas class="cielo" id="cielo" aria-hidden="true"></canvas>
-
 <header class="cabecera">
   <div class="contenedor cabecera-dentro">
-    <a class="logo" href="../../" aria-label="jmagesp">
-      <svg class="logo-avion" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><path fill="url(#gLogo)" d="M2 10.6 21.6 2.2c.4-.2.8.2.6.6L13.8 22c-.2.4-.8.4-.9 0l-2.4-7.6a1 1 0 0 0-.6-.6L2.1 11.5c-.5-.1-.5-.8-.1-.9Z"/></svg>
-      <span class="logo-texto">jmagesp<small>juegos</small></span>
-    </a>
+    <a class="logo" href="../../">jmagesp</a>
     <div class="cabecera-der">
       <a class="volver" id="volver" href="../../" data-t="web">Los juegos</a>
       <label class="idioma">
@@ -42,50 +35,35 @@
   </div>
 </header>
 
+<!-- (Esta página es la de Eaglebolt; la de Modo Avión y Viajes, en su propia
+     página: /clasificacion/. El enlace lleva el idioma: clasificacion.js.) -->
+<nav class="juegos" id="juegos">
+  <div class="contenedor">
+    <span class="juego" aria-current="page"><img src="../../img/eb-icono.webp" alt="" width="34" height="34">Eaglebolt</span>
+    <a class="juego" id="ir-ma" href="../../clasificacion/#l=es"><img src="../../img/ma-icono.webp" alt="" width="34" height="34">Modo Avión y Viajes</a>
+  </div>
+</nav>
+
 <main>
   <!-- (El aviso que se pone desde el panel de administración, si hay.) -->
   <p class="aviso-panel contenedor" id="aviso-panel" role="status" dir="auto" hidden></p>
 
   <!-- ===================== PORTADA ===================== -->
-  <section class="portada contenedor">
-    <p class="en-vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></p>
-    <h1>
-      <svg class="copa" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="gCopa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc43d"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs>
-        <path fill="url(#gCopa)" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/>
-        <path fill="#fff" opacity=".55" d="M24 10h4v14a10 10 0 0 0 2 6l-2.4 2A14 14 0 0 1 24 24Z"/>
-      </svg>
-      <span class="titulo-brillo" data-t="titulo">Clasificación mundial</span>
-    </h1>
-    <p class="sub" id="sub"></p>
-    <ul class="cifras" aria-live="polite">
-      <li><b id="c-jugadores">–</b><span data-t="statPilotos">Pilotos</span></li>
-      <li><b id="c-records">–</b><span data-t="statPartidas">Partidas</span></li>
-      <li><b id="c-tablas">–</b><span data-t="statPaises">Países</span></li>
-      <li><b id="c-retos">–</b><span data-t="statHoyEb">Pilotos hoy</span></li>
-    </ul>
-  </section>
-
-  <!-- ===================== LOS DOS JUEGOS ===================== -->
-  <!-- (Esta página es la de Eaglebolt; la de Modo Avión y Viajes, en su propia
-       página: /clasificacion/. El enlace lleva el idioma: clasificacion.js.) -->
-  <nav class="juegos contenedor" id="juegos">
-    <a class="juego-carta" id="ir-ma" href="../../clasificacion/#l=es">
-      <img class="juego-fondo" src="../../img/ma-key-960.webp" alt="" width="960" height="540">
-      <span class="juego-pie">
-        <img class="juego-icono" src="../../img/ma-icon.png" alt="" width="56" height="56">
-        <span class="juego-nombre"><strong>Modo Avión y Viajes</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
-        <span class="juego-ir" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </span>
-    </a>
-    <div class="juego-carta" aria-current="page">
-      <img class="juego-fondo" src="../../img/eb-key-960.webp" alt="" width="960" height="365">
-      <span class="juego-pie">
-        <img class="juego-icono" src="../../img/eb-icon.png" alt="" width="56" height="56">
-        <span class="juego-nombre"><strong>Eaglebolt</strong><small class="estado vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></small></span>
-      </span>
+  <section class="portada">
+    <div class="portada-texto">
+      <h1 data-t="titulo">Clasificación mundial</h1>
+      <p class="sub" id="sub"></p>
+      <p class="en-vivo"><span class="latido"></span><span data-t="enDirecto">En directo</span></p>
+      <!-- (Ocultas hasta que haya bastante gente: MINIMO_CIFRAS, en clasificacion.js.) -->
+      <ul class="cifras" id="cifras" hidden>
+        <li><b id="c-jugadores">–</b><span data-t="statPilotos">Pilotos</span></li>
+        <li><b id="c-records">–</b><span data-t="statPartidas">Partidas</span></li>
+        <li><b id="c-tablas">–</b><span data-t="statPaises">Países</span></li>
+        <li><b id="c-retos">–</b><span data-t="statHoyEb">Pilotos hoy</span></li>
+      </ul>
     </div>
-  </nav>
+    <div class="portada-foto"><img src="../../img/eb-manual.webp" alt="" width="1500" height="560"></div>
+  </section>
 
   <!-- ===================== EAGLEBOLT ===================== -->
   <!-- (La mejor partida de cada piloto en cada dificultad.) -->
@@ -184,7 +162,7 @@
 <footer class="pie">
   <div class="contenedor pie-dentro">
     <a class="boton" id="descubre-eb" href="../../#eaglebolt" data-t="descubreEb">Descubre Eaglebolt</a>
-    <a class="boton" id="clasif-ma" href="../../clasificacion/">Clasificación mundial · Modo Avión y Viajes</a>
+    <a class="boton boton-cristal" id="clasif-ma" href="../../clasificacion/">Clasificación mundial · Modo Avión y Viajes</a>
   </div>
 </footer>
 

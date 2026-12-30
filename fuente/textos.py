@@ -47,6 +47,7 @@ ES = {
     "eb_video_h": "Tráiler y capturas", "eb_video_p": "El tráiler está grabado con la versión 3.4.0 del juego.",
     "eb_video_b": "Ver el tráiler", "eb_video_d": "59 segundos, con música", "eb_video_t": "Tráiler",
     "eb_video_archivo": "video/eaglebolt-es.mp4", "eb_visor": "Tráiler y capturas de Eaglebolt",
+    "ver_mas": "Ver más", "ver_mas_de": "sobre", "pag_juego": "Página del juego", "pag_app": "Página de la app",
     "eb_manual": "Manual", "eb_clasif": "Clasificación mundial", "eb_priv": "Privacidad",
     "l_play": "https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2&hl=es",
     "l_ms": "https://apps.microsoft.com/detail/9pc4sm699s08?hl=es-ES&gl=ES",
@@ -111,7 +112,7 @@ ES = {
     "ts": "Apartados de Ayuda", "ts_1": "Preguntas", "ts_2": "Enlaces",
     "pr_h2": "Preguntas frecuentes", "pr_g": "Elige una pregunta", "preg_a": "Pregunta anterior", "preg_s": "Pregunta siguiente",
     "enl_h": "Descargas, manuales y privacidad", "enl_p": "Todo lo que hay publicado de cada producto.", "enl_g": "Enlaces de",
-    "pie_soporte": "Soporte", "pie_l_soporte": "eaglebolt/#es",
+    "pie_soporte": "Soporte", "pie_l_soporte": "soporte/#es",
     "pie_web": "Esta web no usa cookies ni rastreadores.",
 }
 
@@ -158,6 +159,7 @@ EN = {
     "eb_video_h": "Trailer and screenshots", "eb_video_p": "The trailer was recorded with version 3.4.0 of the game.",
     "eb_video_b": "Watch the trailer", "eb_video_d": "59 seconds, with music", "eb_video_t": "Trailer",
     "eb_video_archivo": "video/eaglebolt-en.mp4", "eb_visor": "Eaglebolt trailer and screenshots",
+    "ver_mas": "See more", "ver_mas_de": "about", "pag_juego": "Game page", "pag_app": "App page",
     "eb_manual": "Manual", "eb_clasif": "World leaderboard", "eb_priv": "Privacy",
     "l_play": "https://play.google.com/store/apps/details?id=com.aguiladeacero.juego2&hl=en",
     "l_ms": "https://apps.microsoft.com/detail/9pc4sm699s08?hl=en-US&gl=US",
@@ -222,7 +224,7 @@ EN = {
     "ts": "Help pages", "ts_1": "Questions", "ts_2": "Links",
     "pr_h2": "Frequently asked questions", "pr_g": "Pick a question", "preg_a": "Previous question", "preg_s": "Next question",
     "enl_h": "Downloads, manuals and privacy", "enl_p": "Everything published for each product.", "enl_g": "Links for",
-    "pie_soporte": "Support", "pie_l_soporte": "../eaglebolt/#en",
+    "pie_soporte": "Support", "pie_l_soporte": "../soporte/#en",
     "pie_web": "This website uses no cookies and no trackers.",
 }
 

@@ -715,7 +715,7 @@ function confeti(podio = 'podio') {
     const dpr = Math.min(2, devicePixelRatio || 1);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colores = ['#ffc43d', '#ff7a3d', '#ff3d77', '#2aa7ff', '#3ee08f', '#ffffff', '#ffd56b'];
+    const colores = ['#ffcf3f', '#e5ad00', '#b3261e', '#14694a', '#a84518', '#231f20'];
     const trozos = Array.from({ length: 150 }, () => {
         const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * .95, v = 5 + Math.random() * 10;
         return {
@@ -744,64 +744,6 @@ function confeti(podio = 'podio') {
         else ctx.clearRect(0, 0, innerWidth, innerHeight);
     };
     requestAnimationFrame(paso);
-}
-
-// --- El cielo de estrellas (con alguna fugaz) -------------------------------------
-function cielo() {
-    const c = $('cielo'), ctx = c.getContext('2d');
-    let w = 0, h = 0, estrellas = [], fugaz = null;
-    const medir = () => {
-        const dpr = Math.min(2, devicePixelRatio || 1);
-        w = innerWidth; h = innerHeight;
-        c.width = w * dpr; c.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        estrellas = Array.from({ length: Math.min(260, Math.round(w * h / 8000)) }, () => ({
-            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .25,
-            f: Math.random() * 6.3, v: .4 + Math.random() * 1.6, oro: Math.random() < .12,
-        }));
-    };
-    const dibujar = ts => {
-        ctx.clearRect(0, 0, w, h);
-        for (const e of estrellas) {
-            ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(e.f + ts / 1000 * e.v));
-            ctx.fillStyle = e.oro ? '#ffd56b' : '#ffffff';
-            ctx.beginPath();
-            ctx.arc(e.x, e.y, e.r, 0, 6.2832);
-            ctx.fill();
-        }
-        if (!fugaz && Math.random() < .005) {
-            fugaz = { x: Math.random() * w * .7, y: Math.random() * h * .45, vx: 10 + Math.random() * 6, vy: 3 + Math.random() * 3, vida: 0 };
-        }
-        if (fugaz) {
-            const { x, y, vx, vy } = fugaz;
-            const g = ctx.createLinearGradient(x, y, x - vx * 14, y - vy * 14);
-            g.addColorStop(0, 'rgba(255,230,170,.95)');
-            g.addColorStop(1, 'rgba(255,230,170,0)');
-            ctx.globalAlpha = 1;
-            ctx.strokeStyle = g;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x - vx * 14, y - vy * 14);
-            ctx.stroke();
-            fugaz.x += vx; fugaz.y += vy;
-            if (++fugaz.vida > 80) fugaz = null;
-        }
-        ctx.globalAlpha = 1;
-    };
-    medir();
-    dibujar(0);
-    // (En el móvil la barra del navegador cambia el alto al bajar: solo se rehace si cambia de verdad.)
-    addEventListener('resize', () => {
-        if (innerWidth !== w || Math.abs(innerHeight - h) > 150) { medir(); dibujar(0); }
-    });
-    if (QUIETO.matches) return;
-    let antes = 0;
-    const bucle = ts => {
-        if (ts - antes > 33) { dibujar(ts); antes = ts; }
-        requestAnimationFrame(bucle);
-    };
-    requestAnimationFrame(bucle);
 }
 
 let relojNota = 0;
@@ -982,8 +924,20 @@ function avionEb(i) {
     return a ? a[iIdioma()] : '';
 }
 
+// Las cifras pequeñas desaniman: las de arriba salen a partir de estos jugadores,
+// y cuántos hay en cada tabla, a partir de estos otros.
+const MINIMO_CIFRAS = 50;
+const MINIMO_TABLA = 10;
+const cuantos = n => n >= MINIMO_TABLA ? numero(n) : '';
+function pintarResumen(id, total, texto) {
+    $(id).textContent = texto;
+    $(id).classList.toggle('pocos', total !== null && total < MINIMO_TABLA);
+}
+
 function pintarCifrasEb(animar) {
     const c = eb.cifras;
+    $('cifras').hidden = !c || c.jugadores < MINIMO_CIFRAS;
+    if ($('cifras').hidden) return;
     const claves = ['statPilotos', 'statPartidas', 'statPaises', 'statHoyEb'];
     const valores = c ? [c.jugadores, c.partidas, c.paises, c.hoyJugadores] : [];
     ['c-jugadores', 'c-records', 'c-tablas', 'c-retos'].forEach((id, i) => {
@@ -997,7 +951,7 @@ function pintarControlesEb() {
     for (const b of document.querySelectorAll('#eb-pestanas button')) {
         const n = +b.dataset.tabla;
         b.setAttribute('aria-selected', n === eb.tabla ? 'true' : 'false');
-        b.querySelector('.cuenta').textContent = eb.tablas[n] ? numero(eb.tablas[n]) : '';
+        b.querySelector('.cuenta').textContent = cuantos(eb.tablas[n]);
     }
     $('eb-panel').setAttribute('aria-labelledby', 'eb-p' + eb.tabla);
     for (const b of document.querySelectorAll('#eb-periodo button')) {
@@ -1251,7 +1205,7 @@ async function avisarEb(f, boton) {
 }
 
 function pintarRespuestaEb(r, animar, conConfeti) {
-    $('eb-resumen').textContent = t('pilotos', numero(r.total));
+    pintarResumen('eb-resumen', r.total, t('pilotos', numero(r.total)));
     if (!r.filas.length) {
         const filtrado = eb.pais || eb.periodo !== 'todo';
         pintarAvisoEb(t(filtrado ? 'vacioFiltro' : 'vacioEb'), filtrado ? '' : t('vacioComoEb'), null, true);
@@ -1270,7 +1224,7 @@ function pintarRespuestaEb(r, animar, conConfeti) {
 async function pintarTablaEb(silencioso) {
     const yo = ++eb.pidiendo;
     document.body.classList.add('cargando-eb');
-    if (!silencioso) $('eb-resumen').textContent = t('cargando');
+    if (!silencioso) pintarResumen('eb-resumen', null, t('cargando'));
     const q = new URLSearchParams({ t: 'puntos-' + eb.tabla, n: '100' });
     if (eb.pais) q.set('pais', eb.pais);
     if (eb.periodo !== 'todo') q.set('periodo', eb.periodo);
@@ -1421,7 +1375,6 @@ async function iniciar() {
     const delNavegador = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2).toLowerCase());
     estado.idioma = delNavegador.find(x => IDIOMAS.includes(x)) || 'en';
     leerDireccion();
-    cielo();
     try {
         DATOS = await (await fetch('datos.json')).json();
     } catch {

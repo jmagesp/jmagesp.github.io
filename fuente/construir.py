@@ -17,6 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import textos  # noqa: E402
+from textos_productos import RUTAS  # noqa: E402
 
 VERSION = sys.argv[1] if len(sys.argv) > 1 else datetime.datetime.now().strftime("%Y%m%d%H%M")
 e = html.escape
@@ -36,6 +37,8 @@ def construir(t):
     r, es = t["raiz"], t["lang"] == "es"
     v = {k: (x if k.endswith("_video_archivo") else e(x, quote=True)) for k, x in t.items()}
     v["version"] = VERSION
+    v.update({f"l_{k}_pagina": r + ruta[t["lang"]] for k, ruta in RUTAS.items()})
+    pagina = lambda k: "https://jmagesp.github.io/" + RUTAS[k][t["lang"]]  # noqa: E731
     v["canonica"] = "https://jmagesp.github.io/" + ("" if es else "en/")
     este, otro = ("ES", "EN") if es else ("EN", "ES")
     nombre_otro = "English" if es else "Español"
@@ -123,18 +126,18 @@ def construir(t):
     v["ld"] = json.dumps({
         "@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "@id": "https://jmagesp.github.io/#jmagesp", "name": "jmagesp", "url": "https://jmagesp.github.io/"},
-            {"@type": "VideoGame", "name": "Eaglebolt", "description": t["ld_eb"], "url": v["canonica"] + "#eaglebolt",
+            {"@type": "VideoGame", "name": "Eaglebolt", "description": t["ld_eb"], "url": pagina("eb"),
              "image": "https://jmagesp.github.io/img/eb-portada-1000.webp", "genre": "Shoot 'em up",
              "gamePlatform": ["Android", "Windows"], "operatingSystem": "Android 7+, Windows 10+", "applicationCategory": "GameApplication",
              "playMode": ["SinglePlayer", "CoOp"], "author": autor, "sameAs": [t["l_play"], t["l_ms"]],
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}},
-            {"@type": "VideoGame", "name": t["ma_nombre"], "description": t["ld_ma"], "url": v["canonica"] + "#modo-avion",
+            {"@type": "VideoGame", "name": t["ma_nombre"], "description": t["ld_ma"], "url": pagina("ma"),
              "image": "https://jmagesp.github.io/img/ma-ventana-960.webp", "genre": ["Puzzle", "Board game", "Card game"],
              "gamePlatform": ["Android", "Windows"], "operatingSystem": "Android 7+, Windows 10+", "applicationCategory": "GameApplication",
              "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
              "author": autor, "sameAs": [t["l_ma_play"], t["l_ma_ms"]],
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}},
-            {"@type": "SoftwareApplication", "name": "ChatMule", "description": t["ld_cm"], "url": v["canonica"] + "#chatmule",
+            {"@type": "SoftwareApplication", "name": "ChatMule", "description": t["ld_cm"], "url": pagina("cm"),
              "image": f"https://jmagesp.github.io/img/cm-chat-{t['lang']}-1440.webp", "applicationCategory": "CommunicationApplication",
              "operatingSystem": "Windows 10+, Linux (Ubuntu 24.04+)", "author": autor, "sameAs": [t["l_cm_ms"]],
              "downloadUrl": [t["l_cm_ms"], "https://jmagesp.github.io/distribuciones/" + textos.DEB],

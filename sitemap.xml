@@ -12,6 +12,43 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/"/>
   </url>
+  <url>
+    <loc>https://jmagesp.github.io/juegos/eaglebolt/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/juegos/eaglebolt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/games/eaglebolt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/games/eaglebolt/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/en/games/eaglebolt/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/juegos/eaglebolt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/games/eaglebolt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/games/eaglebolt/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/juegos/modo-avion/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/juegos/modo-avion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/games/airplane-mode/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/games/airplane-mode/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/en/games/airplane-mode/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/juegos/modo-avion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/games/airplane-mode/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/games/airplane-mode/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/apps/chatmule/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/apps/chatmule/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/apps/chatmule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/apps/chatmule/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/en/apps/chatmule/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/apps/chatmule/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/apps/chatmule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/apps/chatmule/"/>
+  </url>
+  <url><loc>https://jmagesp.github.io/soporte/</loc></url>
   <url><loc>https://jmagesp.github.io/eaglebolt/</loc></url>
   <url><loc>https://jmagesp.github.io/eaglebolt/manual/</loc></url>
   <url><loc>https://jmagesp.github.io/eaglebolt/clasificacion/</loc></url>

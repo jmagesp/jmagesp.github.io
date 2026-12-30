@@ -14,8 +14,9 @@
 @font-face { font-family: Inter; src: url(../letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url(../letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 :root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
-[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
-[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+[data-de=ma], .de-ma { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm], .de-cm { --acento: #a84518; --hondo: #7f3110; }
+[data-de=web] { --acento: #231f20; --hondo: #453d3f; } .de-eb { --acento: #b3261e; --hondo: #8c1a14; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
@@ -62,6 +63,10 @@ h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
 .indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
 ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
 .indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Soporte: a qué producto se salta */
+.saltos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.saltos li { margin: 0; } .saltos a { display: grid; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: .45rem; background: var(--niebla); color: var(--tinta); font-weight: 600; text-decoration: none; } .saltos a:hover { background: #ebe4e1; }
 
 /* Cabecera del manual, con una escena del juego */
 .cabeza { margin-bottom: 1.6rem; }
@@ -115,7 +120,12 @@ main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: 
 <h2>He comprado monedas y no me han llegado</h2>
 <p>Cierra el juego del todo y vuelve a abrirlo con conexión a internet: lo que esté pagado se entrega solo. Si no llega, escríbenos con la fecha de la compra.</p>
 <h2>Quiero que me devuelvan una compra</h2>
-<p>En iPhone y iPad las devoluciones las hace Apple, en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<p>Las devoluciones las hace la tienda donde compraste:</p>
+<ul>
+<li><b>Google Play</b>: pídela en la <a href="https://support.google.com/googleplay/answer/15574897?hl=es">ayuda de Google Play</a>, mejor antes de 48 horas. Si ya han pasado, escríbenos.</li>
+<li><b>Microsoft Store</b>: pídela en la <a href="https://support.microsoft.com/es-es/accounts-billing/subscriptions/get-a-refund-for-apps-and-games-purchased-from-microsoft-store">ayuda de Microsoft</a>, que decide según sus condiciones.</li>
+<li><b>iPhone y iPad</b>: pídela a Apple, en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+</ul>
 <h2>El otro jugador no aparece en la wifi</h2>
 <p>Los dos dispositivos tienen que estar en la misma wifi. En iPhone y iPad, mira que Eaglebolt tenga permiso en Ajustes &rsaquo; Privacidad y seguridad &rsaquo; Red local.</p>
 <h2>El juego va a tirones</h2>
@@ -123,7 +133,7 @@ main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: 
 <h2>Quiero borrarme de la clasificación mundial</h2>
 <p>En el juego, MUNDIAL &rsaquo; BORRARME. Se borra al momento.</p>
 <h2>He cambiado de dispositivo</h2>
-<p>En iPhone y iPad, tu partida va en la copia de seguridad del dispositivo: si estrenas otro y restauras la copia, ahí estará. Entre sistemas distintos no se puede pasar.</p>
+<p>En iPhone y iPad, tu partida va en la copia de seguridad del dispositivo: si estrenas otro y restauras la copia, ahí estará. En Android y Windows, la partida se guarda solo en el propio aparato. Entre sistemas distintos no se puede pasar.</p>
 <h2>Contacto</h2>
 <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="../privacidad/eaglebolt.html">Política de privacidad</a></p>
 
@@ -134,7 +144,12 @@ main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: 
 <h2>I bought coins and they did not arrive</h2>
 <p>Close the game completely and open it again while online: anything you have paid for is delivered by itself. If it still does not arrive, write to us with the date of the purchase.</p>
 <h2>I want a refund</h2>
-<p>On iPhone and iPad, refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<p>Refunds are handled by the store you bought from:</p>
+<ul>
+<li><b>Google Play</b>: ask through <a href="https://support.google.com/googleplay/answer/15574897?hl=en">Google Play Help</a>, ideally within 48 hours. After that, write to us.</li>
+<li><b>Microsoft Store</b>: ask through <a href="https://support.microsoft.com/en-us/accounts-billing/subscriptions/get-a-refund-for-apps-and-games-purchased-from-microsoft-store">Microsoft Support</a>, which decides under its own terms.</li>
+<li><b>iPhone and iPad</b>: ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+</ul>
 <h2>The other player does not show up on Wi-Fi</h2>
 <p>Both devices must be on the same Wi-Fi network. On iPhone and iPad, check that Eaglebolt is allowed in Settings &rsaquo; Privacy &amp; Security &rsaquo; Local Network.</p>
 <h2>The game stutters</h2>
@@ -142,7 +157,7 @@ main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: 
 <h2>I want to be removed from the world leaderboard</h2>
 <p>In the game, WORLD &rsaquo; REMOVE ME. It is deleted right away.</p>
 <h2>I changed devices</h2>
-<p>On iPhone and iPad, your progress is part of the device backup: if you restore it on a new device, it will be there. It cannot be moved between different systems.</p>
+<p>On iPhone and iPad, your progress is part of the device backup: if you restore it on a new device, it will be there. On Android and Windows, your progress is kept only on the device itself. It cannot be moved between different systems.</p>
 <h2>Contact</h2>
 <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="../privacidad/eaglebolt.html#en">Privacy policy</a></p>
   <p class="fin"><a class="boton" href="../en/#eaglebolt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Eaglebolt</a></p>

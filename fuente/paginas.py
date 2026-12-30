@@ -26,10 +26,12 @@ PAGINAS = [
     ("modoavion/manual/index.html", "modoavion-manual.html", "modo-avion", "ma-icono.webp", "ma"),
     ("modoavion/privacidad/index.html", "modoavion-privacidad.html", "modo-avion", "ma-icono.webp", "ma"),
     ("chatmule/privacidad/index.html", "chatmule-privacidad.html", "chatmule", "cm-icono.webp", "cm"),
+    ("soporte/index.html", "soporte.html", "ayuda", "marca.svg", "web"),
 ]
 NOMBRE = {
     "eb": {"": "Eaglebolt"},
     "cm": {"": "ChatMule"},
+    "web": {"": "jmagesp"},
     "ma": {"": "Airplane Mode & Travel", "es": "Modo Avión y Viajes", "zh": "飞行模式与旅行", "hi": "हवाई जहाज़ मोड और यात्रा",
            "ar": "وضع الطيران والسفر", "fr": "Mode Avion et Voyages", "bn": "বিমান মোড ও ভ্রমণ", "pt": "Modo Avião e Viagens",
            "ru": "«Режим полёта и путешествия»", "id": "Mode Pesawat & Perjalanan"},
@@ -43,6 +45,7 @@ DESCRIBE = {
     "eaglebolt-manual.html": "Manual de Eaglebolt: controles, mejoras, mundos, jefes, aviones y partidas de dos jugadores.",
     "eaglebolt-soporte.html": "Ayuda de Eaglebolt: compras, devoluciones, partidas por wifi, rendimiento y clasificación mundial.",
     "eaglebolt-privacidad.html": "Política de privacidad de Eaglebolt: qué datos guarda el juego, cuáles envía y cómo borrarlos.",
+    "soporte.html": "Soporte de Eaglebolt, Modo Avión y Viajes, y ChatMule: compras, devoluciones, instalación, datos y contacto.",
     "modoavion-manual.html": "Manual de Modo Avión y Viajes: cómo empezar, la versión de prueba, jugar en red y la clasificación.",
     "modoavion-privacidad.html": "Política de privacidad de Modo Avión y Viajes, en diez idiomas.",
 }

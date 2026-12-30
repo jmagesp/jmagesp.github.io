@@ -592,7 +592,19 @@ function tablaElegida() {
 }
 
 // --- Las cifras de arriba ------------------------------------------------------
+// Las cifras pequeñas desaniman: las de arriba salen a partir de estos jugadores,
+// y cuántos hay en cada tabla, a partir de estos otros.
+const MINIMO_CIFRAS = 50;
+const MINIMO_TABLA = 10;
+const cuantos = n => n >= MINIMO_TABLA ? numero(n) : '';
+function pintarResumen(id, total, texto) {
+    $(id).textContent = texto;
+    $(id).classList.toggle('pocos', total !== null && total < MINIMO_TABLA);
+}
+
 function pintarCifras(animar) {
+    $('cifras').hidden = JUGADORES < MINIMO_CIFRAS;
+    if ($('cifras').hidden) return;
     const hoy = HOY ? HOY.replace(/-/g, '') : diaLocal(0);
     const records = TABLAS.reduce((a, x) => a + x.jugadores, 0);
     const retosHoy = TABLAS.filter(x => x.tabla.startsWith(`reto-${hoy}-`)).length;
@@ -634,7 +646,7 @@ function pintarEleccion() {
             const v = nombreVariante(x.juego, x.variante);
             return chip(nombreJuego(x.juego) + (v ? ' · ' + v : ''), x.tabla === estado.reto, () => {
                 estado.reto = x.tabla; cambiar();
-            }, numero(x.jugadores));
+            }, cuantos(x.jugadores));
         })));
     } else if (estado.pestana === 'recreativos') {
         const r = recreativos();
@@ -646,12 +658,12 @@ function pintarEleccion() {
             const total = Object.values(r[j]).reduce((a, b) => a + b, 0);
             return chip(nombreJuego(j), j === estado.juego, () => {
                 estado.juego = j; estado.variante = +Object.keys(r[j])[0]; cambiar();
-            }, numero(total));
+            }, cuantos(total));
         })));
         const variantes = Object.keys(r[estado.juego]).map(Number).sort((a, b) => a - b);
         if (variantes.length > 1 || nombreVariante(estado.juego, variantes[0])) {
             e.append(filaChips(t('modo'), variantes.map(v => chip(nombreVariante(estado.juego, v) || String(v + 1),
-                v === estado.variante, () => { estado.variante = v; cambiar(); }, numero(r[estado.juego][v])))));
+                v === estado.variante, () => { estado.variante = v; cambiar(); }, cuantos(r[estado.juego][v])))));
         }
     }
 }
@@ -861,7 +873,7 @@ function confeti() {
     const dpr = Math.min(2, devicePixelRatio || 1);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colores = ['#ffc43d', '#ff7a3d', '#ff3d77', '#2aa7ff', '#3ee08f', '#ffffff', '#ffd56b'];
+    const colores = ['#ffcf3f', '#e5ad00', '#b3261e', '#14694a', '#a84518', '#231f20'];
     const trozos = Array.from({ length: 150 }, () => {
         const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * .95, v = 5 + Math.random() * 10;
         return {
@@ -890,64 +902,6 @@ function confeti() {
         else ctx.clearRect(0, 0, innerWidth, innerHeight);
     };
     requestAnimationFrame(paso);
-}
-
-// --- El cielo de estrellas (con alguna fugaz) -------------------------------------
-function cielo() {
-    const c = $('cielo'), ctx = c.getContext('2d');
-    let w = 0, h = 0, estrellas = [], fugaz = null;
-    const medir = () => {
-        const dpr = Math.min(2, devicePixelRatio || 1);
-        w = innerWidth; h = innerHeight;
-        c.width = w * dpr; c.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        estrellas = Array.from({ length: Math.min(260, Math.round(w * h / 8000)) }, () => ({
-            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .25,
-            f: Math.random() * 6.3, v: .4 + Math.random() * 1.6, oro: Math.random() < .12,
-        }));
-    };
-    const dibujar = ts => {
-        ctx.clearRect(0, 0, w, h);
-        for (const e of estrellas) {
-            ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(e.f + ts / 1000 * e.v));
-            ctx.fillStyle = e.oro ? '#ffd56b' : '#ffffff';
-            ctx.beginPath();
-            ctx.arc(e.x, e.y, e.r, 0, 6.2832);
-            ctx.fill();
-        }
-        if (!fugaz && Math.random() < .005) {
-            fugaz = { x: Math.random() * w * .7, y: Math.random() * h * .45, vx: 10 + Math.random() * 6, vy: 3 + Math.random() * 3, vida: 0 };
-        }
-        if (fugaz) {
-            const { x, y, vx, vy } = fugaz;
-            const g = ctx.createLinearGradient(x, y, x - vx * 14, y - vy * 14);
-            g.addColorStop(0, 'rgba(255,230,170,.95)');
-            g.addColorStop(1, 'rgba(255,230,170,0)');
-            ctx.globalAlpha = 1;
-            ctx.strokeStyle = g;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x - vx * 14, y - vy * 14);
-            ctx.stroke();
-            fugaz.x += vx; fugaz.y += vy;
-            if (++fugaz.vida > 80) fugaz = null;
-        }
-        ctx.globalAlpha = 1;
-    };
-    medir();
-    dibujar(0);
-    // (En el móvil la barra del navegador cambia el alto al bajar: solo se rehace si cambia de verdad.)
-    addEventListener('resize', () => {
-        if (innerWidth !== w || Math.abs(innerHeight - h) > 150) { medir(); dibujar(0); }
-    });
-    if (QUIETO.matches) return;
-    let antes = 0;
-    const bucle = ts => {
-        if (ts - antes > 33) { dibujar(ts); antes = ts; }
-        requestAnimationFrame(bucle);
-    };
-    requestAnimationFrame(bucle);
 }
 
 // --- Avisos, la tabla y el servidor --------------------------------------------------
@@ -983,7 +937,7 @@ async function pintarTabla(silencioso) {
     }
     const yo = ++pidiendo;
     document.body.classList.add('cargando');
-    if (!silencioso) $('resumen').textContent = t('cargando');
+    if (!silencioso) pintarResumen('resumen', null, t('cargando'));
     const jugadores = tabla === 'jugadores';
     const q = new URLSearchParams(jugadores ? { n: '100' } : { t: tabla, n: '100' });
     if (estado.pais) q.set('pais', estado.pais);
@@ -993,7 +947,7 @@ async function pintarTabla(silencioso) {
         if (yo !== pidiendo) return;
         const nueva = tabla !== ultimaTabla;
         ultimaTabla = tabla;
-        $('resumen').textContent = t('jugadores', numero(r.total));
+        pintarResumen('resumen', r.total, t('jugadores', numero(r.total)));
         if (!r.filas.length) {
             const filtrado = estado.pais || (estado.pestana !== 'retos' && estado.periodo !== 'todo');
             pintarAviso(t(filtrado ? 'vacioFiltro' : 'vacio'), filtrado ? '' : t('vacioComo'), null, true);
@@ -1206,7 +1160,6 @@ async function iniciar() {
     estado.idioma = delNavegador.find(x => IDIOMAS.includes(x)) || 'en';
     if (!leerDireccion()) return;
     YO = leerYo();
-    cielo();
     DATOS = await (await fetch('datos.json', { cache: 'no-cache' })).json();
 
     const sel = $('idioma');
