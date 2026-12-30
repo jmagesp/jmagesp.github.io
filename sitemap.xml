@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jmagesp.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://jmagesp.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jmagesp.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jmagesp.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jmagesp.github.io/en/"/>
+  </url>
+  <url><loc>https://jmagesp.github.io/eaglebolt/</loc></url>
+  <url><loc>https://jmagesp.github.io/eaglebolt/manual/</loc></url>
+  <url><loc>https://jmagesp.github.io/eaglebolt/clasificacion/</loc></url>
+  <url><loc>https://jmagesp.github.io/clasificacion/</loc></url>
+  <url><loc>https://jmagesp.github.io/chatmule/privacidad/</loc></url>
+</urlset>

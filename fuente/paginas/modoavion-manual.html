@@ -1,0 +1,295 @@
+<!doctype html>
+<!--
+  El manual de Modo Avión y Viajes, en español y en inglés (los idiomas de las
+  fichas). Vale como página de ayuda o de soporte de las tiendas. Publicado en
+  https://jmagesp.github.io/modoavion/manual/ (repositorio público
+  jmagesp/modoavion): si cambias algo aquí, súbelo también allí.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo Avión y Viajes — Manual</title>
+<style>
+  :root { --fondo: #f6f2ea; --tinta: #1d2733; --suave: #5b6673; --acento: #1f6f9a; --linea: #ddd5c8; --caja: #ece5d8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #141a21; --tinta: #e8edf2; --suave: #a3adb8; --acento: #6cb6e0; --linea: #2b3540; --caja: #1d2630; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
+  nav a, a { color: var(--acento); }
+  nav a { text-decoration: none; }
+  section { padding-top: 28px; border-bottom: 1px solid var(--linea); padding-bottom: 20px; }
+  h1 { font-size: 1.6em; margin: 0 0 4px; }
+  h2 { font-size: 1.2em; margin: 30px 0 6px; }
+  h3 { font-size: 1.02em; margin: 18px 0 4px; }
+  p, li { margin: 6px 0; }
+  ol, ul { padding-left: 24px; }
+  .indice { background: var(--caja); border-radius: 12px; padding: 10px 16px; }
+  .indice ul { margin: 4px 0; }
+  .nota { background: var(--caja); border-radius: 12px; padding: 10px 16px; }
+  .fecha { color: var(--suave); margin: 0; }
+  .clasif { display: flex; align-items: center; gap: 14px; margin: 16px 0; padding: 14px 18px; border-radius: 14px;
+            text-decoration: none; color: #fff; background: linear-gradient(110deg, #1b1450 0%, #0e1233 60%, #3a1640 100%);
+            box-shadow: 0 10px 26px -14px rgba(14,18,51,.9); }
+  .clasif:hover { box-shadow: 0 0 0 2px #ffc43d, 0 10px 26px -14px rgba(14,18,51,.9); }
+  .clasif svg { width: 38px; height: 38px; flex: none; filter: drop-shadow(0 0 10px rgba(255,196,61,.55)); }
+  .clasif .texto { flex: 1; }
+  .clasif b { display: block; }
+  .clasif small { display: block; color: #c9cff0; font-size: .88em; line-height: 1.4; }
+  .clasif .flecha { flex: none; font-size: 1.3em; color: #ffc43d; }
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <a href="#es">Español</a><a href="#en">English</a>
+</nav>
+
+<section id="es" lang="es">
+  <h1>Modo Avión y Viajes: manual</h1>
+  <p class="fecha">Versión 1.1 · diciembre de 2026</p>
+  <p>134 juegos para toda la familia que se juegan sin internet, en Android y en Windows. Y, en la misma wifi, de 2 a 4 jugadores juntos.</p>
+  <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=es"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>Clasificación mundial</b><small>Mira quién gana más partidas y quién va primero en VECTOR RUNNER, el reto del día y los recreativos.</small></span><span class="flecha" aria-hidden="true">→</span></a>
+  <div class="indice">
+    <ul>
+      <li><a href="#es-empezar">Empezar</a></li>
+      <li><a href="#es-partida">En una partida</a></li>
+      <li><a href="#es-prueba">La versión de prueba y la compra</a></li>
+      <li><a href="#es-red">Jugar en red</a></li>
+      <li><a href="#es-problemas">Si no os encontráis</a></li>
+      <li><a href="#es-clasificacion">La clasificación mundial</a></li>
+      <li><a href="#es-datos">Tus datos</a></li>
+    </ul>
+  </div>
+
+  <h2 id="es-empezar">Empezar</h2>
+  <p>En la portada están los <b>retos del día</b> (un sudoku, un mahjong y un puzle de lápiz nuevos cada día, los mismos para todos), los <b>logros</b>, <b>Jugar en red</b> y las doce secciones: recreativos, deportes, peques, aprender, lápiz y papel, tablero, asiáticos, solitarios, cartas, dados, clásicos y mente. Toca una sección y luego un juego. Si un juego tiene varias formas de jugar (la dificultad, robar una o tres cartas, contra la máquina o entre dos...), las elige antes de empezar. La primera vez que abres un juego, una <b>presentación</b> animada te lo enseña (se vuelve a ver desde sus reglas).</p>
+  <p>En los pasatiempos de lápiz y papel, los recreativos, los deportes, los de aprender, los peques y los de mente, además de la dificultad hay <b>Niveles</b>: cada uno se abre al pasar el anterior y da hasta tres estrellas (sin pistas y a tiempo, o con la meta de puntos y más).</p>
+  <p>En los <b>ajustes</b> (la rueda de arriba): el idioma, el sonido, la vibración, el aspecto (claro, oscuro o automático), la mesa en 3D o plana, el copiloto, tu nombre y tu país, el chat en red, la clasificación mundial, el profesor con IA, la compra y el código de regalo. Al final, la versión del juego.</p>
+
+  <h2 id="es-partida">En una partida</h2>
+  <ul>
+    <li><b>Arriba</b>: volver, el nombre del juego y el tiempo o los puntos.</li>
+    <li><b>Abajo</b>: partida nueva, deshacer, pista, los niveles (si el juego los tiene), los <b>controles</b> (cómo se juega con los dedos o con ratón y teclado) y las reglas. En el ordenador, también con el teclado: F2, partida nueva; Ctrl+Z, deshacer; F3, pista, y F1, los controles.</li>
+    <li>Los <b>recreativos</b> empiezan al tocar la pantalla y se paran solos al salir o con su botón de pausa.</li>
+    <li>El <b>copiloto</b>, un avión de papel, te echa una mano cuando te atascas. Se apaga en los ajustes.</li>
+    <li>La partida <b>se guarda sola</b>: al volver, sigues donde lo dejaste. En «Partidas a medias» están todas las que dejaste sin acabar.</li>
+    <li>Al acabar: el consejo del <b>profesor</b> (una pequeña inteligencia artificial, dentro del juego y sin internet, que elige el que mejor encaja con tu partida; se quita en los ajustes), el análisis de la partida y tus estadísticas y récords.</li>
+  </ul>
+
+  <h2 id="es-prueba">La versión de prueba y la compra</h2>
+  <p>Hay 24 juegos abiertos, dos en cada sección, y una partida de prueba gratis de cada uno de los demás (VECTOR RUNNER, un rato de 90 segundos). Lo que juegas en la prueba cuenta igual: tus récords, tus estadísticas y la clasificación mundial. Una sola compra dentro de la app abre los 134 para siempre, también en tus otros dispositivos con la misma cuenta de la tienda. No hay suscripciones ni más pagos. Si cambias de dispositivo o reinstalas el juego, toca <b>«Restaurar compra»</b>. Lo comprado sigue abierto sin conexión.</p>
+
+  <p><b>Código de regalo.</b> Si te regalan el juego completo (o te lo dan en una promoción), en <b>Ajustes > Código de regalo</b> (o al tocar un juego cerrado) toca <b>«Generar código de regalo»</b>, cópialo y mándaselo a quien te lo regala. Te devolverá un código de activación de 100 cifras: cópialo y toca <b>«Pegar código de activación»</b>. Se abren los 134 juegos en ese aparato.</p>
+
+  <h2 id="es-red">Jugar en red</h2>
+  <p>De 2 a 4 jugadores, cada uno en su móvil, tablet u ordenador, conectados a la <b>misma wifi</b>. Vale cualquier router, aunque no tenga internet. Y sin router, uno comparte la <b>zona Wi-Fi</b> (el punto de acceso) de su móvil y los demás se conectan a ella. No hace falta internet ni gastar datos, y no hay servidores ni cuentas.</p>
+
+  <h3>Dos maneras de jugar</h3>
+  <ul>
+    <li><b>Por turnos</b>, todos en la misma mesa:
+      <ul>
+        <li>Tableros: parchís, la oca, serpientes y escaleras, damas chinas, ajedrez, ajedrez japonés, xiangqi, damas, reversi, backgammon, cuatro en raya, molino, mancala, gomoku, go, selva, yut nori, hundir la flota y dominó.</li>
+        <li>Cartas: brisca, tute, escoba, chinchón, cinquillo, mus, cartas de flores y los nueve pókers.</li>
+        <li>Dados: generala, póker de dados, diez mil, mentiroso, cierra la caja y cerdo.</li>
+        <li>Deportes: minigolf, billar, bolos, dardos, petanca, curling y penaltis.</li>
+        <li>Y el bingo, parejas y preguntas en familia.</li>
+      </ul>
+    </li>
+    <li><b>En competición</b>: la misma partida para todos, a la vez, cada uno en su aparato, con la clasificación a la vista. Con los recreativos, los pasatiempos de lápiz, los solitarios, los clásicos, los de mente, el mahjong, enlaza y muchos de los peques. Ahí están también los de <b>uno contra otro</b>: el futbolín (rojos contra azules) y el tres en raya, de dos, y el sumo, de 2 a 4 a la vez (el último que queda dentro gana la ronda).</li>
+  </ul>
+
+  <h3>Cómo os conectáis</h3>
+  <ol>
+    <li>Conectaos todos a la misma wifi. Sin router: uno enciende la zona Wi-Fi de su móvil (en Android, la sala tiene un botón que abre esos ajustes) y los demás se conectan a ella.</li>
+    <li>Quien crea la partida toca <b>Jugar en red › Crear partida</b>, elige <b>Por turnos</b> o <b>En competición</b>, el juego (en competición, también su modo de juego) y hasta cuántos jugáis, y toca <b>Abrir la sala</b>.</li>
+    <li>En la sala ve por qué red va, su IP y un <b>código</b> grande (la última parte de la IP: 192.168.1.37 es el 37).</li>
+    <li>Los demás tocan <b>Jugar en red › Unirse a una partida</b>. La partida sale sola en <b>Partidas cerca</b>: se toca y ya está. Si no sale, se escribe el código (o la IP entera) y se toca <b>Conectar</b>.</li>
+    <li>Quien la creó ve quién se va conectando y toca <b>Empezar</b> cuando quiere, con los que haya (al menos dos). Después ya no entra nadie más.</li>
+  </ol>
+  <p>Arriba de la partida hay una chapa por jugador, con su color: se ve quién está conectado, a quién le toca y, en competición, los puntos y el puesto de cada uno.</p>
+
+  <h3>Tu nombre y el chat</h3>
+  <ul>
+    <li>Cada uno puede ponerse un <b>nombre</b> (hasta 16 letras): en <b>Jugar en red</b>, en los <b>Ajustes</b> o tocando su fila en la sala. Sin nombre, los demás ven «Jugador» y un número.</li>
+    <li>En la sala y jugando hay un botón de <b>chat</b>, con un globo rojo si hay mensajes sin leer. Abajo se <b>escribe</b> lo que se quiera, hasta 100 letras, y se manda con el botón del avión de papel. En el ordenador se escribe ahí mismo con el teclado (Intro envía; mientras el chat está abierto, las teclas no mueven el juego); en el móvil, al tocar la casilla sale el teclado y se escribe ahí mismo, con el chat a la vista. Los mensajes que llegan salen un momento arriba: tocándolos se abre el chat.</li>
+    <li>Tocando el nombre de alguien en el chat se le <b>silencia</b>: ya no se ven sus mensajes (otro toque y vuelven). En los <b>Ajustes</b> se quita el chat del todo («Chat en las partidas en red»).</li>
+    <li>Los nombres y los mensajes solo van entre los aparatos de la partida, por vuestra wifi, y no se guardan en ningún sitio.</li>
+  </ul>
+
+  <h3>Por turnos</h3>
+  <ul>
+    <li>Cada uno mueve en su turno, en su pantalla. No hay deshacer ni pistas.</li>
+    <li>Si alguien pierde la conexión, vuelve solo a su sitio; mientras, si le toca a él, los demás esperan.</li>
+    <li>Si se cae el aparato de quien creó la partida, este la puede seguir con <b>Seguir la partida a medias</b>, y los demás vuelven solos.</li>
+    <li>Al acabar, <b>Otra partida</b>, y cada vez empieza otro.</li>
+  </ul>
+
+  <h3>En competición</h3>
+  <ul>
+    <li>Todos empiezan a la vez, tras una cuenta atrás de tres segundos, y cada uno juega su copia de la misma partida.</li>
+    <li><b>Casi todos los recreativos</b>: gana quien más aguanta; el primero en caer queda el último. No hay pausa.</li>
+    <li><b>Los de puntos</b> (2048, topos, hockey de mesa, junta y crecen, globos, cifras, letras, memoria, N atrás, bloques en rejilla y póker solitario): gana quien más puntos hace, cuando han acabado todos.</li>
+    <li><b>Los demás</b> (pasatiempos, solitarios, clásicos, mente, peques...): gana quien antes lo termina; quien pierde o se queda sin jugadas queda eliminado.</li>
+    <li>Con el botón de la bandera te rindes (y quedas eliminado) o, en los de puntos, te plantas con los que llevas.</li>
+    <li>Si alguien falta más de 20 segundos sin haber acabado, queda fuera; si vuelve antes, sigue con su partida.</li>
+    <li>Al cerrarse la clasificación sale el puesto de cada uno, y cualquiera puede pedir <b>Otra partida</b>.</li>
+  </ul>
+  <p class="nota">Lo jugado en red no cuenta para las estadísticas ni los logros.</p>
+
+  <h2 id="es-problemas">Si no os encontráis</h2>
+  <ul>
+    <li><b>«No estás en ninguna wifi»</b>: conéctate a una o enciende la zona Wi-Fi de tu móvil.</li>
+    <li><b>La partida no sale en la lista</b>: escribe el código o la IP que enseña la pantalla de quien la creó. Hay routers (y redes de invitados) que no dejan que los aparatos se vean entre sí: si tampoco va con el código, usad la zona Wi-Fi de un móvil.</li>
+    <li><b>«No hay respuesta»</b>: comprobad que estáis en la misma wifi y que el código es el que se ve en la sala.</li>
+    <li><b>En Windows</b>, al crear una partida, el cortafuegos puede preguntar si permites el acceso: dile que sí (en redes privadas), o los demás no te encontrarán.</li>
+    <li><b>«Versiones distintas del juego»</b>: actualizadlo todos a la última. Para jugar juntos hace falta la misma versión, con el mismo código: el que sale entre paréntesis al final de los ajustes, como «Versión 1.1.0 (1a2b3c4d)». Las partidas de otra versión salen en la lista en rojo, y no se puede entrar.</li>
+    <li><b>«Esa partida ya está llena»</b> o <b>«ya no existe»</b>: quien la creó tiene que abrir otra sala.</li>
+    <li>Si un móvil va a segundo plano o se apaga la pantalla, deja de contestar y los demás lo ven como desconectado: al volver a la app, se reconecta solo.</li>
+  </ul>
+
+  <h2 id="es-clasificacion">La clasificación mundial</h2>
+  <p>Para medirte con todo el mundo: quién gana más partidas (la tabla <b>Jugadores</b>), VECTOR RUNNER, el reto del día y los recreativos.</p>
+  <ul>
+    <li>Viene encendida. La primera vez que abres el juego, una pantalla te lo cuenta y te pide tu nombre y <b>Tu país</b>; ahí mismo, o cuando quieras en los <b>Ajustes</b> (<b>Clasificación mundial</b>), la puedes apagar. Sin nombre no se publica nada.</li>
+    <li>Al pulsar <b>Empezar</b> con ella encendida y un nombre, entras en la tabla <b>Jugadores</b> de la web con tu <b>puntuación general</b>: cuántas partidas has ganado y jugado (todos los juegos menos los de los peques y las partidas en red). Se pone al día sola al acabar cada partida; sin internet, en cuanto lo haya.</li>
+    <li>Mientras esté encendida, cada vez que hay internet tus mejores marcas salen en <a href="https://jmagesp.github.io/clasificacion/">jmagesp.github.io/clasificacion</a>, con tu nombre, tu bandera y la fecha. Sin internet se guardan y se mandan después.</li>
+    <li>Da igual que tengas la <b>versión de prueba</b> o la completa: sales en las tablas igual. En la prueba de VECTOR RUNNER, tu mejor distancia también cuenta.</li>
+    <li>Las tablas se ponen al día solas, sin esperar a que actualices el juego: tus marcas se vuelven a mandar una vez al día al abrirlo, al estrenar una versión y cuando cambia algo de la clasificación. Quien juega con una versión de antes de la puntuación general sale en «Jugadores» por sus récords, con sus partidas sin contar (una raya), hasta que la actualice.</li>
+    <li>En <b>Logros</b> están <b>Mis récords</b>, con el puesto de cada uno, el botón <b>Ver la clasificación</b> y <b>Quitar mis datos de la web</b>, que lo borra todo del servidor y deja de publicar. Arriba sale también tu puntuación general, con tu puesto entre todos los jugadores.</li>
+    <li>Los nombres feos no se aceptan, y en la página se puede avisar de un nombre: si avisan varias personas, deja de salir.</li>
+  </ul>
+
+  <h2 id="es-datos">Tus datos</h2>
+  <p>El juego no tiene cuentas, anuncios ni estadísticas de uso. Las partidas y los ajustes se guardan solo en tu dispositivo, y jugando en red los aparatos se hablan directamente por vuestra wifi (el chat tampoco sale de ella). Lo único que sale es la clasificación mundial: tu nombre, tu país, tu puntuación general y tus récords van a su servidor mientras esté encendida (viene encendida y se apaga en los Ajustes). Lo cuenta entera la <a href="../privacidad/">política de privacidad</a>.</p>
+  <h2>Contacto</h2>
+  <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+</section>
+
+<section id="en" lang="en">
+  <h1>Airplane Mode &amp; Travel: manual</h1>
+  <p class="fecha">Version 1.1 · December 2026</p>
+  <p>134 games for the whole family that you play with no internet, on Android and Windows. And, on the same Wi-Fi, 2 to 4 players together.</p>
+  <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=en"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>World leaderboard</b><small>See who wins the most games and who’s top in VECTOR RUNNER, the daily challenge and the arcade games.</small></span><span class="flecha" aria-hidden="true">→</span></a>
+  <div class="indice">
+    <ul>
+      <li><a href="#en-start">Getting started</a></li>
+      <li><a href="#en-game">During a game</a></li>
+      <li><a href="#en-trial">The trial version and the purchase</a></li>
+      <li><a href="#en-network">Network play</a></li>
+      <li><a href="#en-trouble">If you can't find each other</a></li>
+      <li><a href="#en-leaderboard">The world leaderboard</a></li>
+      <li><a href="#en-data">Your data</a></li>
+    </ul>
+  </div>
+
+  <h2 id="en-start">Getting started</h2>
+  <p>The home screen has the <b>daily challenges</b> (a new sudoku, mahjong and pen &amp; paper puzzle every day, the same for everyone), the <b>achievements</b>, <b>Network play</b> and the twelve sections: arcade, sports, kids, learn, pen &amp; paper, board, Asian, solitaire, cards, dice, classics and brain. Tap a section, then a game. If a game can be played in several ways (difficulty, draw one or three cards, against the computer or two players...), you choose before starting. The first time you open a game, an animated <b>intro</b> shows it to you (you can watch it again from its rules).</p>
+  <p>In the pen &amp; paper puzzles, the arcade, sports, learn, kids and brain games, besides the difficulty there are <b>Levels</b>: each one opens when you pass the one before and gives up to three stars (no hints and in time, or the points goal and more).</p>
+  <p>In the <b>settings</b> (the gear at the top): language, sound, vibration, theme (light, dark or automatic), the table in 3D or flat, the co-pilot, your name and country, the network chat, the world leaderboard, the AI coach, the purchase and the gift code. At the bottom, the game’s version.</p>
+
+  <h2 id="en-game">During a game</h2>
+  <ul>
+    <li><b>Top</b>: back, the game's name and the time or the points.</li>
+    <li><b>Bottom</b>: new game, undo, hint, the levels (if the game has them), the <b>controls</b> (how to play with your fingers or with mouse and keyboard) and the rules. On a computer, with the keyboard too: F2, new game; Ctrl+Z, undo; F3, hint; and F1, the controls.</li>
+    <li><b>Arcade games</b> start when you tap the screen and pause by themselves when you leave, or with their pause button.</li>
+    <li>The <b>co-pilot</b>, a paper plane, gives you a hand when you get stuck. You can turn it off in the settings.</li>
+    <li>Your game <b>saves itself</b>: when you come back, you carry on where you left off. "Games in progress" has all the ones you left unfinished.</li>
+    <li>When you finish: a tip from the <b>AI coach</b> (a small artificial intelligence, inside the game and offline, that picks the one that best fits your game; you can turn it off in the settings), an analysis of your game and your statistics and records.</li>
+  </ul>
+
+  <h2 id="en-trial">The trial version and the purchase</h2>
+  <p>24 games are unlocked, two in every section, plus one free trial game of every other game (VECTOR RUNNER, a 90-second run). What you play in the trial counts just the same: your records, your statistics and the world leaderboard. A single in-app purchase unlocks all 134 forever, also on your other devices with the same store account. No subscriptions and no more payments. If you change device or reinstall the game, tap <b>"Restore purchase"</b>. What you buy stays unlocked offline.</p>
+
+  <p><b>Gift code.</b> If someone is giving you the full game (or you got it in a promotion), in <b>Settings > Gift code</b> (or by tapping a locked game) tap <b>"Generate gift code"</b>, copy it and send it to whoever is giving it to you. They’ll send you back a 100-digit activation code: copy it and tap <b>"Paste activation code"</b>. All 134 games unlock on that device.</p>
+
+  <h2 id="en-network">Network play</h2>
+  <p>2 to 4 players, each on their own phone, tablet or computer, connected to the <b>same Wi-Fi</b>. Any router will do, even one with no internet. And with no router, one player shares their phone's <b>hotspot</b> and the others connect to it. You don't need internet or mobile data, and there are no servers or accounts.</p>
+
+  <h3>Two ways to play</h3>
+  <ul>
+    <li><b>Taking turns</b>, everyone at the same table:
+      <ul>
+        <li>Board games: ludo, game of the goose, snakes and ladders, Chinese checkers, chess, Japanese chess, xiangqi, checkers, reversi, backgammon, four in a row, nine men's morris, mancala, gomoku, go, jungle, yut nori, sink the fleet and dominoes.</li>
+        <li>Cards: brisca, tute, escoba, chinchón, cinquillo, mus, flower cards and the nine pokers.</li>
+        <li>Dice: generala, poker dice, ten thousand, liar's dice, shut the box and pig.</li>
+        <li>Sports: mini golf, billiards, bowling, darts, boules, curling and penalty shootout.</li>
+        <li>And bingo, pairs and the family quiz.</li>
+      </ul>
+    </li>
+    <li><b>Competition</b>: the same game for everyone, at the same time, each on their own device, with the standings in view. With the arcade games, pen &amp; paper puzzles, solitaires, classics, brain games, mahjong, tile link and many of the kids games. This is also where the <b>head-to-head</b> games are: table football (red against blue) and tic-tac-toe, for two, and sumo, 2 to 4 at once (the last one left inside takes the round).</li>
+  </ul>
+
+  <h3>How to connect</h3>
+  <ol>
+    <li>Everyone joins the same Wi-Fi. No router: one player turns on their phone's hotspot (on Android, the room has a button that opens those settings) and the others connect to it.</li>
+    <li>Whoever creates the game taps <b>Network play › Create a game</b>, chooses <b>Taking turns</b> or <b>Competition</b>, the game (in competition, its game mode too) and up to how many players, and taps <b>Open the room</b>.</li>
+    <li>The room shows which network it's on, its IP and a big <b>code</b> (the last part of the IP: 192.168.1.37 is 37).</li>
+    <li>The others tap <b>Network play › Join a game</b>. The game shows up by itself under <b>Games nearby</b>: just tap it. If it doesn't, type the code (or the whole IP) and tap <b>Connect</b>.</li>
+    <li>The creator sees who joins and taps <b>Start</b> whenever they like, with whoever is there (at least two). After that, nobody else can join.</li>
+  </ol>
+  <p>Above the game there's a badge for each player, in their colour: you can see who's connected, whose turn it is and, in competition, everyone's points and place.</p>
+
+  <h3>Your name and the chat</h3>
+  <ul>
+    <li>Everyone can pick a <b>name</b> (up to 16 characters): in <b>Network play</b>, in <b>Settings</b> or by tapping their row in the room. With no name, the others see “Player” and a number.</li>
+    <li>In the room and while playing there's a <b>chat</b> button, with a red dot when there are unread messages. At the bottom you <b>type</b> whatever you like, up to 100 characters, and send it with the paper plane button. On a computer you type right there with the keyboard (Enter sends; while the chat is open, the keys don't move the game); on a phone, tapping the box brings up the keyboard and you type right there, with the chat in view. Incoming messages pop up at the top for a moment: tap them to open the chat.</li>
+    <li>Tap someone's name in the chat to <b>mute</b> them: their messages are hidden (tap again to bring them back). In <b>Settings</b> you can turn the chat off completely (“Chat in network games”).</li>
+    <li>Names and messages only travel between the devices in the game, over your Wi-Fi, and aren't stored anywhere.</li>
+  </ul>
+
+  <h3>Taking turns</h3>
+  <ul>
+    <li>Each player moves on their turn, on their own screen. There's no undo and no hints.</li>
+    <li>If someone loses the connection, they rejoin their seat on their own; meanwhile, if it's their turn, the others wait.</li>
+    <li>If the creator's device drops, they can pick the game up with <b>Continue the unfinished game</b>, and the others rejoin on their own.</li>
+    <li>When it's over, <b>Play again</b>, and someone else starts each time.</li>
+  </ul>
+
+  <h3>Competition</h3>
+  <ul>
+    <li>Everyone starts at once after a three-second countdown, and each player plays their own copy of the same game.</li>
+    <li><b>Most arcade games</b>: the last one standing wins; the first one out finishes last. There's no pause.</li>
+    <li><b>Points games</b> (2048, mole bash, air hockey, merge &amp; grow, balloons, numbers, letters, memory grid, N-back, block grid and poker solitaire): the highest score wins, once everyone has finished.</li>
+    <li><b>The rest</b> (puzzles, solitaires, classics, brain, kids...): the first to finish wins; whoever loses or runs out of moves is out.</li>
+    <li>With the flag button you give up (and you're out) or, in the points games, you stop with the points you have.</li>
+    <li>If someone is missing for more than 20 seconds before finishing, they're out; if they come back sooner, they carry on with their game.</li>
+    <li>When the standings are settled, everyone's place is shown, and anyone can ask for <b>Play again</b>.</li>
+  </ul>
+  <p class="nota">Network games don't count towards statistics or achievements.</p>
+
+  <h2 id="en-trouble">If you can't find each other</h2>
+  <ul>
+    <li><b>"You're not on any Wi-Fi"</b>: connect to one or turn on your phone's hotspot.</li>
+    <li><b>The game doesn't show up in the list</b>: type the code or IP shown on the creator's screen. Some routers (and guest networks) don't let devices see each other: if the code doesn't work either, use a phone's hotspot.</li>
+    <li><b>"No answer"</b>: check that you're on the same Wi-Fi and that the code is the one shown in the room.</li>
+    <li><b>On Windows</b>, when you create a game, the firewall may ask whether to allow access: say yes (on private networks), or the others won't find you.</li>
+    <li><b>"Different versions of the game"</b>: everyone should update to the latest. To play together you need the same version, with the same code: the one in brackets at the bottom of the settings, like "Version 1.1.0 (1a2b3c4d)". Games on another version appear in red in the list, and you can't join them.</li>
+    <li><b>"That game is already full"</b> or <b>"no longer exists"</b>: the creator needs to open another room.</li>
+    <li>If a phone goes to the background or its screen turns off, it stops answering and the others see it as disconnected: back in the app, it reconnects on its own.</li>
+  </ul>
+
+  <h2 id="en-leaderboard">The world leaderboard</h2>
+  <p>To compete with the whole world: who wins the most games (the <b>Players</b> table), VECTOR RUNNER, the daily challenge and the arcade games.</p>
+  <ul>
+    <li>It's on by default. The first time you open the game, a screen tells you so and asks for your name and <b>Your country</b>; you can turn it off right there, or whenever you like in <b>Settings</b> (<b>World leaderboard</b>). Without a name, nothing is published.</li>
+    <li>When you tap <b>Start</b> with it on and a name set, you join the <b>Players</b> table on the website with your <b>overall score</b>: how many games you've won and played (every game except the Kids section and network games). It updates by itself after each game; with no internet, as soon as there's a connection.</li>
+    <li>While it's on, whenever there's internet, your best scores appear on <a href="https://jmagesp.github.io/clasificacion/">jmagesp.github.io/clasificacion</a>, with your name, your flag and the date. With no internet they're kept and sent later.</li>
+    <li>Whether you have the <b>trial version</b> or the full game, you're in the tables just the same. In the VECTOR RUNNER trial, your best distance counts too.</li>
+    <li>The tables keep themselves up to date, without waiting for you to update the game: your scores are sent again once a day when you open it, when you start a new version and whenever something about the leaderboard changes. Anyone playing a version from before the overall score shows up in “Players” through their records, with their games not counted yet (a dash), until they update.</li>
+    <li><b>Achievements</b> has <b>My records</b>, with your place in each one, the <b>See the leaderboard</b> button and <b>Remove my data from the website</b>, which deletes everything from the server and stops publishing. Your overall score is shown at the top too, with your place among all players.</li>
+    <li>Rude names aren't accepted, and anyone can report a name on the page: if several people report it, it stops being shown.</li>
+  </ul>
+
+  <h2 id="en-data">Your data</h2>
+  <p>The game has no accounts, ads or usage analytics. Games and settings are stored only on your device, and in network play the devices talk to each other directly over your Wi-Fi (the chat doesn't leave it either). Only the world leaderboard sends anything out: your name, your country, your overall score and your records go to its server while it's on (it's on by default, and you can turn it off in Settings). The <a href="../privacidad/#en">privacy policy</a> tells the whole story.</p>
+  <h2>Contact</h2>
+  <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,58 +1,176 @@
 <!doctype html>
-<html lang="es">
+<html data-de="eb" lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eaglebolt · Soporte / Support</title>
+<meta name="description" content="Ayuda de Eaglebolt: compras, devoluciones, partidas por wifi, rendimiento y clasificación mundial.">
+<meta name="theme-color" content="#231f20">
+<link rel="icon" href="../img/eb-icono.webp">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #0e1634; color: #e8ecf6; font: 17px/1.55 system-ui, sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 { color: #ffd228; font-size: 2.2rem; margin: 0; }
-  h2 { color: #f0a828; margin-top: 2.5rem; border-top: 1px solid #2a3866; padding-top: 1.75rem; }
-  h3 { margin-bottom: .25rem; }
-  p { margin-top: .25rem; }
-  a { color: #7fc4ff; }
+/* Manuales, privacidad y soporte: los colores y las letras de la web. Sale de fuente/paginas/paginas.css */
+@font-face { font-family: Anybody; src: url(../letras/anybody.woff2) format("woff2"); font-weight: 700; font-stretch: 75% 105%; font-display: swap; }
+@font-face { font-family: Inter; src: url(../letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(../letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
+[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+h1, h2 { font-family: Anybody, "Arial Black", Arial, sans-serif; font-weight: 700; font-stretch: 96%; line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; }
+[lang=ar] :is(h1, h2), [lang=hi] :is(h1, h2), [lang=bn] :is(h1, h2), [lang=ru] :is(h1, h2), [lang=zh-CN] :is(h1, h2) { font-family: Inter, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.3; letter-spacing: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { color: var(--hondo); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tinta); border-radius: 4px; }
+
+/* Arriba: volver al juego o a la app, y el idioma */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem var(--margen); background: var(--tinta); color: #fff; border-bottom: 3px solid var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.9rem; padding: .3rem 1rem .3rem .4rem; border-radius: .45rem; background: #fff; color: var(--tinta); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s; }
+.volver:hover { background: var(--oro); color: var(--tinta); }
+.volver img { flex: none; width: 2.2rem; height: 2.2rem; border-radius: .4rem; }
+.volver svg, .boton svg { flex: none; width: 1rem; height: 1rem; transition: translate .2s; }
+.volver:hover svg, .boton:hover svg { translate: -.2rem 0; }
+.idiomas { display: flex; flex: none; }
+.idiomas a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: #cfc7c4; font-size: .94rem; font-weight: 600; text-decoration: none; border-radius: .35rem; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; box-shadow: inset 0 -3px 0 var(--oro); border-radius: 0; }
+.idiomas.muchos { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .3rem var(--margen); background: var(--niebla); border-bottom: 1px solid var(--linea); }
+.muchos a { padding: 0 .7rem; color: var(--gris); }
+.muchos a:hover, .muchos a[aria-current] { color: var(--tinta); }
+.muchos a[aria-current] { box-shadow: inset 0 -3px 0 var(--acento); }
+
+/* El texto */
+main { max-width: 50rem; margin: 0 auto; padding: 0 var(--margen) 3rem; }
+.idioma { padding-top: 2.6rem; }
+.js .idioma:not(.visible) { display: none; }
+.idioma + .idioma { margin-top: 3rem; border-top: 1px solid var(--linea); }
+.js .idioma.visible { margin-top: 0; border-top: 0; scroll-margin-top: 100vh; } /* #es o #en no tapan la barra de idiomas */
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.9rem); }
+h2 { margin: 2.7rem 0 .6rem; padding-left: .85rem; border-left: 5px solid var(--acento); font-size: 1.4rem; font-stretch: 100%; }
+[dir=rtl] h2 { padding: 0 .85rem 0 0; border-left: 0; border-right: 5px solid var(--acento); }
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+p, li { margin: .5rem 0; }
+ul, ol { padding-left: 1.4rem; } [dir=rtl] :is(ul, ol) { padding: 0 1.4rem 0 0; }
+li::marker { color: var(--acento); }
+.fecha, .eyebrow { margin: .5rem 0 0; color: var(--gris); font-size: .96rem; }
+h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
+.resumen, .box, .nota { margin: 1.4rem 0; padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+:is(.resumen, .box, .nota) > :first-child { margin-top: 0; } :is(.resumen, .box, .nota) > :last-child { margin-bottom: 0; }
+.indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
+.indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Cabecera del manual, con una escena del juego */
+.cabeza { margin-bottom: 1.6rem; }
+.cabeza::before { content: ""; display: block; aspect-ratio: 1500/560; margin-bottom: 1.4rem; border-radius: .6rem; background: #e79a78 url(../img/eb-manual.webp) 50% / cover; }
+.cabeza .fecha { margin: .5rem 0 0; }
+
+/* Botones y accesos */
+.boton, .accesos a { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.2rem; border-radius: .45rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s; }
+.boton, .accesos a.oro { background: var(--acento); color: #fff; }
+.boton:hover, .accesos a.oro:hover { background: var(--hondo); color: #fff; }
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0; }
+.accesos a:not(.oro) { color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f8582; } .accesos a:not(.oro):hover { background: var(--niebla); }
+.fin { margin: 3rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linea); }
+[dir=rtl] .boton svg, .volver:has([lang=ar]:not([hidden])) svg { rotate: 180deg; }
+.clasif { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: .5rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3234; color: #fff; }
+.clasif svg { flex: none; width: 2.3rem; height: 2.3rem; } .clasif .texto { flex: 1; } .clasif b, .clasif small { display: block; }
+.clasif small { color: #ddd5d2; font-size: .92rem; line-height: 1.45; } .clasif .flecha { flex: none; color: var(--oro); font-size: 1.3rem; }
+
+/* Tablas y teclas */
+.tabla, .scroll { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--linea); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th, tr > th:only-child, .tabla th { background: var(--niebla); font-weight: 600; } tbody th { font-weight: 600; }
+tr:last-child > * { border-bottom: 0; } thead tr:last-child > * { border-bottom: 1px solid var(--linea); }
+kbd { padding: .12rem .42rem; border-radius: .3rem; background: var(--niebla); box-shadow: inset 0 0 0 1px #c9c0bc, 0 2px 0 #c9c0bc; font: 600 .84rem/1.4 Inter, sans-serif; white-space: nowrap; }
+
+footer { max-width: 50rem; margin: 0 auto; padding: 1.4rem var(--margen) max(2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); color: var(--gris); font-size: .94rem; text-align: center; }
+main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: .4rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; } .idioma { padding-top: 1.7rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+  .cabecera { gap: .4rem; min-height: 3.7rem; padding: .4rem var(--margen); } .volver { padding-right: .75rem; font-size: .94rem; }
+  ol.indice { columns: 1; }
+  /* La tabla de ChatMule: cada fila es una ficha, nada que desplazar a los lados */
+  .scroll :is(table, tbody, tr, tbody th, td) { display: block; width: auto; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tr { padding: .75rem .9rem; border-bottom: 1px solid var(--linea); } .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll :is(tbody th, td) { padding: 0; border: 0; background: none; } .scroll td { margin-top: .3rem; color: var(--gris); }
+  .scroll td::before { content: attr(data-t) ": "; color: var(--tinta); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media print { .cabecera, .idiomas, .fin, .accesos { display: none; } }
 </style>
 </head>
 <body>
+<header class="cabecera"><a class="volver" href="../#eaglebolt"><img src="../img/eb-icono.webp" alt="" width="36" height="36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="es" lang="es">Volver a Eaglebolt</span><span data-l="en" lang="en" hidden>Back to Eaglebolt</span></a><nav class="idiomas" aria-label="Idioma / Language"><a href="#es" lang="es" hreflang="es" aria-label="Español">ES</a><a href="#en" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
 <main>
-<h1>Eaglebolt</h1>
-<p>Soporte · <a href="#en">Support in English</a></p>
-
-<h2 id="es">Ayuda</h2>
-<h3>He comprado monedas y no me han llegado</h3>
+<section class="idioma" id="es" lang="es">
+<h1>Eaglebolt: ayuda</h1>
+<h2>He comprado monedas y no me han llegado</h2>
 <p>Cierra el juego del todo y vuelve a abrirlo con conexión a internet: lo que esté pagado se entrega solo. Si no llega, escríbenos con la fecha de la compra.</p>
-<h3>Quiero que me devuelvan una compra</h3>
+<h2>Quiero que me devuelvan una compra</h2>
 <p>En iPhone y iPad las devoluciones las hace Apple, en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-<h3>El otro jugador no aparece en la wifi</h3>
+<h2>El otro jugador no aparece en la wifi</h2>
 <p>Los dos dispositivos tienen que estar en la misma wifi. En iPhone y iPad, mira que Eaglebolt tenga permiso en Ajustes &rsaquo; Privacidad y seguridad &rsaquo; Red local.</p>
-<h3>El juego va a tirones</h3>
+<h2>El juego va a tirones</h2>
 <p>En el juego, Ajustes &rsaquo; Calidad gráfica: ponla en AUTO o en BAJA.</p>
-<h3>Quiero borrarme de la clasificación mundial</h3>
+<h2>Quiero borrarme de la clasificación mundial</h2>
 <p>En el juego, MUNDIAL &rsaquo; BORRARME. Se borra al momento.</p>
-<h3>He cambiado de dispositivo</h3>
+<h2>He cambiado de dispositivo</h2>
 <p>En iPhone y iPad, tu partida va en la copia de seguridad del dispositivo: si estrenas otro y restauras la copia, ahí estará. Entre sistemas distintos no se puede pasar.</p>
-<h3>Contacto</h3>
-<p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Política de privacidad</a></p>
+<h2>Contacto</h2>
+<p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="../privacidad/eaglebolt.html">Política de privacidad</a></p>
 
-<h2 id="en" lang="en">Help</h2>
-<div lang="en">
-<h3>I bought coins and they did not arrive</h3>
+  <p class="fin"><a class="boton" href="../#eaglebolt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a Eaglebolt</a></p>
+</section>
+<section class="idioma" id="en" lang="en">
+<h1>Eaglebolt: help</h1>
+<h2>I bought coins and they did not arrive</h2>
 <p>Close the game completely and open it again while online: anything you have paid for is delivered by itself. If it still does not arrive, write to us with the date of the purchase.</p>
-<h3>I want a refund</h3>
+<h2>I want a refund</h2>
 <p>On iPhone and iPad, refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-<h3>The other player does not show up on Wi-Fi</h3>
+<h2>The other player does not show up on Wi-Fi</h2>
 <p>Both devices must be on the same Wi-Fi network. On iPhone and iPad, check that Eaglebolt is allowed in Settings &rsaquo; Privacy &amp; Security &rsaquo; Local Network.</p>
-<h3>The game stutters</h3>
+<h2>The game stutters</h2>
 <p>In the game, Settings &rsaquo; Graphics quality: set it to AUTO or LOW.</p>
-<h3>I want to be removed from the world leaderboard</h3>
+<h2>I want to be removed from the world leaderboard</h2>
 <p>In the game, WORLD &rsaquo; REMOVE ME. It is deleted right away.</p>
-<h3>I changed devices</h3>
+<h2>I changed devices</h2>
 <p>On iPhone and iPad, your progress is part of the device backup: if you restore it on a new device, it will be there. It cannot be moved between different systems.</p>
-<h3>Contact</h3>
-<p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="https://jmagesp.github.io/privacidad/eaglebolt.html">Privacy policy</a></p>
-</div>
+<h2>Contact</h2>
+<p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a> · <a href="../privacidad/eaglebolt.html#en">Privacy policy</a></p>
+  <p class="fin"><a class="boton" href="../en/#eaglebolt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Eaglebolt</a></p>
+</section>
 </main>
+<script>
+// Un idioma cada vez. La dirección manda (#es, #en, #borrar…); si no dice nada, el del navegador
+(function () {
+  var raiz = document.documentElement, partes = [].slice.call(document.querySelectorAll(".idioma")), lenguas = [].slice.call(document.querySelectorAll(".idiomas a"));
+  var volver = document.querySelector(".volver"), ids = partes.map(function (p) { return p.id; });
+  function delNavegador() {
+    var l = (navigator.languages || [navigator.language || "es"]);
+    for (var i = 0; i < l.length; i++) { var c = l[i].slice(0, 2).toLowerCase(); if (/^(ca|gl|eu)$/.test(c)) c = "es"; if (ids.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  function pon() {
+    var a = null; try { a = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* un ancla rara: se ignora */ }
+    var parte = a && a.closest(".idioma"), l = parte ? parte.id : (document.querySelector(".idioma.visible") || {}).id || delNavegador();
+    partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
+    lenguas.forEach(function (b) { if (b.hash === "#" + l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    volver.querySelectorAll("[data-l]").forEach(function (x) { x.hidden = x.dataset.l !== l; });
+    var s = document.getElementById(l); volver.href = s.querySelector(".fin a").href;
+    raiz.lang = s.lang; document.title = s.querySelector("h1").textContent.trim();
+    if (parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView({ behavior: "instant" }); }
+  }
+  addEventListener("hashchange", pon);
+  pon();
+})();
+</script>
 </body>
 </html>

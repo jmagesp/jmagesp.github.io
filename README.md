@@ -1,54 +1,11 @@
-# Juegos de jmagesp
+# jmagesp.github.io
 
-Página web de **Eaglebolt**, **Modo Avión y Viajes** y, próximamente,
-**ChatMule**, publicada en <https://jmagesp.github.io/> (en inglés, en
-<https://jmagesp.github.io/en/>).
+La web de jmagesp: Eaglebolt, Modo Avión y Viajes, y ChatMule. HTML, CSS y JavaScript, sin framework, en español e inglés.
+Está en https://jmagesp.github.io/
 
-Seis pantallas a pantalla completa, sin apenas desplazarse hacia abajo:
-Inicio, Eaglebolt, Modo Avión, Apps (ChatMule), Clasificación (en directo) y
-Ayuda. Se pasa de una a otra con el menú, las flechas del teclado, los números
-1–6, la rueda del ratón, deslizando el dedo o con un mando.
-
-- `index.html` y `en/index.html`: las dos páginas, **generadas** (no se editan
-  a mano).
-- `fuente/`: de donde salen.
-  - `plantilla.html`: la página, con `[[huecos]]` para los textos y enlaces.
-  - `construir_web.py`: los textos en español e inglés, los enlaces de las
-    tiendas y los manuales, las capturas de Modo Avión y de ChatMule, y el
-    generador.
-  - `galeria_eb.json` (capturas de Eaglebolt) y `catalogo.json` (los 134
-    juegos de Modo Avión y Viajes).
-- `css/web.css`: el diseño (colores por pantalla, móvil y ordenador).
-- `js/`: módulos de JavaScript.
-  - `web.js`: las pantallas, el teclado, el mando y la rueda.
-  - `fondo.js`: el cielo animado (WebGL2).
-  - `capturas.js`: las capturas, el vídeo y el visor.
-  - `ruleta.js`: la ruleta de los 134 juegos.
-  - `vivo.js`: la clasificación en directo (con la copia de GitHub si el
-    servidor no contesta).
-  - `logros.js`: los 14 logros de la web.
-  - `sonido.js`: los sonidos (apagados al principio).
-- `sw.js` y `manifest.webmanifest`: la web se puede instalar y funciona sin
-  conexión una vez vista.
-- `404.html`: la página de «no encontrada».
-- `clasificacion/` y `eaglebolt/`: la clasificación completa y el manual de
-  Eaglebolt.
-- `chatmule/privacidad/`: la política de privacidad de ChatMule, en español y en
-  inglés (`#es`, `#en`; para borrar los datos, `#borrar` y `#delete`). Tiene
-  que decir lo mismo que la que enseña el servidor de ChatMule.
-- `img/` y `video/`: capturas, iconos y los vídeos (las de ChatMule empiezan
-  por `cm-`).
-
-## Cambiar algo
-
-1. Edita `fuente/plantilla.html`, `fuente/construir_web.py`, `css/web.css` o
-   `js/`.
-2. Desde esta carpeta, genera las páginas con una versión nueva (la fecha
-   y una letra):
-
-   ```
-   python fuente/construir_web.py . 20261226a
-   ```
-
-3. Sube los cambios a `main`: GitHub Pages lo publica solo en un par de
-   minutos.
+- `fuente/textos.py` tiene los textos y los enlaces, y `fuente/plantilla.html`, la estructura. Después de cambiar algo: `python -X utf8 fuente/construir.py <versión>` (necesita Pillow). El número se sube cada vez.
+- `fuente/paginas/` tiene el texto de los manuales, el soporte y la privacidad. Después de cambiarlo: `python -X utf8 fuente/paginas.py`. Genera también `modoavion/` y `privacidad/`, que van a los repositorios `modoavion` y `privacidad`, no a este.
+- `distribuciones/` tiene el paquete de ChatMule para Linux. Su nombre está en `DEB`, en `fuente/textos.py`.
+- `clasificacion/` y `eaglebolt/clasificacion/` son páginas aparte. Usan `favicon.svg` y, de `img/`, `ma-icon.png`, `eb-icon.png`, `ma-key-960.webp`, `eb-key-960.webp` y `og.jpg`.
+- `sw.js` borra las copias que dejó la web anterior en los navegadores.
+- Las letras son Anybody e Inter, con licencia OFL (en `letras/`).

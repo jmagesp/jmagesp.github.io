@@ -1,0 +1,96 @@
+/* Manuales, privacidad y soporte: los colores y las letras de la web. Sale de fuente/paginas/paginas.css */
+@font-face { font-family: Anybody; src: url(RAIZ/letras/anybody.woff2) format("woff2"); font-weight: 700; font-stretch: 75% 105%; font-display: swap; }
+@font-face { font-family: Inter; src: url(RAIZ/letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(RAIZ/letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
+[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+h1, h2 { font-family: Anybody, "Arial Black", Arial, sans-serif; font-weight: 700; font-stretch: 96%; line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; }
+[lang=ar] :is(h1, h2), [lang=hi] :is(h1, h2), [lang=bn] :is(h1, h2), [lang=ru] :is(h1, h2), [lang=zh-CN] :is(h1, h2) { font-family: Inter, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.3; letter-spacing: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { color: var(--hondo); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tinta); border-radius: 4px; }
+
+/* Arriba: volver al juego o a la app, y el idioma */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem var(--margen); background: var(--tinta); color: #fff; border-bottom: 3px solid var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.9rem; padding: .3rem 1rem .3rem .4rem; border-radius: .45rem; background: #fff; color: var(--tinta); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s; }
+.volver:hover { background: var(--oro); color: var(--tinta); }
+.volver img { flex: none; width: 2.2rem; height: 2.2rem; border-radius: .4rem; }
+.volver svg, .boton svg { flex: none; width: 1rem; height: 1rem; transition: translate .2s; }
+.volver:hover svg, .boton:hover svg { translate: -.2rem 0; }
+.idiomas { display: flex; flex: none; }
+.idiomas a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: #cfc7c4; font-size: .94rem; font-weight: 600; text-decoration: none; border-radius: .35rem; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; box-shadow: inset 0 -3px 0 var(--oro); border-radius: 0; }
+.idiomas.muchos { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .3rem var(--margen); background: var(--niebla); border-bottom: 1px solid var(--linea); }
+.muchos a { padding: 0 .7rem; color: var(--gris); }
+.muchos a:hover, .muchos a[aria-current] { color: var(--tinta); }
+.muchos a[aria-current] { box-shadow: inset 0 -3px 0 var(--acento); }
+
+/* El texto */
+main { max-width: 50rem; margin: 0 auto; padding: 0 var(--margen) 3rem; }
+.idioma { padding-top: 2.6rem; }
+.js .idioma:not(.visible) { display: none; }
+.idioma + .idioma { margin-top: 3rem; border-top: 1px solid var(--linea); }
+.js .idioma.visible { margin-top: 0; border-top: 0; scroll-margin-top: 100vh; } /* #es o #en no tapan la barra de idiomas */
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.9rem); }
+h2 { margin: 2.7rem 0 .6rem; padding-left: .85rem; border-left: 5px solid var(--acento); font-size: 1.4rem; font-stretch: 100%; }
+[dir=rtl] h2 { padding: 0 .85rem 0 0; border-left: 0; border-right: 5px solid var(--acento); }
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+p, li { margin: .5rem 0; }
+ul, ol { padding-left: 1.4rem; } [dir=rtl] :is(ul, ol) { padding: 0 1.4rem 0 0; }
+li::marker { color: var(--acento); }
+.fecha, .eyebrow { margin: .5rem 0 0; color: var(--gris); font-size: .96rem; }
+h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
+.resumen, .box, .nota { margin: 1.4rem 0; padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+:is(.resumen, .box, .nota) > :first-child { margin-top: 0; } :is(.resumen, .box, .nota) > :last-child { margin-bottom: 0; }
+.indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
+.indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Cabecera del manual, con una escena del juego */
+.cabeza { margin-bottom: 1.6rem; }
+.cabeza::before { content: ""; display: block; aspect-ratio: 1500/560; margin-bottom: 1.4rem; border-radius: .6rem; background: #e79a78 url(RAIZ/img/eb-manual.webp) 50% / cover; }
+.cabeza .fecha { margin: .5rem 0 0; }
+
+/* Botones y accesos */
+.boton, .accesos a { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.2rem; border-radius: .45rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s; }
+.boton, .accesos a.oro { background: var(--acento); color: #fff; }
+.boton:hover, .accesos a.oro:hover { background: var(--hondo); color: #fff; }
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0; }
+.accesos a:not(.oro) { color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f8582; } .accesos a:not(.oro):hover { background: var(--niebla); }
+.fin { margin: 3rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linea); }
+[dir=rtl] .boton svg, .volver:has([lang=ar]:not([hidden])) svg { rotate: 180deg; }
+.clasif { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: .5rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3234; color: #fff; }
+.clasif svg { flex: none; width: 2.3rem; height: 2.3rem; } .clasif .texto { flex: 1; } .clasif b, .clasif small { display: block; }
+.clasif small { color: #ddd5d2; font-size: .92rem; line-height: 1.45; } .clasif .flecha { flex: none; color: var(--oro); font-size: 1.3rem; }
+
+/* Tablas y teclas */
+.tabla, .scroll { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--linea); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th, tr > th:only-child, .tabla th { background: var(--niebla); font-weight: 600; } tbody th { font-weight: 600; }
+tr:last-child > * { border-bottom: 0; } thead tr:last-child > * { border-bottom: 1px solid var(--linea); }
+kbd { padding: .12rem .42rem; border-radius: .3rem; background: var(--niebla); box-shadow: inset 0 0 0 1px #c9c0bc, 0 2px 0 #c9c0bc; font: 600 .84rem/1.4 Inter, sans-serif; white-space: nowrap; }
+
+footer { max-width: 50rem; margin: 0 auto; padding: 1.4rem var(--margen) max(2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); color: var(--gris); font-size: .94rem; text-align: center; }
+main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: .4rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; } .idioma { padding-top: 1.7rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+  .cabecera { gap: .4rem; min-height: 3.7rem; padding: .4rem var(--margen); } .volver { padding-right: .75rem; font-size: .94rem; }
+  ol.indice { columns: 1; }
+  /* La tabla de ChatMule: cada fila es una ficha, nada que desplazar a los lados */
+  .scroll :is(table, tbody, tr, tbody th, td) { display: block; width: auto; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tr { padding: .75rem .9rem; border-bottom: 1px solid var(--linea); } .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll :is(tbody th, td) { padding: 0; border: 0; background: none; } .scroll td { margin-top: .3rem; color: var(--gris); }
+  .scroll td::before { content: attr(data-t) ": "; color: var(--tinta); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media print { .cabecera, .idiomas, .fin, .accesos { display: none; } }

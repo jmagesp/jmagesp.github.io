@@ -6,75 +6,118 @@
   que se eligen en su panel (hoy, 90 las IP y 365 las huellas), hay que cambiar las dos.
   Direcciones directas: #es, #en, #borrar y #delete (borrar los datos).
 -->
-<html lang="es">
+<html data-de="cm" lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChatMule — Política de privacidad · Privacy policy</title>
 <meta name="description" content="Qué datos usa ChatMule, qué guarda su servidor, durante cuánto tiempo y cómo verlos y borrarlos. What data ChatMule uses, what its server stores, for how long, and how to see and delete it.">
-<meta name="theme-color" content="#0b0620">
 <link rel="canonical" href="https://jmagesp.github.io/chatmule/privacidad/">
-<link rel="icon" href="../../img/cm-icon.png">
+<meta name="theme-color" content="#231f20">
+<link rel="icon" href="../../img/cm-icono.webp">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-  :root { --noche: #0b0620; --panel: #17103a; --linea: #302857; --papel: #f3f0ff; --suave: #b9b1d6; --verde: #35d6a6; --menta: #b6ffd8; color-scheme: dark; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { margin: 0; background: radial-gradient(1100px 520px at 50% -160px, rgba(53, 214, 166, .26), transparent 70%) no-repeat var(--noche); color: var(--papel); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
-  a { color: var(--menta); }
-  a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
-  .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px max(18px, env(safe-area-inset-left)); background: rgba(11, 6, 32, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
-  .marca { display: flex; align-items: center; gap: 12px; margin-right: auto; color: inherit; text-decoration: none; font-weight: 700; }
-  .marca img { width: 34px; height: 34px; border-radius: 9px; }
-  .barra .lengua { padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linea); text-decoration: none; font-weight: 700; font-size: 14px; }
-  .barra .lengua:hover { box-shadow: inset 0 0 0 1px var(--verde); }
-  .barra .lengua[aria-current] { background: linear-gradient(100deg, var(--verde), var(--menta)); color: #06251b; box-shadow: none; }
-  main { max-width: 800px; margin: 0 auto; padding: 0 18px 40px; }
-  .idioma { padding-top: 34px; scroll-margin-top: 60px; }
-  .idioma + .idioma { margin-top: 60px; border-top: 1px solid var(--linea); }
-  html.js .idioma:not(.visible) { display: none; }
-  html.js .idioma.visible { margin-top: 0; border-top: 0; }
-  h1 { margin: 0; font-size: clamp(28px, 6vw, 42px); line-height: 1.1; letter-spacing: -.02em; }
-  h1 span { color: var(--verde); }
-  .fecha { margin: 8px 0 0; color: var(--suave); font-size: 15px; }
-  h2 { margin: 40px 0 8px; font-size: 1.28em; line-height: 1.3; scroll-margin-top: 76px; }
-  h2::before { content: ""; display: inline-block; width: 6px; height: .95em; margin-right: 11px; border-radius: 3px; vertical-align: -.1em; background: linear-gradient(var(--menta), var(--verde)); }
-  p, li { margin: 8px 0; }
-  ul { padding-left: 22px; }
-  li::marker { color: var(--verde); }
-  .resumen { margin: 22px 0 0; padding: 16px 20px; border-radius: 16px; background: var(--panel); border-left: 4px solid var(--verde); }
-  .resumen p { margin: 0; }
-  .resumen p + p { margin-top: 10px; }
-  .scroll { margin: 14px 0; overflow-x: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linea); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-  th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
-  thead th { background: var(--panel); color: var(--menta); }
-  tbody th { width: 44%; font-weight: 600; }
-  tbody tr:last-child > * { border-bottom: 0; }
-  footer { max-width: 800px; margin: 0 auto; padding: 24px 18px 50px; text-align: center; color: var(--suave); font-size: 14px; border-top: 1px solid var(--linea); }
-  @media (max-width: 640px) {
-    /* En el móvil, cada fila de la tabla es una ficha: nada que desplazar a los lados */
-    .barra b { font-size: 15px; }
-    table, tbody, tr, tbody th, td { display: block; width: auto; }
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tr { padding: 12px 14px; border-bottom: 1px solid var(--linea); }
-    tbody tr:last-child { border-bottom: 0; }
-    tbody th, td { padding: 0; border: 0; }
-    td { margin-top: 5px; color: var(--suave); }
-    td::before { content: attr(data-t) ": "; color: var(--papel); font-weight: 600; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  @media print { :root { --noche: #fff; --panel: #f3f3f6; --linea: #ccc; --papel: #111; --suave: #444; --verde: #0b7a5b; --menta: #0b7a5b; color-scheme: light; } body { background: #fff; } .barra { display: none; } }
+/* Manuales, privacidad y soporte: los colores y las letras de la web. Sale de fuente/paginas/paginas.css */
+@font-face { font-family: Anybody; src: url(../../letras/anybody.woff2) format("woff2"); font-weight: 700; font-stretch: 75% 105%; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
+[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+h1, h2 { font-family: Anybody, "Arial Black", Arial, sans-serif; font-weight: 700; font-stretch: 96%; line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; }
+[lang=ar] :is(h1, h2), [lang=hi] :is(h1, h2), [lang=bn] :is(h1, h2), [lang=ru] :is(h1, h2), [lang=zh-CN] :is(h1, h2) { font-family: Inter, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.3; letter-spacing: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { color: var(--hondo); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tinta); border-radius: 4px; }
+
+/* Arriba: volver al juego o a la app, y el idioma */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem var(--margen); background: var(--tinta); color: #fff; border-bottom: 3px solid var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.9rem; padding: .3rem 1rem .3rem .4rem; border-radius: .45rem; background: #fff; color: var(--tinta); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s; }
+.volver:hover { background: var(--oro); color: var(--tinta); }
+.volver img { flex: none; width: 2.2rem; height: 2.2rem; border-radius: .4rem; }
+.volver svg, .boton svg { flex: none; width: 1rem; height: 1rem; transition: translate .2s; }
+.volver:hover svg, .boton:hover svg { translate: -.2rem 0; }
+.idiomas { display: flex; flex: none; }
+.idiomas a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: #cfc7c4; font-size: .94rem; font-weight: 600; text-decoration: none; border-radius: .35rem; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; box-shadow: inset 0 -3px 0 var(--oro); border-radius: 0; }
+.idiomas.muchos { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .3rem var(--margen); background: var(--niebla); border-bottom: 1px solid var(--linea); }
+.muchos a { padding: 0 .7rem; color: var(--gris); }
+.muchos a:hover, .muchos a[aria-current] { color: var(--tinta); }
+.muchos a[aria-current] { box-shadow: inset 0 -3px 0 var(--acento); }
+
+/* El texto */
+main { max-width: 50rem; margin: 0 auto; padding: 0 var(--margen) 3rem; }
+.idioma { padding-top: 2.6rem; }
+.js .idioma:not(.visible) { display: none; }
+.idioma + .idioma { margin-top: 3rem; border-top: 1px solid var(--linea); }
+.js .idioma.visible { margin-top: 0; border-top: 0; scroll-margin-top: 100vh; } /* #es o #en no tapan la barra de idiomas */
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.9rem); }
+h2 { margin: 2.7rem 0 .6rem; padding-left: .85rem; border-left: 5px solid var(--acento); font-size: 1.4rem; font-stretch: 100%; }
+[dir=rtl] h2 { padding: 0 .85rem 0 0; border-left: 0; border-right: 5px solid var(--acento); }
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+p, li { margin: .5rem 0; }
+ul, ol { padding-left: 1.4rem; } [dir=rtl] :is(ul, ol) { padding: 0 1.4rem 0 0; }
+li::marker { color: var(--acento); }
+.fecha, .eyebrow { margin: .5rem 0 0; color: var(--gris); font-size: .96rem; }
+h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
+.resumen, .box, .nota { margin: 1.4rem 0; padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+:is(.resumen, .box, .nota) > :first-child { margin-top: 0; } :is(.resumen, .box, .nota) > :last-child { margin-bottom: 0; }
+.indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
+.indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Cabecera del manual, con una escena del juego */
+.cabeza { margin-bottom: 1.6rem; }
+.cabeza::before { content: ""; display: block; aspect-ratio: 1500/560; margin-bottom: 1.4rem; border-radius: .6rem; background: #e79a78 url(../../img/eb-manual.webp) 50% / cover; }
+.cabeza .fecha { margin: .5rem 0 0; }
+
+/* Botones y accesos */
+.boton, .accesos a { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.2rem; border-radius: .45rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s; }
+.boton, .accesos a.oro { background: var(--acento); color: #fff; }
+.boton:hover, .accesos a.oro:hover { background: var(--hondo); color: #fff; }
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0; }
+.accesos a:not(.oro) { color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f8582; } .accesos a:not(.oro):hover { background: var(--niebla); }
+.fin { margin: 3rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linea); }
+[dir=rtl] .boton svg, .volver:has([lang=ar]:not([hidden])) svg { rotate: 180deg; }
+.clasif { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: .5rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3234; color: #fff; }
+.clasif svg { flex: none; width: 2.3rem; height: 2.3rem; } .clasif .texto { flex: 1; } .clasif b, .clasif small { display: block; }
+.clasif small { color: #ddd5d2; font-size: .92rem; line-height: 1.45; } .clasif .flecha { flex: none; color: var(--oro); font-size: 1.3rem; }
+
+/* Tablas y teclas */
+.tabla, .scroll { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--linea); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th, tr > th:only-child, .tabla th { background: var(--niebla); font-weight: 600; } tbody th { font-weight: 600; }
+tr:last-child > * { border-bottom: 0; } thead tr:last-child > * { border-bottom: 1px solid var(--linea); }
+kbd { padding: .12rem .42rem; border-radius: .3rem; background: var(--niebla); box-shadow: inset 0 0 0 1px #c9c0bc, 0 2px 0 #c9c0bc; font: 600 .84rem/1.4 Inter, sans-serif; white-space: nowrap; }
+
+footer { max-width: 50rem; margin: 0 auto; padding: 1.4rem var(--margen) max(2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); color: var(--gris); font-size: .94rem; text-align: center; }
+main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: .4rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; } .idioma { padding-top: 1.7rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+  .cabecera { gap: .4rem; min-height: 3.7rem; padding: .4rem var(--margen); } .volver { padding-right: .75rem; font-size: .94rem; }
+  ol.indice { columns: 1; }
+  /* La tabla de ChatMule: cada fila es una ficha, nada que desplazar a los lados */
+  .scroll :is(table, tbody, tr, tbody th, td) { display: block; width: auto; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tr { padding: .75rem .9rem; border-bottom: 1px solid var(--linea); } .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll :is(tbody th, td) { padding: 0; border: 0; background: none; } .scroll td { margin-top: .3rem; color: var(--gris); }
+  .scroll td::before { content: attr(data-t) ": "; color: var(--tinta); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media print { .cabecera, .idiomas, .fin, .accesos { display: none; } }
 </style>
 </head>
 <body>
 
-<header class="barra">
-  <a class="marca" id="volver" href="../../#apps"><img src="../../img/cm-icon.png" alt="" width="34" height="34"><b>ChatMule</b></a>
-  <a class="lengua" href="#es" lang="es" hreflang="es" aria-label="Español">ES</a>
-  <a class="lengua" href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
-</header>
-
+<header class="cabecera"><a class="volver" href="../../#chatmule"><img src="../../img/cm-icono.webp" alt="" width="36" height="36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="es" lang="es">Volver a ChatMule</span><span data-l="en" lang="en" hidden>Back to ChatMule</span></a><nav class="idiomas" aria-label="Idioma / Language"><a href="#es" lang="es" hreflang="es" aria-label="Español">ES</a><a href="#en" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
 <main>
 
 <!-- ============================== ESPAÑOL ============================== -->
@@ -155,6 +198,7 @@
 
   <h2 id="contacto">Responsable y contacto</h2>
   <p>El responsable de estos datos es <b>jmagesp</b>, autor de ChatMule. Para cualquier duda o para pedir que se borren tus datos, escribe a <a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a>.</p>
+  <p class="fin"><a class="boton" href="../../#chatmule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a ChatMule</a></p>
 </section>
 
 <!-- ============================== ENGLISH ============================== -->
@@ -235,32 +279,35 @@
 
   <h2 id="contact">Controller and contact</h2>
   <p>The controller of this data is <b>jmagesp</b>, the author of ChatMule. For any question, or to ask for your data to be deleted, write to <a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a>.</p>
+  <p class="fin"><a class="boton" href="../../en/#chatmule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to ChatMule</a></p>
 </section>
 
 </main>
 
 <footer id="pie">© 2026 jmagesp</footer>
-
 <script>
-  // Se ve un idioma cada vez: el de la dirección (#es, #en o un apartado suyo) o, si no lo dice, el del navegador.
-  // Sin JavaScript salen los dos, uno debajo del otro.
-  (function () {
-    var partes = document.querySelectorAll(".idioma"), lenguas = document.querySelectorAll(".lengua");
-    function destino() { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; } }
-    function poner(saltar) {
-      var a = destino(), parte = a && a.closest(".idioma");
-      var l = parte ? parte.id : document.querySelector(".idioma.visible") ? document.querySelector(".idioma.visible").id
-        : /^(es|ca|gl|eu)\b/i.test(navigator.language || "es") ? "es" : "en";
-      partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
-      lenguas.forEach(function (b) { if (b.hreflang === l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      document.documentElement.lang = l;
-      document.title = l === "es" ? "ChatMule — Política de privacidad" : "ChatMule — Privacy policy";
-      document.getElementById("volver").href = l === "es" ? "../../#apps" : "../../en/#apps";
-      if (saltar && parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView(); }
-    }
-    addEventListener("hashchange", function () { poner(true); });
-    poner(true);
-  })();
+// Un idioma cada vez. La dirección manda (#es, #en, #borrar…); si no dice nada, el del navegador
+(function () {
+  var raiz = document.documentElement, partes = [].slice.call(document.querySelectorAll(".idioma")), lenguas = [].slice.call(document.querySelectorAll(".idiomas a"));
+  var volver = document.querySelector(".volver"), ids = partes.map(function (p) { return p.id; });
+  function delNavegador() {
+    var l = (navigator.languages || [navigator.language || "es"]);
+    for (var i = 0; i < l.length; i++) { var c = l[i].slice(0, 2).toLowerCase(); if (/^(ca|gl|eu)$/.test(c)) c = "es"; if (ids.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  function pon() {
+    var a = null; try { a = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* un ancla rara: se ignora */ }
+    var parte = a && a.closest(".idioma"), l = parte ? parte.id : (document.querySelector(".idioma.visible") || {}).id || delNavegador();
+    partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
+    lenguas.forEach(function (b) { if (b.hash === "#" + l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    volver.querySelectorAll("[data-l]").forEach(function (x) { x.hidden = x.dataset.l !== l; });
+    var s = document.getElementById(l); volver.href = s.querySelector(".fin a").href;
+    raiz.lang = s.lang; document.title = s.querySelector("h1").textContent.trim();
+    if (parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView({ behavior: "instant" }); }
+  }
+  addEventListener("hashchange", pon);
+  pon();
+})();
 </script>
 </body>
 </html>

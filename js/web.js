@@ -1,485 +1,250 @@
-// La web de los juegos de jmagesp: seis pantallas que se cambian con el
-// menú, las flechas del teclado, los números 1–6, la rueda del ratón, el
-// dedo (deslizando) o un mando (LB/RB). Une el resto de módulos.
+// jmagesp. Una sola pantalla y cinco secciones. El 3D (mundo.js) se carga después y es un añadido:
+// si el navegador no puede con él, se quedan las fotos y todo lo demás funciona igual.
+const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
+const raiz = document.documentElement, cuerpo = document.body, lengua = raiz.lang;
+raiz.classList.add("con-js");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)"), ancho = matchMedia("(min-width: 560px) and (min-aspect-ratio: 1/1)");
 
-import { iniciarFondo } from './fondo.js?v=20261227d';
-import { suena, sonidoActivo, ponerSonido } from './sonido.js?v=20261227d';
-import { iniciarLogros, conseguir, anotar, tostada, confeti } from './logros.js?v=20261227d';
-import { crearVisor, iniciarEscena, iniciarMoviles } from './capturas.js?v=20261227d';
-import { iniciarRuleta } from './ruleta.js?v=20261227d';
-import { iniciarVivo } from './vivo.js?v=20261227d';
+// Destaca la tienda del aparato con el que se entra, sin quitar la otra
+const ua = navigator.userAgent, so = navigator.userAgentData?.platform || "";
+raiz.dataset.aparato = /android/i.test(so || ua) ? "android" : /windows/i.test(so || ua) ? "windows" : /linux/i.test(so || ua) ? "linux" : "otro";
 
-const html = document.documentElement;
-html.classList.add('js');
-const DATOS = JSON.parse(document.getElementById('datos-web').textContent);
-const T = DATOS.t;
-const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const escritorio = matchMedia('(min-width: 960px)');
-const $ = (s, c = document) => c.querySelector(s);
-const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
-const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-
-const ORDEN = ['inicio', 'eaglebolt', 'modo-avion', 'apps', 'clasificacion', 'ayuda'];
-const PANTALLAS = Object.fromEntries(ORDEN.map((id) => [id, document.getElementById(id)]));
-const escenario = document.getElementById('contenido');
-let actual = null;
-// (El escenario nunca se desplaza: si algo lo empuja al enfocar, vuelve a su sitio)
-escenario.addEventListener('scroll', () => { if (escenario.scrollLeft || escenario.scrollTop) escenario.scrollTo(0, 0); }, { passive: true });
-
-// ---- Las piezas ----
-const fondo = iniciarFondo(document.getElementById('fondo-gl'), { quieto: reducido });
-iniciarLogros(DATOS);
-const visor = crearVisor();
-const escena = iniciarEscena({
-  raiz: $('#escena-eb'), tira: $('#tira-eb'), visor, T, activa: () => actual === 'eaglebolt',
-  anota: 'eb', inicio: 1, alReproducir: () => conseguir('cine'),
-});
-const moviles = iniciarMoviles({ cont: $('#moviles'), visor, activa: () => actual === 'modo-avion', anota: 'ma' });
-const escenaApps = iniciarEscena({ raiz: $('#escena-ap'), tira: $('#tira-ap'), visor, T, activa: () => actual === 'apps' });
-const movilesApps = iniciarMoviles({ cont: $('#moviles-ap'), visor, activa: () => actual === 'apps', inicio: 1 });
-const refrescarCapturas = () => { for (const x of [escena, moviles, escenaApps, movilesApps]) x.refrescar(); };
-const ruleta = iniciarRuleta({ secciones: DATOS.secciones, T });
-const vivo = iniciarVivo({ T, lengua: DATOS.lengua, raiz: DATOS.raiz, aviones: DATOS.aviones });
-
-for (const p of Object.values(PANTALLAS)) {
-  p.tabIndex = -1;
-  $$('.entra', p).forEach((e, i) => e.style.setProperty('--i', i));
-}
-
-// ---------------------------------------------------------------------
-//  Las pantallas
-// ---------------------------------------------------------------------
-const ALIAS = {
-  juega: ['inicio'], comun: ['ayuda'], app: ['apps'], chatmule: ['apps'],
-  'jugar-en-red': ['modo-avion', 'st-red'], 'ma-juegos': ['modo-avion', 'st-juegos'], 'ma-resumen': ['modo-avion', 'st-resumen'],
+/* ---------- Rutas: cada parada y cada pestaña tiene su dirección, y «atrás» funciona ---------- */
+const PARADAS = ["inicio", "eaglebolt", "modo-avion", "chatmule", "ayuda"];
+const VIEJAS = { apps: "chatmule", app: "chatmule", preguntas: "ayuda", mas: "ayuda", "mas/preguntas": "ayuda", "mas/enlaces": "ayuda/enlaces", "sobre-mi": "ayuda", yo: "ayuda", enlaces: "ayuda/enlaces", contacto: "ayuda/enlaces", juegos: "inicio", elige: "inicio" };
+const escenas = Object.fromEntries($$(".escena").map((x) => [x.id, x]));
+const partes = (hash) => {
+  let h = hash.replace(/^#/, ""); h = VIEJAS[h] || h;
+  const [id, sub] = h.split("/"), e = escenas[id] ? id : "inicio", tabs = $$("[role=tab]", escenas[e]);
+  const tab = tabs.find((x) => x.hash === `#${e}${sub ? "/" + sub : ""}`) || tabs[0];
+  return { e, tab, hash: tab ? tab.hash : `#${e}` };
 };
-function destino(hash) {
-  let id = '';
-  try { id = decodeURIComponent(String(hash || '').replace(/^#/, '')); } catch (e) { return null; }
-  if (!id) return null;
-  if (PANTALLAS[id]) return [id];
-  if (ALIAS[id]) return ALIAS[id];
-  const el = document.getElementById(id);
-  const p = el && el.closest('.pantalla');
-  return p ? [p.id] : null;
-}
+const titulo = document.title;
+let aqui = null, mundo = null, parado = false;
+const base = new URL("../img/mundos/", document.currentScript.src).href, chico = !ancho.matches || innerWidth < 900;
 
-function ir(id, { origen = 'menu', sub = null } = {}) {
-  const nueva = PANTALLAS[id];
-  if (!nueva) return;
-  if (sub) mostrarSub(sub);
-  if (id === actual) return;
-  const antes = actual;
-  const vieja = antes && PANTALLAS[antes];
-  const dir = antes ? Math.sign(ORDEN.indexOf(id) - ORDEN.indexOf(antes)) || 1 : 1;
-  escenario.style.setProperty('--dir', dir);
-  getComputedStyle(nueva).transform; // (que la nueva salga del lado bueno)
-  if (vieja) {
-    vieja.classList.remove('activa');
-    vieja.classList.add('sale');
-    vieja.inert = true;
-    setTimeout(() => { if (actual !== vieja.id) vieja.classList.remove('sale'); }, 700);
+function ve(hash, { modo = "", foco = true } = {}) {
+  const a = partes(hash), nueva = a.e !== aqui?.e;
+  if (modo === "pon" && a.hash !== location.hash) history[nueva ? "pushState" : "replaceState"](null, "", a.hash);
+  if (!nueva && a.tab === aqui.tab) return;
+  cierraVideos();
+  const s = escenas[a.e], panel = a.tab?.dataset.panel;
+  aqui = { ...a, s, panel };
+  cuerpo.dataset.escena = a.e;
+  for (const k in escenas) escenas[k].classList.toggle("activa", k === a.e);
+  if (panel) {
+    s.dataset.ve = panel;
+    $$("[role=tab]", s).forEach((x) => { const si = x === a.tab; x.setAttribute("aria-selected", si); x.tabIndex = si ? 0 : -1; });
+    $$(".panel", s).forEach((x) => x.classList.toggle("activo", x.dataset.panel === panel));
+    $$("[data-de]", s).forEach((x) => x.classList.toggle("activo", x.dataset.de.split(" ").includes(panel)));
   }
-  nueva.classList.remove('sale');
-  nueva.inert = false;
-  nueva.scrollTop = 0;
-  nueva.classList.add('activa');
-  actual = id;
-  document.body.dataset.pantalla = id;
-  fondo.tema(id);
-  if (antes) { fondo.impulso(1); suena.pasa(dir); }
-  marcarMenu();
-  if (origen !== 'carga') history.replaceState(null, '', id === 'inicio' ? location.pathname + location.search : `#${id}`);
-  anotar('pantallas', id);
-  alEntrar(id, antes);
-  if (origen === 'tecla') nueva.focus({ preventScroll: true });
+  $$(".menu a").forEach((x) => (x.hash === `#${a.e}` ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")));
+  $$(".idioma a").forEach((x) => { x.hash = a.e === "inicio" ? "" : a.hash; });
+  document.title = a.e === "inicio" ? titulo : `${a.tab && a.tab !== $("[role=tab]", s) ? a.tab.textContent + " | " : ""}${s.getAttribute("aria-label") || $("h2", s).textContent} | jmagesp`;
+  if (foco && nueva) ((panel ? $(".panel.activo h2", s) : $("h1", s)) || $("main")).focus({ preventScroll: true });
+  coloca();
 }
-
-function mover(n, origen) {
-  const i = ORDEN.indexOf(actual) + n;
-  if (i >= 0 && i < ORDEN.length) { ir(ORDEN[i], { origen }); return; }
-  // En los extremos, un pequeño rebote
-  if (!reducido) PANTALLAS[actual].animate([{ transform: 'none' }, { transform: `translateX(${-n * 18}px)` }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
-}
-
-function alEntrar(id, antes) {
-  contar(PANTALLAS[id]);
-  // (Sus capturas, de una vez: así el abanico no aparece vacío)
-  if (id === 'apps') for (const i of $$('img[loading="lazy"]', PANTALLAS[id])) i.loading = 'eager';
-  if (id === 'clasificacion') vivo.entrar();
-  else if (antes === 'clasificacion') vivo.salir();
-  refrescarCapturas();
-}
-
-// El menú de arriba (con su pastilla que se desliza) y la barra de abajo
-const pistaMenu = $('.menu-pista');
-const enlacesIdioma = $$('.idioma a');
-enlacesIdioma.forEach((a) => { a.dataset.base = a.getAttribute('href'); });
-function marcarMenu() {
-  for (const a of $$('.menu a[data-ir], .abajo a[data-ir]')) {
-    if (a.dataset.ir === actual) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  }
-  const a = $(`.menu a[data-ir="${actual}"]`);
-  if (a && pistaMenu && a.offsetWidth) {
-    pistaMenu.style.setProperty('--x', `${a.offsetLeft}px`);
-    pistaMenu.style.setProperty('--w', `${a.offsetWidth}px`);
-  }
-  // Cambiar de idioma te deja en la misma pantalla
-  for (const l of enlacesIdioma) l.href = l.dataset.base + (actual && actual !== 'inicio' ? `#${actual}` : '');
-}
-addEventListener('resize', marcarMenu, { passive: true });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(marcarMenu);
-
-// Los enlaces a pantallas (#eaglebolt…) cambian de pantalla sin saltos
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  const href = a.getAttribute('href');
-  if (href === '#contenido') { e.preventDefault(); PANTALLAS[actual].focus(); return; }
-  const d = destino(href);
-  if (!d) return;
-  e.preventDefault();
-  ir(d[0], { origen: e.detail === 0 ? 'tecla' : 'menu', sub: d[1] });
+document.addEventListener("click", (ev) => {
+  const x = ev.target.closest('a[href^="#"]');
+  if (!x || ev.ctrlKey || ev.metaKey || ev.shiftKey || x.classList.contains("saltar")) return;
+  ev.preventDefault();
+  ve(x.hash, { modo: "pon", foco: x.getAttribute("role") !== "tab" });
 });
-addEventListener('hashchange', () => {
-  const d = destino(location.hash);
-  if (d) ir(d[0], { origen: 'hash', sub: d[1] });
-});
+addEventListener("popstate", () => ve(location.hash));
+const pasa = (p) => { const i = Math.max(0, PARADAS.indexOf(aqui.e)) + p; if (PARADAS[i]) ve("#" + PARADAS[i], { modo: "pon" }); };
+const pasaTab = (p, foco) => {
+  const t = $$("[role=tab]", aqui.s), i = t.indexOf(aqui.tab) + p;
+  if (t[i]) { ve(t[i].hash, { modo: "pon" }); if (foco) t[i].focus(); } else if (!foco) pasa(p);
+};
 
-// Las pestañas del móvil (el juego / las capturas…)
-function ponerVista(p, vista) {
-  p.dataset.vista = vista;
-  for (const b of $$('.vistas button', p)) b.setAttribute('aria-selected', b.dataset.vista === vista ? 'true' : 'false');
-  p.scrollTop = 0;
-  refrescarCapturas();
-}
-for (const v of $$('.vistas')) {
-  const p = v.closest('.pantalla');
-  v.dataset.teclas = '';
-  v.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    ponerVista(p, b.dataset.vista);
-    suena.toque();
+/* ---------- Pestañas accesibles ---------- */
+for (const l of $$("[role=tablist]")) {
+  const s = l.closest(".escena"); s.classList.add("montada");
+  $$("[role=tab]", l).forEach((x) => {
+    const p = $(`.panel[data-panel=${x.dataset.panel}]`, s);
+    x.id = `t-${s.id}-${x.dataset.panel}`; p.id = `p-${s.id}-${x.dataset.panel}`;
+    x.setAttribute("aria-controls", p.id); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", x.id);
   });
-  v.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const bs = $$('button', v);
-    const i = bs.indexOf(document.activeElement);
-    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
-    bs[j].focus();
-    ponerVista(p, bs[j].dataset.vista);
+  l.addEventListener("keydown", (ev) => {
+    const t = $$("[role=tab]", l), i = t.indexOf(document.activeElement);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: t.length - 1 }[ev.key];
+    if (j === undefined || !t[j]) return;
+    ev.preventDefault(); ev.stopPropagation(); ve(t[j].hash, { modo: "pon" }); t[j].focus();
   });
 }
 
-// Modo Avión: Resumen / Los 134 juegos / Jugar en red
-const subBotones = $$('.subpestanas [role="tab"]');
-$('.subpestanas').dataset.teclas = '';
-let subActual = 'st-resumen';
-function mostrarSub(id, enfocar = false) {
-  if (!subBotones.some((b) => b.id === id)) return;
-  for (const b of subBotones) {
-    const si = b.id === id;
-    b.setAttribute('aria-selected', si ? 'true' : 'false');
-    b.tabIndex = si ? 0 : -1;
-    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('visible', si);
-  }
-  subActual = id;
-  if (enfocar) document.getElementById(id).focus();
-  if (id === 'st-red') conseguir('sincables');
-  if (PANTALLAS['modo-avion'].dataset.vista !== 'info') ponerVista(PANTALLAS['modo-avion'], 'info');
+/* ---------- Jefes, aviones, cartas, secciones, usos y preguntas: todos son botones de radio ---------- */
+const elegido = (n) => $(`input[name=${n}]:checked`), quien = (n) => $$(`input[name=${n}]`);
+const CUAL = { "r-jefes": "jefe", "r-aviones": "avion", abanico: "carta", indice: "pregunta" };
+const reanima = (x) => { x.classList.remove("cambia"); void x.offsetWidth; x.classList.add("cambia"); };
+const EFECTO = {
+  jefe(r) { ficha(r, "jefes"); foto(".fija.jefe", r.value); },
+  avion(r) { ficha(r, "aviones"); foto(".fija.avion", r.value); },
+  carta(r) {
+    const c = quien("carta"), n = c.indexOf(r), m = Math.floor(c.length / 2);
+    c.forEach((x, i) => { const d = ((i - n + m + c.length * 2) % c.length) - m; x.parentElement.style.setProperty("--d", d); x.parentElement.style.setProperty("--a", Math.abs(d)); });
+    $("[data-dato=carta]").textContent = r.dataset.n; $("[data-dato=seccion]").textContent = r.dataset.s; reanima($("[data-dato=carta]"));
+  },
+  seccion(r) { $$(".lista").forEach((x, i) => x.classList.toggle("activa", i === +r.value)); },
+  pregunta(r) { $$(".respuesta").forEach((x, i) => x.classList.toggle("activa", i === +r.value)); },
+};
+function ficha(r, panel) {
+  const f = $(`#eaglebolt .panel[data-panel=${panel}] .ficha`);
+  $$("[data-dato]", f).forEach((x) => { x.textContent = r.dataset[x.dataset.dato]; });
+  reanima($(".t", f));
 }
-subBotones.forEach((b, i) => {
-  b.addEventListener('click', () => { mostrarSub(b.id); suena.toque(); });
-  b.addEventListener('keydown', (e) => {
-    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: subBotones.length - 1 }[e.key];
-    if (n == null) return;
-    e.preventDefault();
-    mostrarSub(subBotones[(n + subBotones.length) % subBotones.length].id, true);
+function foto(cual, n) { const x = $(cual); x.src = x.getAttribute("src").replace(/[^/]+$/, `${n}.webp`); }
+const cuenta = (n) => {
+  const m = $$(".mando").find((x) => CUAL[x.dataset.lista] === n);
+  if (m) $(".cuenta", m).textContent = quien(n).indexOf(elegido(n)) + 1;
+};
+document.addEventListener("change", (ev) => {
+  const r = ev.target; if (r.type !== "radio") return;
+  EFECTO[r.name]?.(r); cuenta(r.name); coloca();
+});
+const salta = (n, p) => {
+  const l = quien(n), x = l[(l.indexOf(elegido(n)) + p + l.length) % l.length];
+  x.checked = true; x.dispatchEvent(new Event("change", { bubbles: true }));
+};
+for (const m of $$(".mando")) m.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) salta(CUAL[m.dataset.lista], +b.dataset.paso); });
+for (const n of ["jefe", "avion", "carta", "seccion", "pregunta"]) { const r = elegido(n); if (r) { EFECTO[n](r); cuenta(n); } }
+$$(".cambia").forEach((x) => x.classList.remove("cambia"));
+
+/* ---------- Visores: el vídeo no se pide hasta que alguien lo pulsa ---------- */
+const visores = $$(".visor").map((visor) => {
+  const s = visor.closest(".escena"), pantalla = $(".pantalla", visor), ver = $(".ver", visor), pie = $(".pie", visor), f = $("img", pantalla), cartel = [f.src, f.srcset, f.alt], tiras = $$(".tiras button", s);
+  const quita = () => { const v = $("video", pantalla); if (v) { v.pause(); v.removeAttribute("src"); v.remove(); f.hidden = false; marcha(); } };
+  const pon = (b) => {
+    tiras.forEach((x) => x.setAttribute("aria-pressed", x === b)); quita();
+    const d = b.dataset.foto; f.srcset = d ? `${d}720.webp 720w, ${d}1440.webp 1440w` : cartel[1]; f.src = d ? `${d}1440.webp` : cartel[0];
+    f.alt = b.dataset.pie || cartel[2]; pie.textContent = b.dataset.pie; ver.hidden = !!d;
+  };
+  ver.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const v = document.createElement("video");
+    Object.assign(v, { src: visor.dataset.video, controls: true, autoplay: true, playsInline: true });
+    v.setAttribute("aria-label", $("b", ver).textContent);
+    f.hidden = ver.hidden = true; pantalla.append(v); v.focus(); v.play().catch(() => {}); marcha();
   });
+  tiras.forEach((b) => b.addEventListener("click", () => pon(b)));
+  return { s, cierra() { if ($("video", pantalla)) pon(tiras[0]); }, abierto: () => !!$("video", pantalla), mueve(p) { const i = tiras.findIndex((x) => x.getAttribute("aria-pressed") === "true"); pon(tiras[(i + p + tiras.length) % tiras.length]); } };
 });
-mostrarSub('st-resumen');
+function cierraVideos() { visores.forEach((v) => v.cierra()); }
 
-// ---------------------------------------------------------------------
-//  Teclado, mando, dedo y rueda
-// ---------------------------------------------------------------------
-const pista = $('.pista');
-function usarTeclas() {
-  conseguir('mando');
-  pista.classList.remove('visible');
-  guardar('jmagesp-teclas', '1');
-}
-const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-let kPos = 0;
-function konami(e) {
-  const k = String(e.key || '').toLowerCase();
-  kPos = k === KONAMI[kPos] ? kPos + 1 : (k === KONAMI[0] ? 1 : 0);
-  if (kPos === KONAMI.length) {
-    kPos = 0;
-    fondo.fiesta(10);
-    confeti(2.4);
-    conseguir('secreto');
-  }
-}
-document.addEventListener('keydown', (e) => {
-  konami(e);
-  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (document.querySelector('dialog[open]')) return;
-  const t = e.target;
-  if (t && t.closest && t.closest('input, textarea, select, video, [contenteditable]')) return;
-  // (Dentro de las capturas o las pestañas, las flechas son suyas; los números no)
-  if (t && t.closest && t.closest('[data-teclas]') && e.key.startsWith('Arrow')) return;
-  if (e.key === 'ArrowRight') mover(1, 'tecla');
-  else if (e.key === 'ArrowLeft') mover(-1, 'tecla');
-  else if (/^[1-6]$/.test(e.key)) ir(ORDEN[Number(e.key) - 1], { origen: 'tecla' });
-  else return;
-  e.preventDefault();
-  usarTeclas();
+/* ---------- Teclado: flechas para lo que se ve, AvPág y RePág para las secciones, Esc cierra el vídeo ---------- */
+const avanza = (p) => {
+  const v = visores.find((x) => x.s === aqui.s && $(".visor.activo", x.s)), m = $(".mando.activo", aqui.s);
+  if (v) v.mueve(p); else if (m) salta(CUAL[m.dataset.lista], p); else if (aqui.panel) pasaTab(p); else pasa(p);
+};
+addEventListener("keydown", (ev) => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.defaultPrevented) return;
+  const x = document.activeElement, suyo = x?.matches("input, video, [role=tab]");
+  if (ev.key === "PageDown" || ev.key === "PageUp") { ev.preventDefault(); pasa(ev.key === "PageDown" ? 1 : -1); }
+  else if (!suyo && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { ev.preventDefault(); avanza(ev.key === "ArrowRight" ? 1 : -1); }
+  else if (ev.key === "Escape") { cierraVideos(); }
 });
 
-// El mando (Gamepad API): LB/RB cambian de pantalla, la cruceta mueve las
-// capturas, A abre o gira, B cierra.
-let mandos = 0, previo = [];
-addEventListener('gamepadconnected', () => {
-  if (mandos++ === 0) {
-    tostada('', { icono: 'i-dado', simple: true, rellenar: (t) => { t.querySelector('div').textContent = T.mando; } });
-    usarTeclas();
-    requestAnimationFrame(leerMando);
-  }
-});
-addEventListener('gamepaddisconnected', () => { mandos = Math.max(0, mandos - 1); });
-function leerMando() {
-  if (!mandos) return;
-  const g = (navigator.getGamepads ? [...navigator.getGamepads()] : []).find(Boolean);
-  if (g) {
-    const p = g.buttons.map((b) => b.pressed);
-    const eje = g.axes[0] || 0;
-    p[100] = eje < -0.6;
-    p[101] = eje > 0.6;
-    const nuevo = (i) => p[i] && !previo[i];
-    if (nuevo(4)) mover(-1, 'mando');
-    if (nuevo(5)) mover(1, 'mando');
-    if (nuevo(14) || nuevo(100)) accionMando('izq');
-    if (nuevo(15) || nuevo(101)) accionMando('der');
-    if (nuevo(0)) accionMando('a');
-    if (nuevo(1)) accionMando('b');
-    if (nuevo(12)) PANTALLAS[actual].scrollBy({ top: -220, behavior: 'smooth' });
-    if (nuevo(13)) PANTALLAS[actual].scrollBy({ top: 220, behavior: 'smooth' });
-    previo = p;
-  }
-  requestAnimationFrame(leerMando);
-}
-function accionMando(q) {
-  const abierto = document.querySelector('dialog[open]');
-  if (q === 'b') { if (abierto) abierto.close(); return; }
-  if (abierto) { if (abierto.id === 'visor' && q !== 'a') visor.mover(q === 'izq' ? -1 : 1); return; }
-  if (actual === 'eaglebolt') {
-    if (q === 'a') escena.accion(); else escena.mover(q === 'izq' ? -1 : 1);
-  } else if (actual === 'modo-avion') {
-    if (q === 'a') { if (subActual === 'st-juegos') ruleta.girar(); else moviles.accion(); } else moviles.mover(q === 'izq' ? -1 : 1);
-  } else if (actual === 'apps') {
-    const x = $('#media-ap').dataset.cat === 'movil' ? movilesApps : escenaApps;
-    if (q === 'a') x.accion(); else x.mover(q === 'izq' ? -1 : 1);
-  } else if (actual === 'inicio' && q === 'a') ir('eaglebolt', { origen: 'mando' });
-}
+/* ---------- La rueda no desplaza nada: pasa de sección ---------- */
+let rueda = 0, ruedaT = 0, descansa = 0;
+addEventListener("wheel", (ev) => {
+  if (ev.ctrlKey || ev.target.closest("video, input")) return;
+  const t = performance.now(); if (t < descansa) return;
+  if (t - ruedaT > 260) rueda = 0; ruedaT = t; rueda += ev.deltaY * (ev.deltaMode ? 30 : 1);
+  if (Math.abs(rueda) > 70) { descansa = t + 1000; const p = Math.sign(rueda); rueda = 0; pasa(p); }
+}, { passive: true });
 
-// Deslizar el dedo de lado cambia de pantalla (menos sobre las capturas)
+/* ---------- Puntero: pilota en la portada, gira los modelos y pasa con el dedo ---------- */
+const GIRA = { "eaglebolt/jefes": "jefe", "eaglebolt/aviones": "avion", "eaglebolt/juego": "caza", "chatmule/app": "movil", "chatmule/usos": "movil" };
+const queGira = () => (mundo ? GIRA[`${aqui.e}/${aqui.panel}`] : null);
 let toque = null;
-escenario.addEventListener('touchstart', (e) => {
-  if (e.touches.length !== 1 || e.target.closest('[data-desliza], [data-teclas]')) { toque = null; return; }
-  const t = e.touches[0];
-  toque = { x: t.clientX, y: t.clientY, ms: Date.now() };
+const control = "a, button, input, label, video, select";
+addEventListener("pointermove", (ev) => {
+  if (toque?.id === ev.pointerId) {
+    const dx = ev.clientX - toque.ux, dt = Math.max(1, ev.timeStamp - toque.ut); toque.v = toque.v * .6 + (dx / dt) * .4;
+    if (toque.gira) mundo.gira(toque.gira, dx, toque.v);
+    toque.ux = ev.clientX; toque.ut = ev.timeStamp;
+  }
+  if (aqui.e === "inicio" && !toque && !ev.target.closest?.(".vista")) mundo?.sale(); // en la portada solo se pilota sobre la escena
+  else if (ev.pointerType === "mouse" || toque) mundo?.puntero(ev.clientX, ev.clientY, true);
 }, { passive: true });
-escenario.addEventListener('touchend', (e) => {
-  if (!toque) return;
-  const t = e.changedTouches[0];
-  const dx = t.clientX - toque.x, dy = t.clientY - toque.y;
-  const rapido = Date.now() - toque.ms < 650;
-  toque = null;
-  if (rapido && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) mover(dx < 0 ? 1 : -1, 'gesto');
+addEventListener("pointerdown", (ev) => {
+  if (ev.button) return;
+  const enMando = ev.target.closest(control), enVista = ev.target.closest(".vista"), carta = ev.target.closest(".abanico");
+  if ((enMando && !carta) || !ev.target.closest("main")) return;
+  toque = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: ev.timeStamp, ux: ev.clientX, ut: ev.timeStamp, v: 0, raton: ev.pointerType === "mouse", carta, gira: enVista && !carta && queGira() };
+  if (aqui.e === "inicio" && enVista) { mundo?.puntero(ev.clientX, ev.clientY, true); mundo?.dispara(true); $("#inicio .pista").classList.add("fuera"); }
+  if (toque.gira) mundo.coge(toque.gira);
 }, { passive: true });
+const suelta = (ev) => {
+  if (toque?.id !== ev.pointerId) return;
+  const { x, y, v, raton, carta, gira } = toque, dx = ev.clientX - x, dy = ev.clientY - y; toque = null;
+  if (aqui.e === "inicio") { mundo?.dispara(false); if (!raton) mundo?.sale(); return; }
+  if (gira) { mundo.suelta(); return; }
+  // pasar con el dedo: hace falta recorrido y dirección clara; un gesto rápido necesita menos
+  const largo = Math.abs(dx) > (Math.abs(v) > .45 ? 28 : 56) && Math.abs(dx) > Math.abs(dy) * 1.4;
+  if (ev.type === "pointerup" && largo && (carta || (!raton && x > 24 && x < innerWidth - 24))) avanza(dx < 0 ? 1 : -1);
+};
+addEventListener("pointerup", suelta); addEventListener("pointercancel", suelta);
+raiz.addEventListener("pointerleave", () => mundo?.sale());
 
-// La rueda del ratón, en el ordenador: un gesto, una pantalla (si lo que hay
-// debajo no se puede desplazar más hacia ese lado)
-let ultimaRueda = 0, gestoUsado = false, acumulado = 0;
-function sePuedeDesplazar(el, d, horizontal) {
-  for (let n = el; n && n !== escenario; n = n.parentElement) {
-    const s = getComputedStyle(n);
-    if (horizontal) {
-      if (/(auto|scroll)/.test(s.overflowX) && n.scrollWidth > n.clientWidth + 1
-        && (d > 0 ? n.scrollLeft + n.clientWidth < n.scrollWidth - 1 : n.scrollLeft > 0)) return true;
-    } else if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 1
-      && (d > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return true;
+/* ---------- El mundo en 3D ---------- */
+const caja = (x) => { const r = x.getBoundingClientRect(); return { x: r.left, y: r.top, w: Math.max(1, r.width), h: Math.max(1, r.height) }; };
+const MODELOS = {
+  inicio: ["a_heroe", "dragon_escamas", "dragon_anillo", "misil", "j_dragon"],
+  "eaglebolt/juego": ["a_heroe", "j_fortaleza"],
+  "modo-avion/wifi": ["p_portatil", "p_movil"], "chatmule/app": ["p_movil"], "chatmule/mensaje": ["p_portatil", "p_movil", "p_servidor", "p_candado", "p_burbuja"],
+};
+// El paisaje de cada pantalla: cada jefe, en su mundo; y cada avión, en uno distinto
+const MUNDOS = { avioneta: "cosechadora", biplano: "zepelin", ala_delta: "colmena", ala_volante: "ala", ataque: "canonero", autogiro: "titan", bimotor: "galeon", bombardero: "acorazado", caza: "volcan", caza_helice: "hidro", cohete: "satelite", convertiplano: "mantarraya", espia: "fortaleza", furtivo: "crucero", helicoptero: "libelula", invertida: "tuneladora", nave: "nodriza", platillo: "portada", prototipo: "dragon" };
+const paisaje = (a) => (a.e !== "eaglebolt" ? "portada" : a.panel === "jefes" ? elegido("jefe").value : a.panel === "aviones" ? MUNDOS[elegido("avion").value] : "volcan");
+const modelosDe = (a) => [...(MODELOS[a.panel ? `${a.e}/${a.panel}` : a.e] || []), ...(a.panel === "jefes" ? ["j_" + elegido("jefe").value, "a_heroe", "p_alpaca"] : a.panel === "aviones" ? ["a_" + elegido("avion").value] : [])];
+function coloca() {
+  if (!aqui) return;
+  if (!mundo) { if (aqui.e === "eaglebolt") cuerpo.style.setProperty("--mundo", `url(${base}${paisaje(aqui)}${chico ? "-m" : ""}.webp)`); return; } // sin 3D, el paisaje va de fondo
+  if (aqui.e === "ayuda") { clearTimeout(duerme); duerme = setTimeout(() => mundo.para(), 600); return; }
+  const v = caja($(".vista", aqui.s)), p = aqui.panel, o = { zona: v, panel: p, vel: 1.5 };
+  if (aqui.e === "inicio") { o.cielo = paisaje(aqui); if (!ancho.matches) { const h = Math.max(v.h, 210); o.zona = { ...v, y: v.y + v.h - h, h }; } }
+  if (aqui.e === "eaglebolt") Object.assign(o, { jefe: p === "jefes" ? elegido("jefe").value : "fortaleza", avion: elegido("avion").value, vel: p === "aviones" ? 4 : 2.4, cielo: paisaje(aqui) });
+  if (aqui.e === "modo-avion") {
+    const g = caja($(".ventana", aqui.s)), m = g.w * .085; o.hueco = { x: g.x + m, y: g.y + m, w: g.w - 2 * m, h: g.h - 2 * m, rad: (g.w - 2 * m) * .45, marco: m, tela: p === "juego" ? 0 : 1 };
+    o.zona2 = { x: v.x + v.w * .05, y: v.y + v.h * .06, w: v.w * .9, h: v.h * .88 }; o.vel = 3;
   }
-  return false;
-}
-escenario.addEventListener('wheel', (e) => {
-  if (!escritorio.matches || e.ctrlKey || visor.abierto) return;
-  const ahora = performance.now();
-  if (ahora - ultimaRueda > 280) { gestoUsado = false; acumulado = 0; }
-  ultimaRueda = ahora;
-  const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-  const d = horizontal ? e.deltaX : e.deltaY;
-  if (sePuedeDesplazar(e.target, d, horizontal)) { gestoUsado = true; return; }
-  if (gestoUsado) return;
-  acumulado += d;
-  if (Math.abs(acumulado) > 50) {
-    gestoUsado = true;
-    acumulado = 0;
-    mover(Math.sign(d), 'rueda');
+  if (aqui.e === "chatmule") {
+    Object.assign(o, { hueco: { ...v, rad: 0, chat: 1 }, panel: p === "video" ? "capturas" : p === "mensaje" ? p : "app", pantalla: p === "usos" ? elegido("uso").value : p === "mensaje" ? "chat" : "chats", servidor: elegido("via").value === "1" });
   }
-}, { passive: true });
-
-// ---------------------------------------------------------------------
-//  Detalles
-// ---------------------------------------------------------------------
-// Los números que cuentan hasta su valor
-function contar(p) {
-  for (const b of $$('[data-contar]', p)) {
-    if (b.dataset.contado) continue;
-    b.dataset.contado = '1';
-    if (reducido) continue;
-    const fin = Number(b.dataset.contar), t0 = performance.now(), dur = 1200;
-    b.textContent = '0';
-    const paso = (ms) => {
-      const k = Math.min(1, (ms - t0) / dur);
-      b.textContent = String(Math.round(fin * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  }
+  $$(".vista").forEach((x) => x.classList.toggle("gira", !!queGira() && aqui.s.contains(x)));
+  mundo.carga(...modelosDe(aqui)); mundo.escena(aqui.e, o); marcha();
 }
-
-// Las cartas de la portada se inclinan con el ratón (holograma)
-if (!reducido && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  for (const c of $$('.cartucho')) {
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.classList.add('inclina');
-      c.style.setProperty('--ry', `${(x - 0.5) * 18}deg`);
-      c.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
-      c.style.setProperty('--mx', `${x * 100}%`);
-      c.style.setProperty('--my', `${y * 100}%`);
-    });
-    c.addEventListener('pointerleave', () => {
-      c.classList.remove('inclina');
-      c.style.setProperty('--rx', '0deg');
-      c.style.setProperty('--ry', '0deg');
-    });
-  }
+// En marcha solo si se ve algo en 3D; con la pausa puesta, lo justo para cambiar de escena, y con un
+// vídeo abierto, lo justo para pintar el fondo (si no ha dado tiempo o se gira el móvil, saldría negro)
+let duerme = 0;
+function marcha() {
+  if (!mundo) return;
+  const video = visores.some((v) => v.abierto());
+  clearTimeout(duerme); mundo.arranca(); if (video || parado) duerme = setTimeout(() => mundo.para(), video ? 600 : 1800);
 }
-
-// «Ver el tráiler» (o el vídeo de la app): a su pantalla, y el vídeo empieza
-for (const b of $$('[data-trailer]')) {
-  b.addEventListener('click', () => {
-    const id = b.dataset.trailer;
-    ir(id);
-    ponerVista(PANTALLAS[id], 'media');
-    (id === 'apps' ? escenaApps : escena).irAlVideo();
-  });
-}
-
-// Los sonidos
-const bSonido = $('#b-sonido');
-const pintarSonido = () => bSonido.setAttribute('aria-pressed', sonidoActivo() ? 'true' : 'false');
-pintarSonido();
-bSonido.addEventListener('click', () => {
-  ponerSonido(!sonidoActivo());
-  pintarSonido();
-  if (sonidoActivo()) suena.premio();
-  tostada('', { icono: sonidoActivo() ? 'i-sonido' : 'i-mudo', simple: true, ms: 1800, rellenar: (t) => { t.querySelector('div').textContent = sonidoActivo() ? T.sonidoSi : T.sonidoNo; } });
+const pausa = $(".pausa");
+pausa.addEventListener("click", () => {
+  parado = !parado; pausa.setAttribute("aria-pressed", parado); pausa.title = parado ? pausa.dataset.sigue : pausa.dataset.para; pausa.setAttribute("aria-label", pausa.title);
+  $("use", pausa).setAttribute("href", parado ? "#i-play" : "#i-pausa"); if (parado) { clearTimeout(duerme); mundo.para(); } else marcha();
 });
-let ultimoToque = 0;
-document.addEventListener('pointerover', (e) => {
-  if (!sonidoActivo() || e.pointerType !== 'mouse') return;
-  const el = e.target.closest('.menu a, .boton, .tienda, .cartucho, .atajos a, .ayuda-botones a, .flecha, .tira-item');
-  if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-  const ahora = performance.now();
-  if (ahora - ultimoToque < 60) return;
-  ultimoToque = ahora;
-  suena.toque();
-});
+let pide = 0;
+const recoloca = () => { pide ||= requestAnimationFrame(() => { pide = 0; mundo?.mide(); coloca(); }); };
+addEventListener("resize", recoloca); ancho.addEventListener("change", recoloca); document.fonts?.ready.then(recoloca);
 
-// Compartir la web
-$('#b-compartir').addEventListener('click', async () => {
-  const url = location.origin + location.pathname + (actual && actual !== 'inicio' ? `#${actual}` : '');
-  if (navigator.share) {
-    try { await navigator.share({ title: T.compartirTitulo, text: T.compartirTexto, url }); } catch (e) { /* cancelado */ }
-    return;
-  }
+async function enciende() {
+  if (navigator.connection?.saveData) return; // con el ahorro de datos puesto se quedan las fotos
   try {
-    await navigator.clipboard.writeText(url);
-    tostada('', { icono: 'i-check', simple: true, ms: 2200, rellenar: (t) => { t.querySelector('div').textContent = T.copiado; } });
-  } catch (e) {
-    tostada('', { icono: 'i-compartir', simple: true, rellenar: (t) => { t.querySelector('div').textContent = url; } });
-  }
-});
-
-// Instalar la web (PWA), si el navegador lo ofrece
-let avisoInstalar = null;
-const bInstalar = $('#b-instalar');
-addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  avisoInstalar = e;
-  bInstalar.hidden = false;
-});
-bInstalar.addEventListener('click', async () => {
-  if (!avisoInstalar) return;
-  avisoInstalar.prompt();
-  try { await avisoInstalar.userChoice; } catch (e) { /* (da igual) */ }
-  avisoInstalar = null;
-  bInstalar.hidden = true;
-});
-addEventListener('appinstalled', () => { bInstalar.hidden = true; });
-
-// Sin conexión: la web guardada sigue funcionando (sw.js)
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
-  const registrar = () => navigator.serviceWorker.register(`${DATOS.raiz}sw.js`, { scope: DATOS.raiz || './' }).catch(() => {});
-  if (document.readyState === 'complete') registrar(); else addEventListener('load', registrar);
+    const { crea } = await import("./mundo.js");
+    mundo = await crea($("#mundo"), { quieto: quieto.matches, lengua, movil: chico });
+    await mundo.carga(...modelosDe(aqui)); mundo.mide(); coloca();
+    requestAnimationFrame(() => requestAnimationFrame(() => { raiz.classList.add("con3d"); pausa.hidden = quieto.matches; }));
+    if (!quieto.matches) setTimeout(() => { let p = Promise.resolve(); for (const l of Object.values(MODELOS)) p = p.then(() => mundo.carga(...l)); }, 1500); // lo demás, cuando ya se ve lo primero
+  } catch (e) { mundo = null; console.info("Sin 3D:", e.message); }
 }
-const avisoSinRed = () => tostada('', { icono: 'i-sinred', simple: true, ms: 4000, rellenar: (t) => { t.querySelector('div').textContent = T.sinRed; } });
-if (!navigator.onLine) setTimeout(avisoSinRed, 1500);
-addEventListener('offline', avisoSinRed);
+quieto.addEventListener("change", () => location.reload());
 
-// El idioma: se recuerda la elección y, la primera vez, se ofrece el otro
-const otraLengua = DATOS.lengua === 'es' ? 'en' : 'es';
-for (const a of $$('[data-idioma]')) a.addEventListener('click', () => guardar('idioma', a.dataset.idioma));
-if (!leer('idioma') && !leer('idioma-aviso')) {
-  const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map((l) => String(l).toLowerCase().slice(0, 2));
-  const primero = langs.find((l) => l === 'es' || l === 'en');
-  const hispano = ['ca', 'gl', 'eu'].includes(langs[0]);
-  const sugerir = DATOS.lengua === 'es' ? (primero === 'en' || (!primero && !hispano)) : primero === 'es';
-  if (sugerir) {
-    setTimeout(() => {
-      guardar('idioma-aviso', '1');
-      const destinoIdioma = $(`.idioma a[data-idioma="${otraLengua}"]`);
-      tostada('<span></span> <a></a>', { icono: 'i-mundo', simple: true, ms: 9000, rellenar: (t) => {
-        t.querySelector('span').textContent = T.otroIdioma;
-        const a = t.querySelector('a');
-        a.textContent = T.otroIdiomaEnlace;
-        a.href = destinoIdioma.href;
-        a.hreflang = otraLengua;
-        a.lang = otraLengua;
-        a.addEventListener('click', () => guardar('idioma', otraLengua));
-      } });
-    }, 3200);
-  }
-}
-
-// La pista del teclado, en el ordenador, hasta que se usa
-if (escritorio.matches && matchMedia('(hover: hover)').matches && !leer('jmagesp-teclas')) {
-  setTimeout(() => pista.classList.add('visible'), 2600);
-  setTimeout(() => pista.classList.remove('visible'), 12000);
-}
-escritorio.addEventListener('change', () => { marcarMenu(); refrescarCapturas(); });
-
-// ---- ¡A volar! ----
-for (const p of Object.values(PANTALLAS)) p.inert = true;
-const inicial = destino(location.hash) || ['inicio'];
-ir(inicial[0], { origen: 'carga', sub: inicial[1] });
-html.classList.add('listo');
-const cinta = () => vivo.cinta().catch(() => {});
-if ('requestIdleCallback' in window) requestIdleCallback(cinta, { timeout: 2500 }); else setTimeout(cinta, 1200);
+ve(location.hash, { foco: false });
+if (location.hash && location.hash !== aqui.hash) history.replaceState(null, "", aqui.hash);
+const luego = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+if (document.readyState === "complete") luego(enciende); else addEventListener("load", () => luego(enciende));
