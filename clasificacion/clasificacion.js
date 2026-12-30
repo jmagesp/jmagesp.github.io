@@ -705,6 +705,41 @@ function pintarPodio(r, animar) {
     }));
 }
 
+// En pantallas pequeñas, el país y el periodo van plegados en un botón que dice
+// lo elegido: así la lista se ve nada más entrar.
+function pintarBotonFiltros(pais, periodo) {
+    const b = $('ver-filtros');
+    const lugar = pais.options[pais.selectedIndex]?.text || t('mundo');
+    const cuando = periodo ? t({ semana: 'semana', mes: 'mes', todo: 'siempre' }[periodo]) : '';
+    b.querySelector('span').textContent = [lugar, cuando].filter(Boolean).join(' · ');
+    b.setAttribute('aria-label', `${t('pais')}: ${lugar}` + (cuando ? `. ${t('periodo')}: ${cuando}` : ''));
+}
+function abrirFiltros() {
+    const si = $('filtros').classList.toggle('abiertos');
+    $('ver-filtros').setAttribute('aria-expanded', si ? 'true' : 'false');
+}
+
+// En pantallas pequeñas, cada fila enseña lo principal; este botón abre el resto
+// (también «Soy yo» y avisar, que ahí llevan su texto).
+const ABIERTAS = new Set();     // (Por su ref: el refresco de cada minuto no las cierra.)
+function botonMas(f, li) {
+    const b = crear('button', 'mas');
+    b.type = 'button';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    b.setAttribute('aria-label', `${f.nick}: ${t('soyYo')} / ${t('avisar')}`);
+    const poner = si => {
+        li.classList.toggle('abierta', si);
+        b.setAttribute('aria-expanded', si ? 'true' : 'false');
+    };
+    poner(ABIERTAS.has(f.ref));
+    b.addEventListener('click', () => {
+        const si = !li.classList.contains('abierta');
+        if (si) ABIERTAS.add(f.ref); else ABIERTAS.delete(f.ref);
+        poner(si);
+    });
+    return b;
+}
+
 const ICONO_AVISAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2a1 1 0 0 1 1 1v.4C7.3 2.8 8.7 2.5 10.2 2.9c1.6.4 2.6 1.3 4.3 1.6 1.4.2 2.7 0 4.1-.6a1 1 0 0 1 1.4.9v9a1 1 0 0 1-.6.9c-1.9.9-3.7 1.1-5.4.8-1.8-.3-2.9-1.2-4.4-1.6-1.2-.3-2.3-.1-3.6.6V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Z"/></svg>';
 const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg>';
 
@@ -761,16 +796,18 @@ function pintarLista(r, animar) {
         const yo = crear('button', 'icono-boton estrella');
         yo.type = 'button';
         yo.innerHTML = ICONO_ESTRELLA;
+        yo.append(crear('span', 'rotulo'));
         yo.addEventListener('click', () => soyYo(f, li));
         const av = crear('button', 'icono-boton avisar');
         av.type = 'button';
         av.title = t('avisar');
         av.setAttribute('aria-label', t('avisar') + ': ' + f.nick);
         av.innerHTML = ICONO_AVISAR;
+        av.append(crear('span', 'rotulo', t('avisar')));
         av.addEventListener('click', () => avisar(f, av));
         botones.append(yo, av);
 
-        li.append(p, ini, quien, m, botones);
+        li.append(p, ini, quien, m, botonMas(f, li), botones);
         return li;
     }));
 }
@@ -847,6 +884,7 @@ function marcarYo() {
         const b = li.querySelector('.estrella');
         b.setAttribute('aria-pressed', es ? 'true' : 'false');
         b.title = t(es ? 'noSoyYo' : 'soyYo');
+        b.querySelector('.rotulo').textContent = b.title;
         b.setAttribute('aria-label', b.title + ': ' + li.querySelector('.nick').textContent);
     }
     for (const e of $('podio').children) e.classList.toggle('yo', !!YO && e.dataset.ref === YO.ref);
@@ -867,7 +905,7 @@ function confeti() {
     const oro = document.querySelector('#podio .e1:not(.libre) .avatar');
     if (!oro) return;
     const caja = oro.getBoundingClientRect();
-    if (caja.bottom < 0 || caja.top > innerHeight) return;
+    if (!caja.width || caja.bottom < 0 || caja.top > innerHeight) return;
     const x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
     const c = $('confeti'), ctx = c.getContext('2d');
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -939,7 +977,7 @@ async function pintarTabla(silencioso) {
     document.body.classList.add('cargando');
     if (!silencioso) pintarResumen('resumen', null, t('cargando'));
     const jugadores = tabla === 'jugadores';
-    const q = new URLSearchParams(jugadores ? { n: '100' } : { t: tabla, n: '100' });
+    const q = new URLSearchParams(jugadores ? { n: '500' } : { t: tabla, n: '100' });
     if (estado.pais) q.set('pais', estado.pais);
     if (estado.pestana !== 'retos' && estado.periodo !== 'todo') q.set('periodo', estado.periodo);
     try {
@@ -955,7 +993,7 @@ async function pintarTabla(silencioso) {
         }
         const animar = !silencioso;
         $('aviso').hidden = true;
-        $('buscar-caja').hidden = false;
+        $('buscar-caja').hidden = r.filas.length < MINIMO_TABLA && !$('buscar').value;     // (Con pocos se ven todos)
         pintarPodio(r, animar);
         pintarLista(r, animar);
         pintarPaises(r, animar);
@@ -1124,7 +1162,17 @@ function cambiar(silencioso, sinEleccion) {
     document.body.classList.toggle('en-retos', estado.pestana === 'retos');
     document.body.classList.toggle('en-jugadores', estado.pestana === 'jugadores');
     pintarControles();
-    if (!sinEleccion) pintarEleccion();
+    if (!sinEleccion) {
+        const antes = [...document.querySelectorAll('.fila-chips')].map(f => f.scrollLeft);
+        pintarEleccion();
+        // (En pantallas pequeñas se deslizan: donde estaban, y con el elegido a la vista.)
+        document.querySelectorAll('.fila-chips').forEach((f, i) => {
+            f.scrollLeft = antes[i] || 0;
+            const c = f.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), caja = f.getBoundingClientRect();
+            if (c && (c.left < caja.left || c.right > caja.right)) f.scrollLeft += c.left - caja.left - (caja.width - c.width) / 2;
+        });
+    }
+    pintarBotonFiltros($('pais'), estado.pestana === 'retos' ? '' : estado.periodo);
     guardarEnDireccion();
     pintarTabla(silencioso);
 }
@@ -1174,6 +1222,7 @@ async function iniciar() {
         b.addEventListener('click', () => { estado.periodo = b.dataset.periodo; cambiar(); });
     }
     $('buscar').addEventListener('input', filtrarBusqueda);
+    $('ver-filtros').addEventListener('click', abrirFiltros);
     $('actualizar').addEventListener('click', () => empezar());
     $('compartir').addEventListener('click', compartir);
     $('yo-ver').addEventListener('click', () => {

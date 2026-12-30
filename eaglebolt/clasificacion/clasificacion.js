@@ -45,7 +45,7 @@ const T = {
         dificil: 'Difícil',
         enDirecto: 'En directo',
         error: 'Ahora mismo no se puede cargar la clasificación. Prueba dentro de un rato.',
-        facil: 'Fácil',
+        todos: 'Todos', facil: 'Fácil',
         fase: 'Fase %s',
         gracias: 'Gracias por avisar.',
         hoy: 'Hoy',
@@ -102,7 +102,7 @@ const T = {
         dificil: 'Hard',
         enDirecto: 'Live',
         error: 'The leaderboard can’t be loaded right now. Try again in a while.',
-        facil: 'Easy',
+        todos: 'All', facil: 'Easy',
         fase: 'Stage %s',
         gracias: 'Thanks for letting us know.',
         hoy: 'Today',
@@ -159,7 +159,7 @@ const T = {
         dificil: '困难',
         enDirecto: '实时',
         error: '现在无法加载排行榜，请稍后再试。',
-        facil: '简单',
+        todos: '全部', facil: '简单',
         fase: '第 %s 关',
         gracias: '谢谢你的举报。',
         hoy: '今天',
@@ -216,7 +216,7 @@ const T = {
         dificil: 'कठिन',
         enDirecto: 'लाइव',
         error: 'अभी लीडरबोर्ड लोड नहीं हो पा रहा। थोड़ी देर बाद फिर कोशिश करें।',
-        facil: 'आसान',
+        todos: 'सभी', facil: 'आसान',
         fase: 'चरण %s',
         gracias: 'बताने के लिए धन्यवाद।',
         hoy: 'आज',
@@ -273,7 +273,7 @@ const T = {
         dificil: 'صعب',
         enDirecto: 'مباشر',
         error: 'لا يمكن تحميل الترتيب الآن. حاول بعد قليل.',
-        facil: 'سهل',
+        todos: 'الكل', facil: 'سهل',
         fase: 'المرحلة %s',
         gracias: 'شكرًا على الإبلاغ.',
         hoy: 'اليوم',
@@ -330,7 +330,7 @@ const T = {
         dificil: 'Difficile',
         enDirecto: 'En direct',
         error: 'Impossible de charger le classement pour le moment. Réessayez un peu plus tard.',
-        facil: 'Facile',
+        todos: 'Tous', facil: 'Facile',
         fase: 'Phase %s',
         gracias: 'Merci de nous l’avoir signalé.',
         hoy: 'Aujourd’hui',
@@ -387,7 +387,7 @@ const T = {
         dificil: 'কঠিন',
         enDirecto: 'লাইভ',
         error: 'এখন লিডারবোর্ড লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
-        facil: 'সহজ',
+        todos: 'সবাই', facil: 'সহজ',
         fase: 'পর্যায় %s',
         gracias: 'জানানোর জন্য ধন্যবাদ।',
         hoy: 'আজ',
@@ -444,7 +444,7 @@ const T = {
         dificil: 'Difícil',
         enDirecto: 'Ao vivo',
         error: 'Agora não é possível carregar a classificação. Tente daqui a pouco.',
-        facil: 'Fácil',
+        todos: 'Todos', facil: 'Fácil',
         fase: 'Fase %s',
         gracias: 'Obrigado por avisar.',
         hoy: 'Hoje',
@@ -501,7 +501,7 @@ const T = {
         dificil: 'Сложный',
         enDirecto: 'Онлайн',
         error: 'Сейчас не удаётся загрузить рейтинг. Попробуйте чуть позже.',
-        facil: 'Лёгкий',
+        todos: 'Все', facil: 'Лёгкий',
         fase: 'Этап %s',
         gracias: 'Спасибо, что сообщили.',
         hoy: 'Сегодня',
@@ -558,7 +558,7 @@ const T = {
         dificil: 'Sulit',
         enDirecto: 'Langsung',
         error: 'Papan peringkat tidak bisa dimuat sekarang. Coba lagi nanti.',
-        facil: 'Mudah',
+        todos: 'Semua', facil: 'Mudah',
         fase: 'Tahap %s',
         gracias: 'Terima kasih sudah memberi tahu.',
         hoy: 'Hari ini',
@@ -700,6 +700,41 @@ function contar(el, aTexto, fin, retraso, animar) {
     setTimeout(() => { if (el.isConnected) el.textContent = aTexto(fin); }, retraso + dura + 400);
 }
 
+// En pantallas pequeñas, el país y el periodo van plegados en un botón que dice
+// lo elegido: así la lista se ve nada más entrar.
+function pintarBotonFiltros(pais, periodo) {
+    const b = $('ver-filtros');
+    const lugar = pais.options[pais.selectedIndex]?.text || t('mundo');
+    const cuando = periodo ? t({ semana: 'semana', mes: 'mes', todo: 'siempre' }[periodo]) : '';
+    b.querySelector('span').textContent = [lugar, cuando].filter(Boolean).join(' · ');
+    b.setAttribute('aria-label', `${t('pais')}: ${lugar}` + (cuando ? `. ${t('periodo')}: ${cuando}` : ''));
+}
+function abrirFiltros() {
+    const si = $('filtros').classList.toggle('abiertos');
+    $('ver-filtros').setAttribute('aria-expanded', si ? 'true' : 'false');
+}
+
+// En pantallas pequeñas, cada fila enseña lo principal; este botón abre el resto
+// (también «Soy yo» y avisar, que ahí llevan su texto).
+const ABIERTAS = new Set();     // (Por su ref: el refresco de cada minuto no las cierra.)
+function botonMas(f, li) {
+    const b = crear('button', 'mas');
+    b.type = 'button';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    b.setAttribute('aria-label', `${f.nick}: ${t('soyYo')} / ${t('avisar')}`);
+    const poner = si => {
+        li.classList.toggle('abierta', si);
+        b.setAttribute('aria-expanded', si ? 'true' : 'false');
+    };
+    poner(ABIERTAS.has(f.ref));
+    b.addEventListener('click', () => {
+        const si = !li.classList.contains('abierta');
+        if (si) ABIERTAS.add(f.ref); else ABIERTAS.delete(f.ref);
+        poner(si);
+    });
+    return b;
+}
+
 const ICONO_AVISAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2a1 1 0 0 1 1 1v.4C7.3 2.8 8.7 2.5 10.2 2.9c1.6.4 2.6 1.3 4.3 1.6 1.4.2 2.7 0 4.1-.6a1 1 0 0 1 1.4.9v9a1 1 0 0 1-.6.9c-1.9.9-3.7 1.1-5.4.8-1.8-.3-2.9-1.2-4.4-1.6-1.2-.3-2.3-.1-3.6.6V21a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Z"/></svg>';
 const ICONO_ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg>';
 
@@ -709,7 +744,7 @@ function confeti(podio = 'podio') {
     const oro = document.querySelector(`#${podio} .e1:not(.libre) .avatar`);
     if (!oro) return;
     const caja = oro.getBoundingClientRect();
-    if (caja.bottom < 0 || caja.top > innerHeight) return;
+    if (!caja.width || caja.bottom < 0 || caja.top > innerHeight) return;
     const x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
     const c = $('confeti'), ctx = c.getContext('2d');
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -888,13 +923,15 @@ const AVIONES_EB = [
 ];
 
 const CLAVE_YO_EB = 'clasificacion-yo-eb';
+const TODOS = -1;       // La tabla general: todos los pilotos, de las tres dificultades
+const DIFICULTADES = ['facil', 'normal', 'dificil'];
 const eb = {
-    tabla: 1, pais: '', periodo: 'todo',    // Lo elegido (también en la dirección: #d=1&pais=...)
+    tabla: TODOS, pais: '', periodo: 'todo',    // Lo elegido (también en la dirección: #d=1&pais=...)
     tablas: [0, 0, 0],                       // Cuántos pilotos hay en cada dificultad
     cifras: null,                            // Las de arriba: { jugadores, partidas, paises, hoyJugadores }
     hoy: '',                                 // 'AAAA-MM-DD' (el día del servidor)
     r: null,                                 // La última tabla que llegó (para repintarla en otro idioma)
-    pidiendo: 0, ultima: -1, empezado: false,
+    pidiendo: 0, ultima: null, empezado: false,
     yo: null,                                // { ref, nick }: «soy yo» (en este aparato)
 };
 
@@ -951,13 +988,14 @@ function pintarControlesEb() {
     for (const b of document.querySelectorAll('#eb-pestanas button')) {
         const n = +b.dataset.tabla;
         b.setAttribute('aria-selected', n === eb.tabla ? 'true' : 'false');
-        b.querySelector('.cuenta').textContent = cuantos(eb.tablas[n]);
+        b.querySelector('.cuenta').textContent = cuantos(eb.tablas[n] || 0);
     }
     $('eb-panel').setAttribute('aria-labelledby', 'eb-p' + eb.tabla);
     for (const b of document.querySelectorAll('#eb-periodo button')) {
         b.setAttribute('aria-pressed', b.dataset.periodo === eb.periodo ? 'true' : 'false');
     }
     $('eb-pais').value = eb.pais;
+    pintarBotonFiltros($('eb-pais'), eb.periodo);
 }
 
 // (Con cada idioma: los países por su nombre en él.)
@@ -1049,7 +1087,10 @@ function pintarListaEb(r, animar) {
         const meta = crear('div', 'meta');
         meta.append(banderaEb(f.pais), crear('span', '', (f.pais ? nombrePaisEb(f.pais) + ' · ' : '') + fecha(f.fecha, true)));
         const vuelo = crear('div', 'meta vuelo');
-        vuelo.append(crear('span', '', [t('fase', numero(f.fase)), avionEb(f.avion)].filter(Boolean).join(' · ')));
+        // (En «Todos», también la dificultad; el avión, aparte: en pantallas pequeñas sale al abrir la fila.)
+        const avion = avionEb(f.avion);
+        vuelo.append(crear('span', '', [DIFICULTADES[f.dificultad] && t(DIFICULTADES[f.dificultad]), t('fase', numero(f.fase))].filter(Boolean).join(' · ')));
+        if (avion) vuelo.append(crear('span', 'avion', avion));
         quien.append(linea, meta, vuelo);
 
         const m = crear('div', 'marca');
@@ -1063,16 +1104,18 @@ function pintarListaEb(r, animar) {
         const yo = crear('button', 'icono-boton estrella');
         yo.type = 'button';
         yo.innerHTML = ICONO_ESTRELLA;
+        yo.append(crear('span', 'rotulo'));
         yo.addEventListener('click', () => soyYoEb(f, li));
         const av = crear('button', 'icono-boton avisar');
         av.type = 'button';
         av.title = t('avisar');
         av.setAttribute('aria-label', t('avisar') + ': ' + f.nick);
         av.innerHTML = ICONO_AVISAR;
+        av.append(crear('span', 'rotulo', t('avisar')));
         av.addEventListener('click', () => avisarEb(f, av));
         botones.append(yo, av);
 
-        li.append(p, ini, quien, m, botones);
+        li.append(p, ini, quien, m, botonMas(f, li), botones);
         return li;
     }));
 }
@@ -1149,6 +1192,7 @@ function marcarYoEb() {
         const b = li.querySelector('.estrella');
         b.setAttribute('aria-pressed', es ? 'true' : 'false');
         b.title = t(es ? 'noSoyYo' : 'soyYo');
+        b.querySelector('.rotulo').textContent = b.title;
         b.setAttribute('aria-label', b.title + ': ' + li.querySelector('.nick').textContent);
     }
     for (const e of $('eb-podio').children) e.classList.toggle('yo', !!eb.yo && e.dataset.ref === eb.yo.ref);
@@ -1212,7 +1256,7 @@ function pintarRespuestaEb(r, animar, conConfeti) {
         return;
     }
     $('eb-aviso').hidden = true;
-    $('eb-buscar-caja').hidden = false;
+    $('eb-buscar-caja').hidden = r.filas.length < MINIMO_TABLA && !$('eb-buscar').value;     // (Con pocos se ven todos)
     pintarPodioEb(r, animar);
     pintarListaEb(r, animar);
     pintarPaisesEb(r, animar);
@@ -1221,15 +1265,38 @@ function pintarRespuestaEb(r, animar, conConfeti) {
     if (animar && conConfeti) setTimeout(() => confeti('eb-podio'), 1150);
 }
 
+// «Todos»: el servidor da una tabla por dificultad; aquí se juntan. Cada piloto
+// sale una vez, con su mejor partida y la dificultad en que la hizo.
+async function pedirTodos(q) {
+    const partes = await Promise.all(DIFICULTADES.map((_, d) => {
+        q.set('t', 'puntos-' + d);
+        return pedir(`/v1/tabla?${q}`);
+    }));
+    const mejores = new Map();
+    let faltan = false;
+    partes.forEach((r, dificultad) => {
+        if (!Array.isArray(r.filas)) throw new Error('filas');
+        if (r.total > r.filas.length) faltan = true;
+        for (const f of r.filas) {
+            const otra = mejores.get(f.ref);
+            if (!otra || f.valor > otra.valor) mejores.set(f.ref, { ...f, dificultad });
+        }
+    });
+    const filas = [...mejores.values()].sort((a, b) => b.valor - a.valor);
+    // (Si una tabla viene cortada, cuántos son en total lo dice el servidor.)
+    return { ...partes[1], filas, total: faltan ? Math.max(filas.length, eb.cifras?.jugadores || 0) : filas.length };
+}
+
 async function pintarTablaEb(silencioso) {
     const yo = ++eb.pidiendo;
     document.body.classList.add('cargando-eb');
     if (!silencioso) pintarResumen('eb-resumen', null, t('cargando'));
-    const q = new URLSearchParams({ t: 'puntos-' + eb.tabla, n: '100' });
+    const general = eb.tabla === TODOS;
+    const q = new URLSearchParams(general ? { n: '500' } : { t: 'puntos-' + eb.tabla, n: '100' });
     if (eb.pais) q.set('pais', eb.pais);
     if (eb.periodo !== 'todo') q.set('periodo', eb.periodo);
     try {
-        const r = await pedir(`/v1/tabla?${q}`);
+        const r = general ? await pedirTodos(q) : await pedir(`/v1/tabla?${q}`);
         if (yo !== eb.pidiendo) return;
         if (!Array.isArray(r.filas)) throw new Error('filas');
         const nueva = eb.tabla !== eb.ultima;
@@ -1286,6 +1353,7 @@ function iniciarEb() {
     }
     $('eb-pais').addEventListener('change', e => { eb.pais = e.target.value; cambiarEb(); });
     $('eb-buscar').addEventListener('input', filtrarBusquedaEb);
+    $('ver-filtros').addEventListener('click', abrirFiltros);
     $('eb-actualizar').addEventListener('click', () => empezarEb());
     $('eb-compartir').addEventListener('click', compartir);
     // En directo: cada minuto, si se está mirando, se pide otra vez sin hacer ruido.
@@ -1357,7 +1425,7 @@ function pintarTextos() {
 function guardarEnDireccion() {
     const q = new URLSearchParams();
     q.set('l', estado.idioma);
-    q.set('d', String(eb.tabla));
+    q.set('d', eb.tabla === TODOS ? 'todos' : String(eb.tabla));
     if (eb.pais) q.set('pais', eb.pais);
     if (eb.periodo !== 'todo') q.set('periodo', eb.periodo);
     history.replaceState(null, '', '#' + q);
@@ -1365,7 +1433,7 @@ function guardarEnDireccion() {
 function leerDireccion() {
     const q = new URLSearchParams(location.hash.slice(1));
     if (IDIOMAS.includes(q.get('l'))) estado.idioma = q.get('l');
-    if (/^[0-2]$/.test(q.get('d') || '')) eb.tabla = +q.get('d');
+    eb.tabla = /^[0-2]$/.test(q.get('d') || '') ? +q.get('d') : TODOS;
     eb.pais = PAISES_EB.includes(q.get('pais')) ? q.get('pais') : '';
     eb.periodo = ['semana', 'mes', 'todo'].includes(q.get('periodo')) ? q.get('periodo') : 'todo';
 }
