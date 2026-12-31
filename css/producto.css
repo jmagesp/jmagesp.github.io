@@ -61,6 +61,10 @@ p { text-wrap: pretty; }
 .tienda svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .tienda b, .tienda small { display: block; line-height: 1.25; white-space: nowrap; }
 .tienda small { font-size: .82rem; }
+.tiendas:has(+ .clasif), .clasif { justify-self: stretch; max-width: 27rem; }
+.clasif { display: flex; align-items: center; gap: .7rem; min-height: 3rem; margin-top: -.15rem; padding: .4rem 1.1rem .4rem .9rem; border-radius: .45rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3335; }
+.clasif svg { flex: none; width: 1.5rem; height: 1.5rem; fill: var(--oro); }
 [data-aparato=android] .play, [data-aparato=windows] .ms, [data-aparato=linux] .linux { order: -1; background: var(--acento); box-shadow: none; color: #fff; }
 [data-aparato=android] .play:hover, [data-aparato=windows] .ms:hover, [data-aparato=linux] .linux:hover { background: var(--acento-2); }
 

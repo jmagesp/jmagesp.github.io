@@ -70,6 +70,13 @@ class Pagina:
             return ms + self.tienda("linux", self.enlace("l_cm_deb"), "i-baja", "Linux (.deb)", t["cm_linux_mini"], t["cm_descargar_linux"])
         return self.tienda("play", t["l_play" if self.clave == "eb" else "l_ma_play"], "i-play", "Google Play", t["play_mini"], t["descargar_play"]) + ms
 
+    def clasificacion(self):
+        """El botón de la clasificación mundial, debajo de las tiendas. ChatMule no tiene."""
+        if self.clave == "cm":
+            return ""
+        enlace, texto = ("l_clasif", "eb_clasif") if self.clave == "eb" else ("l_ma_clasif", "ma_clasif")
+        return f'<a class="clasif" href="{e(self.enlace(enlace))}"><svg aria-hidden="true"><use href="#i-copa"/></svg><b>{e(self.t[texto])}</b></a>\n    '
+
     def video(self, archivo, cartel, titulo):
         w, h = 1280, 720
         return (f'<video controls preload="none" playsinline width="{w}" height="{h}" poster="{self.r}img/{cartel}" aria-label="{e(titulo)}">'
@@ -264,7 +271,7 @@ def construir(clave, t, x):
         "titulo": x[clave + "_titulo"], "descripcion": x[clave + "_descripcion"], "nombre": nombre, "lema": lema, "presenta": t[clave + "_p"], "pronto": x[clave + "_pronto"],
         "saltar": t["saltar"], "idioma": t["idioma"], "productos": x["productos"], "ficha": x["ficha"], "preguntas": x["preguntas"], "otros_t": x["otros"],
         "bajar": x["bajar"].format(nombre), "pie_web": t["pie_web"], "pie_soporte": t["pie_soporte"], "soporte": p.enlace("pie_l_soporte")}.items()}
-    v.update(menu=menu, idiomas=idiomas, tiendas=p.tiendas(), arte=arte, cuerpo=cuerpo, otros=otros,
+    v.update(menu=menu, idiomas=idiomas, tiendas=p.tiendas(), clasif=p.clasificacion(), arte=arte, cuerpo=cuerpo, otros=otros,
              datos="".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in datos),
              respuestas=parejas(x[clave + "_preguntas"], "div"), enlaces="".join(f'<li><a href="{e(h)}">{e(a)}</a></li>' for a, h in enlaces),
              ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
