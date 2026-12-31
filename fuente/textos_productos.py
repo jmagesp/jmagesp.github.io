@@ -109,7 +109,7 @@ ES = {
     "cm_preguntas": [
         ("¿Qué hace falta para empezar?", "Solo la app. Te da un número propio: lo compartes con quien quieras y decides quién puede escribirte."),
         ("¿Dónde se guardan mis chats?", "En tu dispositivo, no en la nube. Puedes hacer copias de seguridad, que van cifradas con la contraseña que elijas."),
-        ("¿Es anónimo?", "No del todo. El servidor guarda datos como tu nombre y tus direcciones IP. Tu dirección IP también la ven tus contactos, cuando os conectáis directamente, y la red pública Kad, que ChatMule usa para encontrarlos y que se puede quitar en los ajustes."),
+        ("¿Es anónimo?", "No del todo. El servidor guarda datos como tu nombre y tus direcciones IP."),
         ("¿Funciona sin internet?", "Solo con alguien que esté en tu misma wifi. Para todo lo demás necesita conexión."),
     ],
 }
@@ -210,7 +210,7 @@ EN = {
     "cm_preguntas": [
         ("What do I need to get started?", "Just the app. It gives you a number of your own: you share it with whoever you like and decide who can write to you."),
         ("Where are my chats stored?", "On your device, not in the cloud. You can make backups, which are encrypted with the password you choose."),
-        ("Is it anonymous?", "Not entirely. The server keeps data such as your name and your IP addresses. Your IP address can also be seen by your contacts, when you connect directly, and by the public Kad network, which ChatMule uses to find them and which you can turn off in the settings."),
+        ("Is it anonymous?", "Not entirely. The server keeps data such as your name and your IP addresses."),
         ("Does it work with no internet?", "Only with someone on the same Wi-Fi. For everything else it needs a connection."),
     ],
 }

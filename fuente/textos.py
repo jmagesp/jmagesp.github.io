@@ -478,6 +478,6 @@ PREGUNTAS = [
      ("How do I install ChatMule on Linux?", f"Download the .deb, open a terminal in its folder and type: sudo apt install ./{DEB}. It needs 64-bit Ubuntu 24.04 or later. On video calls, Linux doesn’t send your camera picture yet.")),
     (("¿Qué datos recogen los juegos?", "Los de la clasificación mundial: tu nombre, tu país y tus puntos. En Eaglebolt solo entras si quieres. En Modo Avión y Viajes viene encendida: te lo dice al empezar y la quitas en los ajustes. No hay cuentas ni rastreo."),
      ("What data do the games collect?", "What the world leaderboard needs: your name, your country and your scores. In Eaglebolt you only join if you want to. In Airplane Mode & Travel it’s on from the start: the game tells you so and you can turn it off in the settings. There are no accounts and no tracking.")),
-    (("¿ChatMule es anónimo?", "No del todo. Los mensajes van cifrados y el servidor no puede leerlos, pero sí guarda datos como el nombre que te pones y tus direcciones IP. Y cuando os conectáis directamente, la otra persona puede ver tu dirección IP."),
-     ("Is ChatMule anonymous?", "Not entirely. Messages are encrypted and the server can’t read them, but it does keep data such as the name you choose and your IP addresses. And when you connect directly, the other person can see your IP address.")),
+    (("¿ChatMule es anónimo?", "No del todo. Los mensajes van cifrados y el servidor no puede leerlos, pero sí guarda datos como el nombre que te pones y tus direcciones IP."),
+     ("Is ChatMule anonymous?", "Not entirely. Messages are encrypted and the server can’t read them, but it does keep data such as the name you choose and your IP addresses.")),
 ]
