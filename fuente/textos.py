@@ -106,6 +106,7 @@ ES = {
     "cm_video_b": "Ver el vídeo", "cm_video_d": "Un minuto, con música", "cm_video_t": "Vídeo", "cm_video_archivo": "video/chatmule-es.mp4",
     "cm_nota": "Las personas, los mensajes y los archivos del vídeo y de las capturas son inventados.",
     "cm_priv_t": "Privacidad de ChatMule", "l_cm_priv": "chatmule/privacidad/#es",
+    "cm_manual": "Manual", "l_cm_manual": "chatmule/manual/#es",
     "ld_cm": "Mensajería privada de equipo a equipo, sin teléfono ni cuenta: chats, grupos, videollamadas, notas de voz y archivos cifrados de extremo a extremo.",
 
     # Ayuda
@@ -218,6 +219,7 @@ EN = {
     "cm_video_b": "Watch the video", "cm_video_d": "One minute, with music", "cm_video_t": "Video", "cm_video_archivo": "video/chatmule-en.mp4",
     "cm_nota": "The people, messages and files in the video and screenshots are made up.",
     "cm_priv_t": "ChatMule privacy", "l_cm_priv": "../chatmule/privacidad/#en",
+    "cm_manual": "Manual", "l_cm_manual": "../chatmule/manual/#en",
     "ld_cm": "Private messaging from device to device, with no phone number and no account: chats, groups, video calls, voice notes and files, end-to-end encrypted.",
 
     # Ayuda

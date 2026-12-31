@@ -1,0 +1,599 @@
+<!doctype html>
+<!--
+  El manual de ChatMule para la web, en español y en inglés, al día con la 1.3.4.
+  Cuando ChatMule salga en Android hay que cambiar «Instalarlo» y la nota del principio.
+-->
+<html data-de="cm" lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatMule — Manual · User guide</title>
+<meta name="description" content="Cómo se usa ChatMule: instalarlo, añadir contactos, chats, archivos, videollamadas, grupos, carpetas compartidas, privacidad y copias de seguridad.">
+<link rel="canonical" href="https://jmagesp.github.io/chatmule/manual/">
+<meta name="theme-color" content="#231f20">
+<link rel="icon" href="../../img/cm-icono.webp">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Manuales, privacidad y soporte: los colores y las letras de la web. Sale de fuente/paginas/paginas.css */
+@font-face { font-family: Anybody; src: url(../../letras/anybody.woff2) format("woff2"); font-weight: 700; font-stretch: 75% 105%; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
+[data-de=ma], .de-ma { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm], .de-cm { --acento: #a84518; --hondo: #7f3110; }
+[data-de=web] { --acento: #231f20; --hondo: #453d3f; } .de-eb { --acento: #b3261e; --hondo: #8c1a14; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+h1, h2 { font-family: Anybody, "Arial Black", Arial, sans-serif; font-weight: 700; font-stretch: 96%; line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; }
+[lang=ar] :is(h1, h2), [lang=hi] :is(h1, h2), [lang=bn] :is(h1, h2), [lang=ru] :is(h1, h2), [lang=zh-CN] :is(h1, h2) { font-family: Inter, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.3; letter-spacing: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { color: var(--hondo); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tinta); border-radius: 4px; }
+
+/* Arriba: volver al juego o a la app, y el idioma */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem var(--margen); background: var(--tinta); color: #fff; border-bottom: 3px solid var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.9rem; padding: .3rem 1rem .3rem .4rem; border-radius: .45rem; background: #fff; color: var(--tinta); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s; }
+.volver:hover { background: var(--oro); color: var(--tinta); }
+.volver img { flex: none; width: 2.2rem; height: 2.2rem; border-radius: .4rem; }
+.volver svg, .boton svg { flex: none; width: 1rem; height: 1rem; transition: translate .2s; }
+.volver:hover svg, .boton:hover svg { translate: -.2rem 0; }
+.idiomas { display: flex; flex: none; }
+.idiomas a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: #cfc7c4; font-size: .94rem; font-weight: 600; text-decoration: none; border-radius: .35rem; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; box-shadow: inset 0 -3px 0 var(--oro); border-radius: 0; }
+.idiomas.muchos { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .3rem var(--margen); background: var(--niebla); border-bottom: 1px solid var(--linea); }
+.muchos a { padding: 0 .7rem; color: var(--gris); }
+.muchos a:hover, .muchos a[aria-current] { color: var(--tinta); }
+.muchos a[aria-current] { box-shadow: inset 0 -3px 0 var(--acento); }
+
+/* El texto */
+main { max-width: 50rem; margin: 0 auto; padding: 0 var(--margen) 3rem; }
+.idioma { padding-top: 2.6rem; }
+.js .idioma:not(.visible) { display: none; }
+.idioma + .idioma { margin-top: 3rem; border-top: 1px solid var(--linea); }
+.js .idioma.visible { margin-top: 0; border-top: 0; scroll-margin-top: 100vh; } /* #es o #en no tapan la barra de idiomas */
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.9rem); }
+h2 { margin: 2.7rem 0 .6rem; padding-left: .85rem; border-left: 5px solid var(--acento); font-size: 1.4rem; font-stretch: 100%; }
+[dir=rtl] h2 { padding: 0 .85rem 0 0; border-left: 0; border-right: 5px solid var(--acento); }
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+p, li { margin: .5rem 0; }
+ul, ol { padding-left: 1.4rem; } [dir=rtl] :is(ul, ol) { padding: 0 1.4rem 0 0; }
+li::marker { color: var(--acento); }
+.fecha, .eyebrow { margin: .5rem 0 0; color: var(--gris); font-size: .96rem; }
+h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
+.resumen, .box, .nota { margin: 1.4rem 0; padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+:is(.resumen, .box, .nota) > :first-child { margin-top: 0; } :is(.resumen, .box, .nota) > :last-child { margin-bottom: 0; }
+.indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
+.indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Soporte: a qué producto se salta */
+.saltos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.saltos li { margin: 0; } .saltos a { display: grid; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: .45rem; background: var(--niebla); color: var(--tinta); font-weight: 600; text-decoration: none; } .saltos a:hover { background: #ebe4e1; }
+
+/* Cabecera del manual, con una escena del juego */
+.cabeza { margin-bottom: 1.6rem; }
+.cabeza::before { content: ""; display: block; aspect-ratio: 1500/560; margin-bottom: 1.4rem; border-radius: .6rem; background: #e79a78 url(../../img/eb-manual.webp) 50% / cover; }
+.cabeza .fecha { margin: .5rem 0 0; }
+
+/* Botones y accesos */
+.boton, .accesos a { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.2rem; border-radius: .45rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s; }
+.boton, .accesos a.oro { background: var(--acento); color: #fff; }
+.boton:hover, .accesos a.oro:hover { background: var(--hondo); color: #fff; }
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0; }
+.accesos a:not(.oro) { color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f8582; } .accesos a:not(.oro):hover { background: var(--niebla); }
+.fin { margin: 3rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linea); }
+[dir=rtl] .boton svg, .volver:has([lang=ar]:not([hidden])) svg { rotate: 180deg; }
+.clasif { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: .5rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3234; color: #fff; }
+.clasif svg { flex: none; width: 2.3rem; height: 2.3rem; } .clasif .texto { flex: 1; } .clasif b, .clasif small { display: block; }
+.clasif small { color: #ddd5d2; font-size: .92rem; line-height: 1.45; } .clasif .flecha { flex: none; color: var(--oro); font-size: 1.3rem; }
+
+/* Tablas y teclas */
+.tabla, .scroll { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--linea); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th, tr > th:only-child, .tabla th { background: var(--niebla); font-weight: 600; } tbody th { font-weight: 600; }
+tr:last-child > * { border-bottom: 0; } thead tr:last-child > * { border-bottom: 1px solid var(--linea); }
+kbd { padding: .12rem .42rem; border-radius: .3rem; background: var(--niebla); box-shadow: inset 0 0 0 1px #c9c0bc, 0 2px 0 #c9c0bc; font: 600 .84rem/1.4 Inter, sans-serif; white-space: nowrap; }
+
+footer { max-width: 50rem; margin: 0 auto; padding: 1.4rem var(--margen) max(2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); color: var(--gris); font-size: .94rem; text-align: center; }
+main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: .4rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; } .idioma { padding-top: 1.7rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+  .cabecera { gap: .4rem; min-height: 3.7rem; padding: .4rem var(--margen); } .volver { padding-right: .75rem; font-size: .94rem; }
+  ol.indice { columns: 1; }
+  /* La tabla de ChatMule: cada fila es una ficha, nada que desplazar a los lados */
+  .scroll :is(table, tbody, tr, tbody th, td) { display: block; width: auto; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tr { padding: .75rem .9rem; border-bottom: 1px solid var(--linea); } .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll :is(tbody th, td) { padding: 0; border: 0; background: none; } .scroll td { margin-top: .3rem; color: var(--gris); }
+  .scroll td::before { content: attr(data-t) ": "; color: var(--tinta); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media print { .cabecera, .idiomas, .fin, .accesos { display: none; } }
+</style>
+<style>
+/* Las capturas, solo en este manual */
+figure { margin: 1.3rem 0; }
+figure a { display: block; border-radius: .5rem; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: .5rem; }
+figcaption { margin-top: .5rem; color: var(--gris); font-size: .94rem; line-height: 1.45; }
+.estrecha { max-width: 34rem; }
+.moviles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.moviles figcaption { grid-column: 1 / -1; margin-top: 0; }
+code { display: inline-block; max-width: 100%; padding: .15rem .5rem; overflow-x: auto; border-radius: .3rem; background: var(--niebla); font: .94rem/1.5 Consolas, "Cascadia Mono", monospace; white-space: nowrap; vertical-align: bottom; }
+.volver, .idiomas a { white-space: nowrap; }
+@media print { figure, .nota { break-inside: avoid; } h2, h3 { break-after: avoid; } figure img { max-width: 70%; } .moviles img { max-width: 100%; } }
+</style>
+</head>
+<body>
+<header class="cabecera"><a class="volver" href="../../#chatmule"><img src="../../img/cm-icono.webp" alt="" width="36" height="36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="es" lang="es">Volver a ChatMule</span><span data-l="en" lang="en" hidden>Back to ChatMule</span></a><nav class="idiomas" aria-label="Idioma / Language"><a href="#es" lang="es" hreflang="es" aria-label="Español">ES</a><a href="#en" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+<main>
+
+<!-- ============================== ESPAÑOL ============================== -->
+<section class="idioma" id="es" lang="es">
+  <h1>ChatMule: manual</h1>
+  <p class="fecha">Versión 1.3.4 · diciembre de 2026</p>
+  <p><b>ChatMule</b> sirve para hablar y pasar archivos de un equipo a otro, sin dar el teléfono ni el correo. Cada persona tiene un número propio y decide quién puede escribirle. Los mensajes, los archivos y las videollamadas van cifrados.</p>
+  <div class="accesos">
+    <a class="oro" href="https://apps.microsoft.com/detail/9mzz3zhjxs3d" target="_blank" rel="noopener">Microsoft Store</a>
+    <a class="oro" href="../../apps/chatmule/#linux">Linux (.deb)</a>
+    <a href="../../soporte/#es-chatmule">Ayuda</a>
+  </div>
+  <figure><a href="../../img/cm-chat-es-1440.webp"><img src="../../img/cm-chat-es-1440.webp" srcset="../../img/cm-chat-es-720.webp 720w, ../../img/cm-chat-es-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="La ventana de ChatMule: a la izquierda, la lista de chats; a la derecha, una conversación con un archivo y una nota de voz"></a><figcaption>En el ordenador se ven a la vez la lista de chats y la conversación. Las personas y los mensajes de las capturas son inventados; toca una para verla en grande.</figcaption></figure>
+  <p class="nota">La versión para Android saldrá próximamente. Lo que cambia en el móvil ya está explicado, y se indica con «en el móvil».</p>
+
+  <h2 id="es-indice">Índice</h2>
+  <ol class="indice">
+    <li><a href="#es-instalar">Instalarlo</a></li>
+    <li><a href="#es-empezar">Primeros pasos</a></li>
+    <li><a href="#es-contactos">Añadir un contacto</a></li>
+    <li><a href="#es-chats">Los chats</a></li>
+    <li><a href="#es-archivos">Enviar archivos</a></li>
+    <li><a href="#es-notas">Notas de voz y de vídeo</a></li>
+    <li><a href="#es-llamadas">Videollamadas</a></li>
+    <li><a href="#es-estado">Decir cómo estás</a></li>
+    <li><a href="#es-grupos">Grupos</a></li>
+    <li><a href="#es-carpetas">Carpetas compartidas</a></li>
+    <li><a href="#es-bloquear">Bloquear y denunciar</a></li>
+    <li><a href="#es-seguridad">Contraseña y privacidad</a></li>
+    <li><a href="#es-copia">Copia de seguridad</a></li>
+    <li><a href="#es-aspecto">Aspecto, idioma y avisos</a></li>
+    <li><a href="#es-p2p">La red P2P</a></li>
+    <li><a href="#es-problemas">Si algo no va</a></li>
+  </ol>
+
+  <h2 id="es-instalar">Instalarlo</h2>
+  <h3>En Windows 10 y 11</h3>
+  <p>Busca «ChatMule» en la <a href="https://apps.microsoft.com/detail/9mzz3zhjxs3d" target="_blank" rel="noopener">Microsoft Store</a> y pulsa <b>Obtener</b>. Se actualiza solo, como las demás aplicaciones de la tienda. La primera vez te enseña las condiciones de uso; pulsa <b>Aceptar y continuar</b>.</p>
+  <h3>En Linux</h3>
+  <p>Hace falta Ubuntu 24.04 o posterior, de 64 bits.</p>
+  <ol>
+    <li>Descarga el paquete .deb desde <a href="../../apps/chatmule/#linux">la página de ChatMule</a>.</li>
+    <li>Abre la terminal en la carpeta donde se ha guardado.</li>
+    <li>Escribe esta orden: <code tabindex="0">sudo apt install ./chatmule_*.deb</code></li>
+  </ol>
+  <p>ChatMule aparece después en el menú de aplicaciones. Para actualizarlo, descarga el paquete nuevo y repite los pasos: tus chats se conservan.</p>
+
+  <h2 id="es-empezar">Primeros pasos</h2>
+  <p>ChatMule no pide teléfono, correo ni contraseña. Al abrirlo ya tienes un <b>número de ChatMule</b>, de 16 letras y cifras.</p>
+  <ol>
+    <li>Entra en <b>Contactos</b>.</li>
+    <li>Toca el lápiz y escribe tu apodo: es el nombre que verán los demás.</li>
+    <li>Pulsa <b>Copiar</b> (en el móvil, también <b>Compartir</b>) y dale tu número a quien quieras que te escriba.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-contactos-es.webp"><img src="../../img/manual/cm-contactos-es.webp" width="1650" height="950" alt="La pantalla Contactos, con el número propio arriba y la lista de contactos debajo" loading="lazy"></a><figcaption>Arriba, tu número. Debajo, tus contactos.</figcaption></figure>
+  <p class="nota">Cada equipo tiene su número. Si usas ChatMule en dos, son dos números distintos y cada uno tiene sus chats.</p>
+
+  <h2 id="es-contactos">Añadir un contacto</h2>
+  <ol>
+    <li>En <b>Contactos</b>, pulsa <b>Añadir un contacto</b>.</li>
+    <li>Escribe su número y pulsa <b>Enviar solicitud</b>.</li>
+    <li>Cuando la otra persona acepte, ya podéis escribiros.</li>
+  </ol>
+  <p>Si estáis en la misma Wi-Fi no hace falta el número. Abrid los dos esa ventana: cada uno sale en <b>Cerca de ti</b> y basta con tocar <b>Hablar</b>.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-anadir-es.webp"><img src="../../img/manual/cm-anadir-es.webp" width="930" height="956" alt="La ventana Añadir un contacto" loading="lazy"></a><figcaption>Aquí se escribe su número. El tuyo está debajo, para dárselo.</figcaption></figure>
+  <p>Cuando alguien te pide hablar, su solicitud sale en <b>Contactos</b> y en <b>Chats</b>. Nadie puede escribirte hasta que la aceptas.</p>
+
+  <h2 id="es-chats">Los chats</h2>
+  <figure class="moviles">
+    <a href="../../img/pantallas/m-chats-es.webp"><img src="../../img/pantallas/m-chats-es.webp" width="512" height="850" alt="La lista de chats en el móvil" loading="lazy"></a>
+    <a href="../../img/pantallas/m-chat-es.webp"><img src="../../img/pantallas/m-chat-es.webp" width="512" height="850" alt="Una conversación en el móvil" loading="lazy"></a>
+    <a href="../../img/pantallas/m-grupo-es.webp"><img src="../../img/pantallas/m-grupo-es.webp" width="512" height="850" alt="Un grupo en el móvil, con los colores oscuros" loading="lazy"></a>
+    <figcaption>En el móvil, la lista y la conversación van en pantallas separadas.</figcaption>
+  </figure>
+  <h3>Saber si ha llegado</h3>
+  <p>Junto a la hora de cada mensaje tuyo hay un dibujo:</p>
+  <ul>
+    <li><b>Un reloj</b>: está esperando para salir.</li>
+    <li><b>Un sobre</b>: le llegará cuando se conecte. Espera hasta 30 días.</li>
+    <li><b>Dos marcas</b>: le ha llegado.</li>
+    <li><b>Dos marcas en color</b>: lo ha leído.</li>
+  </ul>
+  <h3>Con un mensaje</h3>
+  <p>Tócalo, o haz clic con el botón derecho, para reaccionar, responder, copiar, reenviar, editar o eliminar. Al eliminarlo eliges <b>Eliminar solo aquí</b> o <b>Eliminar para todos</b>. No hay plazo para hacerlo.</p>
+  <h3>Con un chat</h3>
+  <p>Los tres puntos de arriba abren el menú. Desde ahí puedes cambiar el nombre con el que ves a esa persona, fijar el chat arriba, silenciarlo, archivarlo, vaciarlo o eliminarlo.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-menu-es.webp"><img src="../../img/manual/cm-menu-es.webp" width="1018" height="840" alt="El menú de un chat, abierto" loading="lazy"></a><figcaption>Todo lo que se puede hacer con un chat.</figcaption></figure>
+  <h3>Mensajes temporales</h3>
+  <p>En el mismo menú, <b>Mensajes temporales</b>. Eliges un tiempo, de 5 minutos a 4 semanas, y los mensajes nuevos se borran solos: en tu equipo, contando desde que los envías; en el de la otra persona, desde que los lee.</p>
+  <h3>Mensajes guardados</h3>
+  <p>Pulsa <b>+</b> y elige <b>Mensajes guardados</b>. Es un chat contigo, para apuntar cosas. No sale de tu equipo.</p>
+
+  <h2 id="es-archivos">Enviar archivos</h2>
+  <p>El <b>clip</b> envía archivos de cualquier tamaño tal como son: las fotos y los vídeos no pierden calidad. Puedes añadir un comentario.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-enviar-es.webp"><img src="../../img/manual/cm-enviar-es.webp" width="930" height="580" alt="La ventana para confirmar el envío de un archivo" loading="lazy"></a><figcaption>Antes de enviarlo ves qué es y a quién va.</figcaption></figure>
+  <ul>
+    <li>El archivo sale de tu equipo, así que <b>deja ChatMule abierto</b> hasta que la otra persona lo tenga.</li>
+    <li>Los de hasta 16 MB se descargan solos al recibirlos. Se cambia en <b>Ajustes → Conexión directa</b>.</li>
+    <li>Con <b>Retirar</b>, quien aún no lo haya descargado ya no podrá hacerlo. Quien ya lo tenga conserva su copia.</li>
+    <li>En el ordenador, lo que recibes se guarda en la carpeta <b>Descargas → ChatMule</b>. En el móvil, dentro de ChatMule. Desde el chat puedes abrirlo.</li>
+  </ul>
+
+  <h2 id="es-notas">Notas de voz y de vídeo</h2>
+  <p>El <b>micrófono</b> que hay junto al mensaje graba tu voz: la papelera la descarta y la flecha la envía. La <b>cámara</b> de al lado graba un vídeo de hasta un minuto, que puedes ver antes de enviarlo.</p>
+
+  <h2 id="es-llamadas">Videollamadas</h2>
+  <p>Abre el chat de un contacto y toca la <b>cámara</b> de arriba. Tenéis que estar conectados los dos. A la otra persona le suena, y puede contestar o rechazar.</p>
+  <figure><a href="../../img/cm-video-es-1440.webp"><img src="../../img/cm-video-es-1440.webp" srcset="../../img/cm-video-es-720.webp 720w, ../../img/cm-video-es-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="Una videollamada entre dos personas dibujadas" loading="lazy"></a><figcaption>Abajo están el micrófono, la cámara, el cambio de cámara y el botón de colgar.</figcaption></figure>
+  <ul>
+    <li>Va cifrada de un equipo a otro y no se graba.</li>
+    <li>En el ordenador se oye mejor con auriculares.</li>
+    <li>En el móvil, si sales de ChatMule la llamada queda en pausa: ni te ven ni te oyen hasta que vuelves.</li>
+    <li>En Linux todavía no se puede usar tu cámara. Ves y oyes a la otra persona, y ella te oye a ti.</li>
+  </ul>
+
+  <h2 id="es-estado">Decir cómo estás</h2>
+  <p>El logo de cada contacto lleva un dibujo pequeño que dice cómo está: disponible, ocupado, ausente, trabajando, conduciendo, comiendo, durmiendo, de vacaciones o desconectado.</p>
+  <p>Para cambiar el tuyo, toca el círculo que hay junto al buscador de los chats. Con <b>Ocupado</b>, <b>Conduciendo</b> y <b>Durmiendo</b> no te suenan los avisos ni las llamadas, y a quien te escribe le sale que no quieres que te molesten.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-estado-es.webp"><img src="../../img/manual/cm-estado-es.webp" width="900" height="840" alt="La lista de estados, abierta" loading="lazy"></a><figcaption>Lo ven solo tus contactos.</figcaption></figure>
+
+  <h2 id="es-grupos">Grupos</h2>
+  <p>En <b>Chats</b>, pulsa <b>+</b> y elige <b>Nuevo grupo</b>. Pon un nombre y elige a los miembros: hasta 20 personas, contándote a ti. Solo quien crea el grupo puede cambiar el nombre y los miembros.</p>
+  <figure><a href="../../img/cm-grupo-es-1440.webp"><img src="../../img/cm-grupo-es-1440.webp" srcset="../../img/cm-grupo-es-720.webp 720w, ../../img/cm-grupo-es-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="Un grupo que organiza una excursión, con los colores oscuros" loading="lazy"></a><figcaption>Cada mensaje lleva el nombre de quien lo escribe.</figcaption></figure>
+  <p class="nota">Dos personas del mismo grupo que no se tienen como contacto no se leen entre ellas. ChatMule lo avisa: basta con que se añadan.</p>
+
+  <h2 id="es-carpetas">Carpetas compartidas</h2>
+  <p>En vez de mandar archivos uno a uno, puedes dejar una carpeta a la vista de quien elijas. Podrá mirar lo que hay y descargarlo cuando quiera, pero no cambiar ni borrar nada.</p>
+  <ol>
+    <li>Ve a <b>Ajustes → Carpetas compartidas</b> y pulsa <b>Compartir una carpeta</b>.</li>
+    <li>Elige la carpeta y marca los contactos y los grupos que pueden verla.</li>
+  </ol>
+  <p>Para ver las de otra persona, abre su chat y, en el menú, <b>Carpetas compartidas</b>. Tenéis que estar conectados los dos.</p>
+  <figure><a href="../../img/cm-carpetas-es-1440.webp"><img src="../../img/cm-carpetas-es-1440.webp" srcset="../../img/cm-carpetas-es-720.webp 720w, ../../img/cm-carpetas-es-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="La carpeta que comparte un contacto, con sus archivos" loading="lazy"></a><figcaption>La carpeta de un contacto: se descarga entera o archivo a archivo.</figcaption></figure>
+  <p class="nota">Se ve todo lo que haya en la carpeta, también en las de dentro y lo que metas después. Comparte una que uses solo para eso.</p>
+
+  <h2 id="es-bloquear">Bloquear y denunciar</h2>
+  <h3>Bloquear</h3>
+  <p>En <b>Contactos</b>, abre los tres puntos de esa persona, elige <b>Eliminar contacto</b> y marca <b>Bloquear</b>. No podrá escribirte ni volver a pedirte hablar. Si cambias de idea, añádela tú con su número.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-bloquear-es.webp"><img src="../../img/manual/cm-bloquear-es.webp" width="930" height="440" alt="La ventana para eliminar y bloquear un contacto" loading="lazy"></a><figcaption>Eliminar y bloquear a la vez.</figcaption></figure>
+  <h3>Denunciar</h3>
+  <p>En el menú del chat, <b>Denunciar</b>. Elige el motivo y, si quieres, cuenta qué ha pasado y adjunta la conversación para que se pueda revisar. A la otra persona no se le avisa. Si alguien está en peligro, llama antes a la policía.</p>
+
+  <h2 id="es-seguridad">Contraseña y privacidad</h2>
+  <p>Está todo en <b>Ajustes → Seguridad</b>.</p>
+  <figure><a href="../../img/manual/cm-seguridad-es.webp"><img src="../../img/manual/cm-seguridad-es.webp" width="1650" height="700" alt="Los ajustes de seguridad" loading="lazy"></a></figure>
+  <ul>
+    <li><b>Contraseña de la app.</b> ChatMule la pide al abrirse y después de un rato sin usarlo. <b>Si la olvidas, nadie puede recuperarla</b> y no podrás abrir tus chats.</li>
+    <li><b>Confirmar la lectura</b> y <b>Enseñar que estoy escribiendo.</b> Si los quitas, tampoco ves los de los demás.</li>
+    <li><b>Avisos discretos.</b> Dicen que hay un mensaje nuevo, pero no de quién es ni qué pone.</li>
+    <li><b>Impedir las capturas de pantalla</b>, en el móvil.</li>
+  </ul>
+  <p>Para estar seguro de que un contacto es quien dice ser, abre su menú y elige <b>Comprobar identidad</b>: los dos tenéis que ver lo mismo.</p>
+
+  <h2 id="es-copia">Copia de seguridad y cambio de equipo</h2>
+  <p>Tus chats se guardan en tu equipo. Si se rompe o se pierde, se pierden con él, así que guarda una copia de vez en cuando.</p>
+  <ol>
+    <li>Ve a <b>Ajustes → Copia de seguridad</b>.</li>
+    <li>Escribe dos veces una contraseña de al menos 8 caracteres y pulsa <b>Guardar copia</b>. Apúntala: sin ella nadie puede abrir la copia.</li>
+    <li>Guarda el archivo fuera del equipo, por ejemplo en una memoria USB o en la nube. Va cifrado.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-copia-es.webp"><img src="../../img/manual/cm-copia-es.webp" width="1650" height="1030" alt="Los ajustes de la copia de seguridad" loading="lazy"></a><figcaption>Guardar una copia, las copias automáticas y recuperar una.</figcaption></figure>
+  <p>La copia lleva tu número, tus contactos, tus grupos y tus mensajes. No lleva los archivos ni las fotos.</p>
+  <p class="nota"><b>Antes de desinstalar ChatMule en Windows, guarda una copia.</b> Al quitar una aplicación de la Microsoft Store, Windows borra también sus datos: tus chats y tu número.</p>
+  <h3>Que se haga sola</h3>
+  <p>Activa <b>Copias automáticas</b> y elige cada cuánto, una contraseña y la carpeta. Se hacen mientras ChatMule está abierto y quedan las tres últimas.</p>
+  <h3>Pasarte a otro equipo</h3>
+  <p>Abre ChatMule en el equipo nuevo, pulsa <b>¿Ya usabas ChatMule? Recupera tu copia</b> y elige el archivo. Después deja de usarlo en el de antes: con el mismo número en dos sitios, hay mensajes que no llegan.</p>
+
+  <h2 id="es-aspecto">Aspecto, idioma y avisos</h2>
+  <figure><a href="../../img/cm-aspecto-es-1440.webp"><img src="../../img/cm-aspecto-es-1440.webp" srcset="../../img/cm-aspecto-es-720.webp 720w, ../../img/cm-aspecto-es-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="Los ajustes para personalizar la app, en oscuro y con el color violeta" loading="lazy"></a><figcaption>Ajustes → Personalizar APP. Lo que tocas se ve arriba en el acto.</figcaption></figure>
+  <ul>
+    <li><b>Personalizar APP:</b> modo claro u oscuro, siete colores, la forma de las burbujas, el fondo, el tamaño del texto y tus reacciones.</li>
+    <li><b>Idioma:</b> hay 46.</li>
+    <li><b>Configuración:</b> si Intro envía el mensaje, los avisos y las horas de silencio.</li>
+    <li><b>En el ordenador</b>, <b>Seguir abierto al cerrar la ventana</b>: ChatMule se queda junto al reloj y te avisa de los mensajes. Se cierra del todo desde su icono.</li>
+    <li><b>En el móvil</b>, <b>Recibir con la app cerrada</b>.</li>
+  </ul>
+
+  <h2 id="es-p2p">La red P2P</h2>
+  <p>Es una parte opcional y separada de los chats. Sirve para buscar, descargar y compartir archivos con mucha gente.</p>
+  <ol>
+    <li>Entra en <b>Red P2P</b> y pulsa <b>Conectar</b>.</li>
+    <li>En <b>Buscar</b>, escribe lo que quieres encontrar. Puedes elegir el tipo de archivo.</li>
+    <li>Toca la flecha de un resultado para descargarlo. En <b>Descargas</b> ves cómo va, y puedes pausarlo.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-red-es.webp"><img src="../../img/manual/cm-red-es.webp" width="1800" height="1030" alt="El buscador de la red P2P, con cinco resultados" loading="lazy"></a><figcaption>El buscador. Los archivos de la captura son inventados.</figcaption></figure>
+  <ul>
+    <li>A diferencia de los chats, lo que compartes aquí lo puede ver y descargar cualquiera.</li>
+    <li>Descarga y comparte solo lo que tengas derecho a compartir.</li>
+    <li>Si no la usas, quítala en <b>Ajustes → Configuración → Red P2P</b>: ChatMule se queda solo con los mensajes.</li>
+  </ul>
+  <h3>Manejar el PC desde el móvil</h3>
+  <p>Con la app de Android podrás ver y añadir descargas en tu PC. Tus chats no se ven.</p>
+  <ol>
+    <li>En el PC, ve a <b>Ajustes → Servidor para el móvil</b> y activa <b>Permitir el control remoto</b>. Verás un número y una contraseña.</li>
+    <li>En el móvil, ve a <b>Red P2P → Mi PC remoto</b> y escríbelos.</li>
+  </ol>
+
+  <h2 id="es-problemas">Si algo no va</h2>
+  <h3>Un contacto sale siempre desconectado</h3>
+  <p>Comprobad los dos que tenéis encendidas <b>Conexión directa</b> y <b>Usar el servidor ChatMule</b>, en Ajustes → Conexión directa.</p>
+  <h3>No encuentra el número que escribo</h3>
+  <p>La otra persona tiene que tener ChatMule abierto y encendido <b>Aceptar solicitudes de contacto</b>. La solicitud sigue ahí y se entrega cuando se pueda.</p>
+  <h3>Un archivo no llega</h3>
+  <p>Quien lo envía tiene que seguir conectado. Los de más de 100 MB pueden tener que esperar a que estéis los dos en la misma Wi-Fi.</p>
+  <h3>No funciona el micrófono o la cámara</h3>
+  <p>Mira que ningún otro programa los esté usando y que el sistema deje a ChatMule usarlos. En Windows está en <b>Configuración → Privacidad y seguridad</b>.</p>
+  <h3>Windows pregunta por el cortafuegos</h3>
+  <p>Permítelo en redes privadas: así os encontráis cuando estáis en la misma Wi-Fi.</p>
+  <h3>En el móvil, los mensajes llegan tarde</h3>
+  <p>En Ajustes → Configuración, enciende <b>Recibir con la app cerrada</b> y, en <b>Ajustes de batería</b>, quita las restricciones.</p>
+  <h3>He olvidado la contraseña de la app</h3>
+  <p>No se puede recuperar. Si tienes una copia de seguridad, instala ChatMule de cero y recupérala.</p>
+  <h3>No sé qué versión tengo</h3>
+  <p>Está en <b>Ajustes</b>, al final de la lista: <b>Versión instalada</b>. Ahí mismo, <b>Web y manual</b> abre esta web.</p>
+  <p>¿Sigue sin ir? Escríbenos desde la <a href="../../soporte/#es-chatmule">página de ayuda</a>.</p>
+  <p class="fin"><a class="boton" href="../../#chatmule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a ChatMule</a></p>
+</section>
+
+<!-- ============================== ENGLISH ============================== -->
+<section class="idioma" id="en" lang="en">
+  <h1>ChatMule: user guide</h1>
+  <p class="fecha">Version 1.3.4 · December 2026</p>
+  <p><b>ChatMule</b> is for talking and passing files from one device to another, without giving out your phone number or email. Each person has a number of their own and decides who can write to them. Messages, files and video calls are encrypted.</p>
+  <div class="accesos">
+    <a class="oro" href="https://apps.microsoft.com/detail/9mzz3zhjxs3d" target="_blank" rel="noopener">Microsoft Store</a>
+    <a class="oro" href="../../en/apps/chatmule/#linux">Linux (.deb)</a>
+    <a href="../../soporte/#en-chatmule">Help</a>
+  </div>
+  <figure><a href="../../img/cm-chat-en-1440.webp"><img src="../../img/cm-chat-en-1440.webp" srcset="../../img/cm-chat-en-720.webp 720w, ../../img/cm-chat-en-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="The ChatMule window: the chat list on the left and, on the right, a conversation with a file and a voice note"></a><figcaption>On a computer you see the chat list and the conversation at the same time. The people and messages in the screenshots are made up; tap one to see it full size.</figcaption></figure>
+  <p class="nota">The Android version is coming soon. What changes on phones is already explained here, marked with “on phones”.</p>
+
+  <h2 id="en-indice">Contents</h2>
+  <ol class="indice">
+    <li><a href="#en-instalar">Installing it</a></li>
+    <li><a href="#en-empezar">Getting started</a></li>
+    <li><a href="#en-contactos">Adding a contact</a></li>
+    <li><a href="#en-chats">Chats</a></li>
+    <li><a href="#en-archivos">Sending files</a></li>
+    <li><a href="#en-notas">Voice and video notes</a></li>
+    <li><a href="#en-llamadas">Video calls</a></li>
+    <li><a href="#en-estado">Saying how you are</a></li>
+    <li><a href="#en-grupos">Groups</a></li>
+    <li><a href="#en-carpetas">Shared folders</a></li>
+    <li><a href="#en-bloquear">Blocking and reporting</a></li>
+    <li><a href="#en-seguridad">Password and privacy</a></li>
+    <li><a href="#en-copia">Backup</a></li>
+    <li><a href="#en-aspecto">Look, language, notifications</a></li>
+    <li><a href="#en-p2p">The P2P network</a></li>
+    <li><a href="#en-problemas">If something goes wrong</a></li>
+  </ol>
+
+  <h2 id="en-instalar">Installing it</h2>
+  <h3>On Windows 10 and 11</h3>
+  <p>Search for “ChatMule” in the <a href="https://apps.microsoft.com/detail/9mzz3zhjxs3d" target="_blank" rel="noopener">Microsoft Store</a> and press <b>Get</b>. It updates by itself, like any other Store app. The first time, it shows you the terms of use; press <b>Accept and continue</b>.</p>
+  <h3>On Linux</h3>
+  <p>You need 64-bit Ubuntu 24.04 or later.</p>
+  <ol>
+    <li>Download the .deb package from <a href="../../en/apps/chatmule/#linux">the ChatMule page</a>.</li>
+    <li>Open a terminal in the folder where it was saved.</li>
+    <li>Type this command: <code tabindex="0">sudo apt install ./chatmule_*.deb</code></li>
+  </ol>
+  <p>ChatMule then appears in the applications menu. To update it, download the new package and repeat the steps: your chats are kept.</p>
+
+  <h2 id="en-empezar">Getting started</h2>
+  <p>ChatMule does not ask for a phone number, an email or a password. As soon as you open it you have a <b>ChatMule number</b>, made of 16 letters and digits.</p>
+  <ol>
+    <li>Go to <b>Contacts</b>.</li>
+    <li>Tap the pencil and type your nickname: it is the name others will see.</li>
+    <li>Press <b>Copy</b> (on phones, also <b>Share</b>) and give your number to anyone you want to hear from.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-contactos-en.webp"><img src="../../img/manual/cm-contactos-en.webp" width="1650" height="950" alt="The Contacts screen, with your own number at the top and the list of contacts below" loading="lazy"></a><figcaption>Your number is at the top. Your contacts are below.</figcaption></figure>
+  <p class="nota">Each device has its own number. If you use ChatMule on two, they are two different numbers and each one has its own chats.</p>
+
+  <h2 id="en-contactos">Adding a contact</h2>
+  <ol>
+    <li>In <b>Contacts</b>, press <b>Add a contact</b>.</li>
+    <li>Type their number and press <b>Send request</b>.</li>
+    <li>Once the other person accepts, you can write to each other.</li>
+  </ol>
+  <p>If you are on the same Wi-Fi you do not need the number. Both of you open that window: each one appears under <b>Near you</b>, and tapping <b>Talk</b> is enough.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-anadir-en.webp"><img src="../../img/manual/cm-anadir-en.webp" width="930" height="956" alt="The Add a contact window" loading="lazy"></a><figcaption>Type their number here. Yours is below, ready to give them.</figcaption></figure>
+  <p>When someone asks to talk to you, their request appears in <b>Contacts</b> and in <b>Chats</b>. Nobody can write to you until you accept it.</p>
+
+  <h2 id="en-chats">Chats</h2>
+  <figure class="moviles">
+    <a href="../../img/pantallas/m-chats-en.webp"><img src="../../img/pantallas/m-chats-en.webp" width="512" height="850" alt="The chat list on a phone" loading="lazy"></a>
+    <a href="../../img/pantallas/m-chat-en.webp"><img src="../../img/pantallas/m-chat-en.webp" width="512" height="850" alt="A conversation on a phone" loading="lazy"></a>
+    <a href="../../img/pantallas/m-grupo-en.webp"><img src="../../img/pantallas/m-grupo-en.webp" width="512" height="850" alt="A group on a phone, in dark colors" loading="lazy"></a>
+    <figcaption>On phones, the list and the conversation are on separate screens.</figcaption>
+  </figure>
+  <h3>Knowing if it arrived</h3>
+  <p>Next to the time of each message you send there is a small picture:</p>
+  <ul>
+    <li><b>A clock</b>: it is waiting to go out.</li>
+    <li><b>An envelope</b>: they will get it when they connect. It waits for up to 30 days.</li>
+    <li><b>Two ticks</b>: it has arrived.</li>
+    <li><b>Two colored ticks</b>: it has been read.</li>
+  </ul>
+  <h3>With a message</h3>
+  <p>Tap it, or right-click it, to react, reply, copy, forward, edit or delete. When you delete it you choose <b>Delete only here</b> or <b>Delete for everyone</b>. There is no time limit.</p>
+  <h3>With a chat</h3>
+  <p>The three dots at the top open the menu. From there you can change the name you see for that person, pin the chat to the top, mute it, archive it, clear it or delete it.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-menu-en.webp"><img src="../../img/manual/cm-menu-en.webp" width="1018" height="840" alt="The menu of a chat, open" loading="lazy"></a><figcaption>Everything you can do with a chat.</figcaption></figure>
+  <h3>Disappearing messages</h3>
+  <p>In the same menu, <b>Disappearing messages</b>. You choose a time, from 5 minutes to 4 weeks, and new messages delete themselves: on your device, counting from when you send them; on the other person’s, from when they read them.</p>
+  <h3>Saved messages</h3>
+  <p>Press <b>+</b> and choose <b>Saved messages</b>. It is a chat with yourself, for jotting things down. It never leaves your device.</p>
+
+  <h2 id="en-archivos">Sending files</h2>
+  <p>The <b>paper clip</b> sends files of any size just as they are: photos and videos lose no quality. You can add a comment.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-enviar-en.webp"><img src="../../img/manual/cm-enviar-en.webp" width="930" height="580" alt="The window to confirm sending a file" loading="lazy"></a><figcaption>Before sending, you see what it is and who it is for.</figcaption></figure>
+  <ul>
+    <li>The file comes from your device, so <b>keep ChatMule open</b> until the other person has it.</li>
+    <li>Files of up to 16 MB download by themselves when they arrive. You can change this in <b>Settings → Direct connection</b>.</li>
+    <li>With <b>Take back</b>, anyone who has not downloaded it yet will no longer be able to. Those who already have it keep their copy.</li>
+    <li>On a computer, what you receive is saved in the folder <b>Downloads → ChatMule</b>. On phones, inside ChatMule. You can open it from the chat.</li>
+  </ul>
+
+  <h2 id="en-notas">Voice and video notes</h2>
+  <p>The <b>microphone</b> next to the message box records your voice: the bin discards it and the arrow sends it. The <b>camera</b> beside it records a video of up to one minute, which you can watch before sending.</p>
+
+  <h2 id="en-llamadas">Video calls</h2>
+  <p>Open a contact’s chat and tap the <b>camera</b> at the top. You both need to be connected. It rings on the other side, and they can answer or decline.</p>
+  <figure><a href="../../img/cm-video-en-1440.webp"><img src="../../img/cm-video-en-1440.webp" srcset="../../img/cm-video-en-720.webp 720w, ../../img/cm-video-en-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="A video call between two cartoon people" loading="lazy"></a><figcaption>At the bottom are the microphone, the camera, the camera switch and the button to hang up.</figcaption></figure>
+  <ul>
+    <li>It goes encrypted from one device to the other and is not recorded.</li>
+    <li>On a computer, headphones make it sound better.</li>
+    <li>On phones, if you leave ChatMule the call goes on hold: nobody sees or hears you until you come back.</li>
+    <li>On Linux your camera cannot be used yet. You see and hear the other person, and they hear you.</li>
+  </ul>
+
+  <h2 id="en-estado">Saying how you are</h2>
+  <p>Each contact’s logo carries a small picture that says how they are: available, busy, away, working, driving, eating, sleeping, on holiday or offline.</p>
+  <p>To change yours, tap the circle next to the chat search box. With <b>Busy</b>, <b>Driving</b> and <b>Sleeping</b>, your notifications and calls make no sound, and whoever writes to you is told that you do not want to be disturbed.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-estado-en.webp"><img src="../../img/manual/cm-estado-en.webp" width="900" height="840" alt="The list of statuses, open" loading="lazy"></a><figcaption>Only your contacts see it.</figcaption></figure>
+
+  <h2 id="en-grupos">Groups</h2>
+  <p>In <b>Chats</b>, press <b>+</b> and choose <b>New group</b>. Give it a name and choose the members: up to 20 people, including you. Only the person who creates the group can change its name and members.</p>
+  <figure><a href="../../img/cm-grupo-en-1440.webp"><img src="../../img/cm-grupo-en-1440.webp" srcset="../../img/cm-grupo-en-720.webp 720w, ../../img/cm-grupo-en-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="A group organizing a hike, in dark colors" loading="lazy"></a><figcaption>Each message carries the name of whoever wrote it.</figcaption></figure>
+  <p class="nota">Two people in the same group who are not contacts cannot read each other. ChatMule tells you: they just need to add each other.</p>
+
+  <h2 id="en-carpetas">Shared folders</h2>
+  <p>Instead of sending files one by one, you can leave a folder open to whoever you choose. They can look at what is there and download it whenever they like, but not change or delete anything.</p>
+  <ol>
+    <li>Go to <b>Settings → Shared folders</b> and press <b>Share a folder</b>.</li>
+    <li>Choose the folder and tick the contacts and groups that can see it.</li>
+  </ol>
+  <p>To see someone else’s, open their chat and, in the menu, <b>Shared folders</b>. You both need to be connected.</p>
+  <figure><a href="../../img/cm-carpetas-en-1440.webp"><img src="../../img/cm-carpetas-en-1440.webp" srcset="../../img/cm-carpetas-en-720.webp 720w, ../../img/cm-carpetas-en-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="The folder shared by a contact, with its files" loading="lazy"></a><figcaption>A contact’s folder: download all of it or file by file.</figcaption></figure>
+  <p class="nota">Everything in the folder can be seen, including the folders inside it and whatever you add later. Share one that you use only for that.</p>
+
+  <h2 id="en-bloquear">Blocking and reporting</h2>
+  <h3>Blocking</h3>
+  <p>In <b>Contacts</b>, open that person’s three dots, choose <b>Remove contact</b> and tick <b>Block</b>. They will not be able to write to you or ask to talk to you again. If you change your mind, add them yourself with their number.</p>
+  <figure class="estrecha"><a href="../../img/manual/cm-bloquear-en.webp"><img src="../../img/manual/cm-bloquear-en.webp" width="930" height="440" alt="The window to remove and block a contact" loading="lazy"></a><figcaption>Remove and block at the same time.</figcaption></figure>
+  <h3>Reporting</h3>
+  <p>In the chat menu, <b>Report</b>. Choose the reason and, if you like, say what happened and attach the conversation so that it can be reviewed. The other person is not told. If someone is in danger, call the police first.</p>
+
+  <h2 id="en-seguridad">Password and privacy</h2>
+  <p>It is all in <b>Settings → Security</b>.</p>
+  <figure><a href="../../img/manual/cm-seguridad-en.webp"><img src="../../img/manual/cm-seguridad-en.webp" width="1650" height="700" alt="The security settings" loading="lazy"></a></figure>
+  <ul>
+    <li><b>App password.</b> ChatMule asks for it when it opens and after a while without use. <b>If you forget it, nobody can recover it</b> and you will not be able to open your chats.</li>
+    <li><b>Read receipts</b> and <b>Show that I am typing.</b> If you turn them off, you do not see other people’s either.</li>
+    <li><b>Discreet notifications.</b> They say there is a new message, but not who sent it or what it says.</li>
+    <li><b>Block screenshots</b>, on phones.</li>
+  </ul>
+  <p>To be sure that a contact is who they say they are, open their menu and choose <b>Check identity</b>: you should both see the same thing.</p>
+
+  <h2 id="en-copia">Backup and changing device</h2>
+  <p>Your chats are kept on your device. If it breaks or gets lost, they are lost with it, so save a backup from time to time.</p>
+  <ol>
+    <li>Go to <b>Settings → Backup</b>.</li>
+    <li>Type a password of at least 8 characters twice and press <b>Save backup</b>. Write it down: without it nobody can open the backup.</li>
+    <li>Keep the file away from the device, for example on a USB stick or in the cloud. It is encrypted.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-copia-en.webp"><img src="../../img/manual/cm-copia-en.webp" width="1650" height="1030" alt="The backup settings" loading="lazy"></a><figcaption>Saving a backup, automatic backups and restoring one.</figcaption></figure>
+  <p>The backup holds your number, your contacts, your groups and your messages. It does not include files or photos.</p>
+  <p class="nota"><b>Before uninstalling ChatMule on Windows, save a backup.</b> When you remove a Microsoft Store app, Windows also deletes its data: your chats and your number.</p>
+  <h3>Letting it happen by itself</h3>
+  <p>Turn on <b>Automatic backups</b> and choose how often, a password and the folder. They are made while ChatMule is open, and the last three are kept.</p>
+  <h3>Moving to another device</h3>
+  <p>Open ChatMule on the new device, press <b>Used ChatMule before? Restore your backup</b> and choose the file. Then stop using it on the old one: with the same number in two places, some messages do not arrive.</p>
+
+  <h2 id="en-aspecto">Look, language and notifications</h2>
+  <figure><a href="../../img/cm-aspecto-en-1440.webp"><img src="../../img/cm-aspecto-en-1440.webp" srcset="../../img/cm-aspecto-en-720.webp 720w, ../../img/cm-aspecto-en-1440.webp 1440w" sizes="(min-width: 50rem) 48rem, 92vw" width="1440" height="810" alt="The settings to customize the app, in dark mode and violet" loading="lazy"></a><figcaption>Settings → Customize the app. Whatever you touch shows at the top right away.</figcaption></figure>
+  <ul>
+    <li><b>Customize the app:</b> light or dark mode, seven colors, the shape of the bubbles, the background, the text size and your reactions.</li>
+    <li><b>Language:</b> there are 46.</li>
+    <li><b>Preferences:</b> whether Enter sends the message, notifications and quiet hours.</li>
+    <li><b>On a computer</b>, <b>Keep running when the window is closed</b>: ChatMule stays next to the clock and tells you about new messages. Quit it completely from its icon.</li>
+    <li><b>On phones</b>, <b>Receive with the app closed</b>.</li>
+  </ul>
+
+  <h2 id="en-p2p">The P2P network</h2>
+  <p>It is optional and separate from the chats. It is for searching, downloading and sharing files with lots of people.</p>
+  <ol>
+    <li>Go to <b>P2P network</b> and press <b>Connect</b>.</li>
+    <li>In <b>Search</b>, type what you want to find. You can choose the type of file.</li>
+    <li>Tap the arrow of a result to download it. In <b>Downloads</b> you see how it is going, and you can pause it.</li>
+  </ol>
+  <figure><a href="../../img/manual/cm-red-en.webp"><img src="../../img/manual/cm-red-en.webp" width="1800" height="1030" alt="The P2P network search, with five results" loading="lazy"></a><figcaption>The search. The files in the screenshot are made up.</figcaption></figure>
+  <ul>
+    <li>Unlike in the chats, anyone can see and download what you share here.</li>
+    <li>Only download and share what you have the right to share.</li>
+    <li>If you do not use it, remove it in <b>Settings → Preferences → P2P network</b>: ChatMule is left with just the messages.</li>
+  </ul>
+  <h3>Managing your PC from your phone</h3>
+  <p>With the Android app you will be able to see and add downloads on your PC. Your chats are not visible.</p>
+  <ol>
+    <li>On the PC, go to <b>Settings → Server for the phone</b> and turn on <b>Allow remote control</b>. You will see a number and a password.</li>
+    <li>On the phone, go to <b>P2P network → My remote PC</b> and type them in.</li>
+  </ol>
+
+  <h2 id="en-problemas">If something goes wrong</h2>
+  <h3>A contact always shows as offline</h3>
+  <p>Both of you should check that <b>Direct connection</b> and <b>Use the ChatMule server</b> are on, in Settings → Direct connection.</p>
+  <h3>It cannot find the number I type</h3>
+  <p>The other person needs to have ChatMule open and <b>Accept contact requests</b> turned on. The request stays there and is delivered as soon as possible.</p>
+  <h3>A file does not arrive</h3>
+  <p>Whoever sends it has to stay connected. Files over 100 MB may have to wait until you are both on the same Wi-Fi.</p>
+  <h3>The microphone or the camera does not work</h3>
+  <p>Check that no other program is using them and that the system lets ChatMule use them. On Windows it is in <b>Settings → Privacy &amp; security</b>.</p>
+  <h3>Windows asks about the firewall</h3>
+  <p>Allow it on private networks: that way you find each other when you are on the same Wi-Fi.</p>
+  <h3>On phones, messages arrive late</h3>
+  <p>In Settings → Preferences, turn on <b>Receive with the app closed</b> and, in <b>Battery settings</b>, remove the restrictions.</p>
+  <h3>I have forgotten the app password</h3>
+  <p>It cannot be recovered. If you have a backup, install ChatMule from scratch and restore it.</p>
+  <h3>I do not know which version I have</h3>
+  <p>It is in <b>Settings</b>, at the end of the list: <b>Installed version</b>. Right there, <b>Website and manual</b> opens this website.</p>
+  <p>Still not working? Write to us from the <a href="../../soporte/#en-chatmule">help page</a>.</p>
+  <p class="fin"><a class="boton" href="../../en/#chatmule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to ChatMule</a></p>
+</section>
+
+</main>
+
+<footer>ChatMule · <a href="../../">jmagesp.github.io</a> · <a href="../privacidad/">Privacidad · Privacy</a></footer>
+<script>
+// Un idioma cada vez. La dirección manda (#es, #en, #borrar…); si no dice nada, el del navegador
+(function () {
+  var raiz = document.documentElement, partes = [].slice.call(document.querySelectorAll(".idioma")), lenguas = [].slice.call(document.querySelectorAll(".idiomas a"));
+  var volver = document.querySelector(".volver"), ids = partes.map(function (p) { return p.id; });
+  function delNavegador() {
+    var l = (navigator.languages || [navigator.language || "es"]);
+    for (var i = 0; i < l.length; i++) { var c = l[i].slice(0, 2).toLowerCase(); if (/^(ca|gl|eu)$/.test(c)) c = "es"; if (ids.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  function pon() {
+    var a = null; try { a = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* un ancla rara: se ignora */ }
+    var parte = a && a.closest(".idioma"), l = parte ? parte.id : (document.querySelector(".idioma.visible") || {}).id || delNavegador();
+    partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
+    lenguas.forEach(function (b) { if (b.hash === "#" + l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    volver.querySelectorAll("[data-l]").forEach(function (x) { x.hidden = x.dataset.l !== l; });
+    var s = document.getElementById(l); volver.href = s.querySelector(".fin a").href;
+    raiz.lang = s.lang; document.title = s.querySelector("h1").textContent.trim();
+    if (parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView({ behavior: "instant" }); }
+  }
+  addEventListener("hashchange", pon);
+  pon();
+})();
+</script>
+</body>
+</html>

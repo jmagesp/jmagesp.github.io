@@ -25,6 +25,7 @@ PAGINAS = [
     ("privacidad/eaglebolt.html", "eaglebolt-privacidad.html", "eaglebolt", "eb-icono.webp", "eb"),
     ("modoavion/manual/index.html", "modoavion-manual.html", "modo-avion", "ma-icono.webp", "ma"),
     ("modoavion/privacidad/index.html", "modoavion-privacidad.html", "modo-avion", "ma-icono.webp", "ma"),
+    ("chatmule/manual/index.html", "chatmule-manual.html", "chatmule", "cm-icono.webp", "cm"),
     ("chatmule/privacidad/index.html", "chatmule-privacidad.html", "chatmule", "cm-icono.webp", "cm"),
     ("soporte/index.html", "soporte.html", "ayuda", "marca.svg", "web"),
 ]

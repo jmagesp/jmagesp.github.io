@@ -227,7 +227,7 @@ def chatmule(p):
 </div></section>"""
     datos = [(t["f_precio"], t["cm_f_precio"]), (x["sistemas"], x["cm_f_sis"]), (x["cm_f_movil_t"], x["cm_f_movil"]), (t["f_cifrado"], t["cm_f_cif"]),
              (x["cm_f_grupo_t"], x["cm_f_grupo"]), (x["cm_f_arch_t"], x["cm_f_arch"]), (t["f_idiomas"], t["cm_f_idi"])]
-    enlaces = [(x["ayuda"], p.enlace("pie_l_soporte")), (t["ma_priv"], p.enlace("l_cm_priv"))]
+    enlaces = [(t["cm_manual"], p.enlace("l_cm_manual")), (x["ayuda"], p.enlace("pie_l_soporte")), (t["ma_priv"], p.enlace("l_cm_priv"))]
     ld = {"@type": "SoftwareApplication", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows 10+, Linux (Ubuntu 24.04+)",
           "sameAs": [t["l_cm_ms"]], "downloadUrl": [t["l_cm_ms"], SITIO + "distribuciones/" + textos.DEB], "image": f"{SITIO}img/cm-chat-{p.l}-1440.webp",
           "screenshot": [f"{SITIO}img/cm-{f}-{p.l}-1440.webp" for f in ("chat", "grupo", "video", "carpetas")]}
